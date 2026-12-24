@@ -191,7 +191,7 @@ void main() {
       w = mix(w * (1. - .2 * off), 1.2, warm * on);
     } else {
       float thick = clamp(me.p.z - place(c, texelFetch(far, c, 0).r).z, .2, 30.);
-      float glow = facing > 0. ? 1.95 * exp(-.6 * thick) * (.35 + .65 * facing) * got.x : mix(.25, 1.9, got.y) * (.35 - .65 * facing);
+      float glow = facing > 0. ? 2.6 * exp(-.95 * thick) * (.35 + .65 * facing) * got.x : mix(.25, 1.9, got.y) * (.35 - .65 * facing);
       glow *= close;
       vec3 night = 1. - (1. - paper) * pow(1. - lamp * .97, vec3(glow)), day = paper * pow(lamp, vec3(mix(2.1, .32, 1. - exp(-1.5 * glow))));
       body = mix(body, mix(day, night, dusk), on);

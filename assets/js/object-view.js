@@ -23,6 +23,9 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 // While nothing moves, a few more frames, each nudged by part of a pixel, are averaged into one smooth print.
 const SETTLE = 16;
+// A move of more than five turns is a spin. In the eye a bright spot is half gone after about LINGER seconds, so the dots
+// of a top run into rings. Readers who prefer less motion get the rings as a still picture: one turn in SETTLE steps.
+const LINGER = 0.13, spins = move => Math.abs(move?.turn ?? 0) > 1800;
 const spread = (i, base) => { let f = 1, v = 0; for (; i; i = Math.floor(i / base)) v += (f /= base) * (i % base); return v - 0.5; };
 
 // A value that glides to its goal and can change its mind on the way.
@@ -54,6 +57,7 @@ class ObjectView extends HTMLElement {
   #frame = 0;
   #last = 0;
   #still = 0; // frames since the last change
+  #whirl = false; // something spins
   #seen = false;
   #spin = [0, 0]; // degrees per second, after letting go
   #hands = new Map(); // pointers that are down
@@ -313,7 +317,10 @@ class ObjectView extends HTMLElement {
     const g = this.#glide, dt = clamp((now - (this.#last || now - 16)) / 1000, 0.001, 0.05);
     this.#last = now;
     let moving = false;
-    for (const v of [...Object.values(g), ...this.#moves]) moving = v.step(dt) || moving;
+    for (const v of Object.values(g)) moving = v.step(dt) || moving;
+    const moved = this.#moves.map(v => v.step(dt));
+    this.#whirl = moved.some((yes, i) => yes && spins(this.#object.info.moves[i]));
+    moving ||= moved.includes(true);
     if (!this.#hands.size && Math.hypot(...this.#spin) > 1) {
       g.turn.jump(g.turn.now + this.#spin[0] * dt);
       g.pitch.jump(clamp(g.pitch.now + this.#spin[1] * dt, -20, 90));
@@ -324,28 +331,32 @@ class ObjectView extends HTMLElement {
     this.#still = moving ? 0 : this.#still + 1;
     this.#slow = moving && dt > 0.04 ? this.#slow + 1 : 0;
     if (this.#slow > 6 && this.#ease > 0.5) { this.#ease *= 0.75; this.#slow = 0; }
-    this.#draw();
+    this.#draw(dt);
     if (moving || this.#still < SETTLE) this.#ask(); else this.#last = 0;
   }
 
-  #draw() {
-    const g = this.#glide, object = this.#object, width = this.clientWidth, height = this.clientHeight;
+  #draw(dt) {
+    const g = this.#glide, object = this.#object, { info } = object, width = this.clientWidth, height = this.clientHeight;
     if (!width || !height) return;
     // Never more than five million points on the sheet.
     const most = Math.sqrt(5e6 / width / height), px = Math.min(devicePixelRatio, 3, most), fine = this.#ease * Math.min(Math.max(2, Math.min(3, px * 1.5)), most);
     this.#engraver.resize(width, height, px, fine);
     const print = g.print.now, apart = g.apart.now, pitch = clamp(g.pitch.now + 22 * print, -20, 90), view = eye(g.turn.now, pitch);
-    pose(object, { apart, print, moves: this.#moves.map(m => m.now) });
+    const moves = this.#moves.map(m => m.now), top = calm.matches ? moves.findIndex((m, i) => m && spins(info.moves[i])) : -1;
+    if (top >= 0) moves[top] += 360 / info.moves[top].turn * this.#still / SETTLE;
+    const frame = this.#whirl || top >= 0 ? 0 : this.#still;
+    pose(object, { apart, print, moves });
     const a = fit(object, 0, pitch, width - 16, height - 16), b = print ? fit(object, 1, pitch, width - 16, height - 16) : a;
-    const scale = Math.exp(mix(Math.log(a.scale), Math.log(b.scale), print)), middle = mix(a.middle, b.middle, print), { flame, layer, size } = object.info;
+    const scale = Math.exp(mix(Math.log(a.scale), Math.log(b.scale), print)), middle = mix(a.middle, b.middle, print), { flame, layer } = info;
     this.#closest = Math.max(1, 9 / layer / scale);
     this.#engraver.draw(object, this.#held, {
       width, height, view, middle, scale: scale * g.zoom.now, pan: [g.x.now, g.y.now], reach: Math.max(a.reach, b.reach) * 1.2,
       print, layer, cut: Math.floor(g.layer.now + 1e-3) * layer + Math.max(0, 1 - print * 1.2) * 1e3,
       light: g.light.now, apart, part: this.#named, inks: this.#inks ??= this.#colours(),
-      flame: view.map((r, k) => r[0] * flame[0] + r[1] * flame[1] + r[2] * flame[2] - (k === 1 ? middle : 0)), walls: (size[0] + size[1]) / 4,
+      flame: view.map((r, k) => r[0] * flame[0] + r[1] * flame[1] + r[2] * flame[2] - (k === 1 ? middle : 0)), walls: object.walls,
       rails: apart > 0.01 && print < 1 ? rails(object.joints ??= joints(object), view, apart) : [],
-      weight: 1 / Math.max(1, this.#still), grain: this.#still * 0.618 % 1, nudge: [spread(this.#still % SETTLE + 1, 2), spread(this.#still % SETTLE + 1, 3)],
+      weight: 1 / Math.max(1, this.#still), linger: this.#whirl ? 0.5 ** (dt / LINGER) : Number(top >= 0 && this.#still > 1),
+      grain: frame * 0.618 % 1, nudge: [spread(frame % SETTLE + 1, 2), spread(frame % SETTLE + 1, 3)],
     });
   }
 }

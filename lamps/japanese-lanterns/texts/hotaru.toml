@@ -1,17 +1,17 @@
-line = "A white bellflower on a bent stem. Touch it and it nods."
+line = "A white bellflower on a bent black stem. Touch it and it swings."
 story = """
-The spotted bellflower is called hotarubukuro in Japanese, firefly bag. One explanation is that people put fireflies into the flowers for fun. The other is that it looks like a paper lantern, and that the name <a href="https://kotobank.jp/word/%E8%9B%8D%E8%A2%8B">sounds the same as “bag of hanging fire”</a>. Some people simply call it the paper lantern flower.
+In Japanese the spotted bellflower is called hotarubukuro, firefly bag, either because people once put fireflies inside the blooms or because the name <a href="https://kotobank.jp/word/%E8%9B%8D%E8%A2%8B">sounds like “bag of hanging fire”</a>. Some people simply call it the paper lantern flower.
 
-The bell hangs on a small ball hidden in its calyx, so it swings when you touch it. The real flower has its spots on the inside, and so does this one. You don’t see them until the light is on.
+The bell hangs on a small ball hidden in its calyx, so a tap sets it swinging. The real flower has its spots on the inside and so does this one, which means you only see them once the light is on.
 """
 steps = [
   "Glue the calyx onto the bell. Its five-sided plug goes into the hole, and its points lie between the ribs.",
-  "Slide the ball of the stem into the keyhole of the calyx and let the bell sink until it hangs. The stem must come down between two lobes. If it does not, turn the bell round.",
+  "Slide the ball of the stem into the keyhole of the calyx and let the bell sink until it hangs. The stem must come down between two lobes. If it doesn’t, turn the bell round.",
   "Set the light in the dish, with its switch over the hole.",
   "Push the foot of the stem into the slot in the lip of the dish. To reach the light later, lift the whole flower out again.",
 ]
 print = """
-The bell is the slowest part. It stands 80 mm tall on a ring only 16 mm wide, so give it a brim, and put its seam on one of the five ribs. The steepest slope is 49 degrees from upright, at the shoulder. The tips of its lobes come last and are small, so let the printer slow down there. The longest bridge is 7 mm, out of sight inside the calyx.
+Standing 80 mm tall on a 16 mm base ring, the bell takes the longest and needs a brim. Hide its seam on one of the five ribs. The shoulder leans to 49 degrees, and the small lobe tips print last and need slower layers. The longest bridge is 7 mm, hidden inside the calyx.
 """
 alt = "A long white bell with five pointed lobes hangs from a curved black stem that rises out of the lip of a small black dish."
 seconds = [1.1, 1.6]

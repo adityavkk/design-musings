@@ -1,0 +1,20 @@
+line = "A low table with a quilt, and a cat underneath that shows up when the light is on."
+story = """
+A kotatsu is a low table with a heater underneath and a quilt draped between frame and table top. In winter families sit round it eating mandarins and watching television, and anyone who refuses to leave is <a href="https://www.nippon.com/en/articles/-/19454">compared to a snail</a>. A well-known children’s song puts a cat curled up inside one.
+
+So there is a cat under this quilt too. With the light off you only see the end of its tail, poking out from under the hem. Switch it on and the rest of the cat shows up on the quilt as a shadow that stops where the real tail begins. The table top lifts off by its mandarin. Under the quilt you find the cat itself, curled round the tea light.
+"""
+steps = [
+  "Glue the mandarin into its seat in the table top, with the star facing up.",
+  "Switch the light on and stand it in the ring of the cat’s body.",
+  "Lower the quilt over both so the tail comes out through the small arch in the hem.",
+  "Lay the table top on the quilt so the ridge underneath seats in the opening.",
+]
+print = """
+The quilt prints upright on its hem, takes the longest, and hides its seam best in a back corner fold. Check in the slicer that its walls come out as two lines, three at the stitching and five where the cat shows. How dark the cat looks depends on your white filament. Slopes reach about 50 degrees, and the only bridge is 2 mm over the tail arch.
+
+Nothing fastens the parts together, so don’t lift the lamp by its quilt or the cat and the tea light will stay behind.
+"""
+alt = "A small lamp in the shape of a low black table with a white quilt that spreads over the floor. A white mandarin lies on top, and the end of a black cat’s tail comes out from under the hem."
+turn = 10
+seconds = [1.6, 2.4]

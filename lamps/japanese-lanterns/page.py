@@ -76,7 +76,7 @@ def section(lamp):
     w, d, h = (round(v) for v in lamp["size"])
     steps = "\n".join(f"          <li>{s}</li>" for s in lamp["steps"])
     pull = escape(lamp["moves"][0]["title"] if lamp["moves"] else "Take it apart")
-    turn = f' data-turn="{lamp["turn"]}"' if "turn" in lamp else ""
+    turn = "".join(f' data-{k}="{lamp[k]}"' for k in ("turn", "pitch") if k in lamp)
     return f"""  <section class="piece wide" id="{lamp['key']}">
     <header>
       <h2>{lamp['name']} <span lang="ja">{lamp['japanese']}</span></h2>
@@ -120,10 +120,16 @@ def part(s):
     return "\n".join(out)
 
 
+def in_a_row(n, *choices):
+    """How many of n lamps to put in one row of the shelf, so that the last row has the fewest gaps."""
+    return min(choices, key=lambda c: -n % c)
+
+
 def page(all_, t):
     shelf = "\n".join(
-        f'    <li><a data-key="{x["key"]}" href="#{x["key"]}"><canvas aria-hidden="true"></canvas>'
+        f'    <li><a data-key="{x["key"]}" data-turn="{x.get("turn", 24)}" href="#{x["key"]}"><canvas aria-hidden="true"></canvas>'
         f'<span class="name">{x["name"]}</span></a></li>' for x in all_)
+    rows = f"--wide: {in_a_row(len(all_), 8, 9, 7)}; --middling: {in_a_row(len(all_), 6, 5, 4)}"
     parts = "\n".join(part(s) for s in t["parts"])
     return f"""<!doctype html>
 <html lang="en-GB">
@@ -153,7 +159,7 @@ def page(all_, t):
     <p class="deck">{t['deck']}</p>
     <p class="aside">{t['aside']}</p>
   </div>
-  <ul class="shelf row wide" data-rings="rings.json">
+  <ul class="shelf row wide" data-rings="rings.json" style="{rows}">
 {shelf}
   </ul>
 {chr(10).join(section(x) for x in all_)}

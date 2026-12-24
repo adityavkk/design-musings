@@ -223,11 +223,12 @@ a:hover, .word:hover { color: var(--signal); text-decoration-color: currentColor
 .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem) clamp(0.75rem, 2.5vw, 2.25rem); }
 .shelf button { display: block; width: 100%; -webkit-tap-highlight-color: transparent; }
 .shelf canvas { width: 100%; aspect-ratio: 1 / 1.16; }
-.shelf .name { display: flex; justify-content: center; gap: 0.6rem; font-size: 1rem; line-height: 1.5rem; }
+.shelf .name { display: flex; justify-content: center; gap: 0.6rem; font-size: 1rem; line-height: 1.5rem; text-align: center; text-wrap: balance; }
 .shelf .name span { color: var(--ink-3); }
 
-/* A shelf in one row, and objects to handle: the words choose what the thread pulls. */
-.shelf.row { grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 1rem clamp(0.5rem, 1.5vw, 1.5rem); }
+/* A shelf of small objects in as few rows as fit, and objects to handle: the words choose what the thread pulls.
+   The page counts how many go in a row, so that the last row is nearly full. */
+.shelf.row { --in-a-row: var(--wide, 8); grid-template-columns: repeat(var(--in-a-row), minmax(0, 1fr)); gap: 1rem clamp(0.5rem, 1.5vw, 1.5rem); }
 .shelf a { display: block; text-decoration-color: transparent; -webkit-tap-highlight-color: transparent; }
 .shelf a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 
@@ -348,6 +349,7 @@ main { flex: 1; overflow-x: clip; }
   .liked li { grid-template-columns: var(--name) minmax(0, calc(var(--measure) - var(--name))); }
   .liked .aside { grid-column: 2; margin: 0.1rem 0 0; color: var(--ink-3); }
   .shelf { grid-template-columns: repeat(3, 1fr); }
+  .shelf.row { --in-a-row: var(--middling, 5); }
   .labels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .labels.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .piece { grid-template: auto / minmax(0, var(--measure)); }
@@ -358,7 +360,7 @@ main { flex: 1; overflow-x: clip; }
 @media (width < 40em) {
   .liked li { display: block; padding-block: 0.6rem; }
   .shelf { grid-template-columns: repeat(2, 1fr); }
-  .shelf.row { grid-template-columns: repeat(3, 1fr); }
+  .shelf.row { --in-a-row: 3; }
   .labels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .labels.four { --unit: 1.45px; }
   .labels li { padding-right: 1.25rem; }

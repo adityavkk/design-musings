@@ -1,20 +1,20 @@
-line = "A round black box, 47 mm high. Pull it apart and it is a lantern."
+line = "A round black box, 47 mm high, that pulls out into a lantern."
 story = """
-Odawara was a stop on the Tokaido, the road between Edo and Kyoto, and it was known for a travellers’ lantern: a paper tube that folded up between its two lids until it fitted in a sleeve. The <a href="https://www.city.odawara.kanagawa.jp/encycl/wazabito/chochin.html">city</a> credits a lantern maker called Jinzaemon with it. People used them until pocket torches took over around 1920.
+Printed walls don’t fold like paper, so this lantern telescopes. Five white rings sit inside each other in the black box. Pull the halves apart and give a short tug at the end, and the rings should wedge tight enough to stand upright on a table. Press the lid down to collapse it again.
 
-Printed walls don’t fold, so this one slides. It has five white rings that sit inside each other when it is closed. Pull the box apart and give it a short tug at the end, and the rings should wedge tight enough to stand by themselves on a table. Press on the lid to close it again.
+The idea is an old one. Odawara, a stop on the Tokaido road between Edo and Kyoto, was known for a travellers’ lantern with a paper tube that folded up between its two lids until it fitted in a sleeve. The <a href="https://www.city.odawara.kanagawa.jp/encycl/wazabito/chochin.html">city</a> credits a lantern maker named Jinzaemon, and people carried them until pocket torches took over around 1920.
 """
 steps = [
   "Stand the middle ring on its skirt. Drop an inner ring, an outer ring and a rim over it, with the narrow ends up and the flat face of the rim up.",
   "Add the other three the other way round, the rim first.",
   "Lift the middle ring from inside until it stops, and glue the collar into its end.",
   "Glue the foot and the lid onto the two rims. Keep the glue away from the rings.",
-  "Stand the light in the base and screw the lantern onto it. If you want to carry it closed, tie a loop of elastic cord through the hole in the lid, because the box has no catch.",
+  "Set the light in the base and screw the lantern onto it. Because the box has no catch, tie a loop of elastic cord through the hole in the lid if you want to carry it closed.",
 ]
 print = """
-Put the seams of all the white rings in one line and file them flat, because the rings slide inside each other with very little room. The lid is the heaviest part, 11.5 g. No slope is steeper than 48 degrees from upright, and nothing has to be bridged.
+Align the seams of all the white rings and file them flat, since the rings slide inside one another with tight clearance. The lid is the heaviest part at 11.5 g. Nothing bridges, and slopes stay under 48 degrees.
 
-Whether the rings hold depends on your printer more than for any other lamp here. If all the gaps come out 0.1 mm too small, the open lantern is 6 mm shorter. If they come out much wider than planned, it sinks shut.
+How well the rings grip depends heavily on printer tolerances. If the gaps come out 0.1 mm too tight, the extended lantern ends up 6 mm shorter. If they come out much looser than planned, it will sink shut.
 """
 alt = "A white lantern with fine raised hoop lines and a slight waist stands between the two halves of a round black box."
 seconds = [2.4, 3]

@@ -1,19 +1,19 @@
 line = "A white cloud that stands on its own rain."
 story = """
-Yudachi is the short, heavy rain of a summer evening. Hiroshige drew one <a href="https://www.metmuseum.org/art/collection/search/55433">over a bridge in Edo</a> in 1857, as a net of thin crossing lines, and Vincent van Gogh later copied the print in oil paint.
+The rain holds this cloud up. Four of its strokes reach the ground and make rings in the puddle, and the other four are still falling. Seen from the side, the whole cloud looks like one drop. It lifts off when you want to reach the light.
 
-Here the lines of rain are the legs of the lamp. Four of them reach the ground and make rings in the puddle, and the other four are still falling. Seen from the side, the whole cloud looks like one drop. It lifts off when you want to reach the light.
+The lines come from Hiroshige’s 1857 woodblock print of a yudachi, a short, heavy shower on a summer evening, <a href="https://www.metmuseum.org/art/collection/search/55433">over a bridge in Edo</a>, which Vincent van Gogh later copied in oil paint.
 """
 steps = [
   "Glue the upper edge of the rain into the slot under the belly.",
-  "Put a little glue into the four slots of the puddle and slide the long strokes in along their slant, until they stand on the bottom of the slots. Hold the rain upright until the glue has set.",
+  "Put a little glue into the four slots of the puddle and slide the long strokes in along their slant until they bottom out in the slots. Hold the rain upright until the glue sets.",
   "Stand the light in the ring on the belly, with its switch over one of the two openings underneath.",
   "Set the cloud on the belly.",
 ]
 print = """
-The cloud is the slowest part. Put its seam in a fold at the back. Most of it leans less than 57 degrees from upright, but the left shoulders of the swellings reach about 60 to 65, so cool them well. The longest bridge is about 4 mm.
+Tuck the cloud’s seam into a fold at the back. It takes longest to print, and while most walls stay under 57 degrees, the left shoulders of the puffs reach about 60 to 65 degrees and need strong cooling. The longest bridge is about 4 mm.
 
-The rain prints lying down, on strokes only 1.3 mm wide, so give it a brim. It is also the part to be careful with. It carries the cloud easily, but a fall can break a stroke.
+The rain prints flat on strokes only 1.3 mm wide, so use a brim. Handle it carefully. The strokes should carry the cloud without trouble, but a fall could snap one.
 """
 alt = "A small white lamp in the shape of a cloud with fine level lines, carried by thin black strokes of rain that all lean the same way and end in a flat black puddle with rings."
 seconds = [1.8, 2.4]

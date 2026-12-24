@@ -1,6 +1,6 @@
 # Japanese lanterns
 
-Thirteen small lamps for a 3D printer, lit by a battery tea light. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves. You can turn them, take them apart and look at their layers at [adityavkk.github.io/design-musings/lamps/japanese-lanterns](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/).
+Fifteen small lamps for a 3D printer, lit by a battery tea light. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves. You can turn them, take them apart and look at their layers at [adityavkk.github.io/design-musings/lamps/japanese-lanterns](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/).
 
 Inspired by Japanese paper lanterns, Isamu Noguchi's Akari lamps, and the other makers in the [credits](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#credits). They grew out of [twelve studies](studies).
 
@@ -13,11 +13,13 @@ Inspired by Japanese paper lanterns, Isamu Noguchi's Akari lamps, and the other 
 | [Two Blinds](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#sudare) 簾 | Two crossed reed blinds over a white tube. A slight twist sends three pools of light climbing the sides. | 118 mm | 18 g | 38 g |
 | [Fair Weather](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#teru) てるてる坊主 | A weather doll that only gets its eyes once the sun has come out. | 92 mm | 15 g | 5 g |
 | [Snow Viewing](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yukimi) 雪見 | A garden lantern with snow on its roof. The snow is the lampshade. | 73 mm | 35 g | 28 g |
-| [Pocket Lantern](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#odawara) 小田原提灯 | A round black box, 47 mm high. Pull it apart and it is a lantern. | 125 mm | 22 g | 25 g |
+| [Pocket Lantern](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#odawara) 小田原提灯 | A round black box, 47 mm high, that pulls out into a lantern. | 125 mm | 22 g | 25 g |
 | [Puffer](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#fugu) ふぐ提灯 | A puffer fish made from a round lantern, loose in its ring so that you can tilt it. | 75 mm | 29 g | 4 g |
-| [Firefly Bell](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hotaru) 蛍袋 | A white bellflower on a bent stem. Touch it and it nods. | 124 mm | 12 g | 20 g |
+| [Firefly Bell](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hotaru) 蛍袋 | A white bellflower on a bent black stem. Touch it and it swings. | 124 mm | 12 g | 20 g |
 | [Evening Shower](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kumo) 夕立 | A white cloud that stands on its own rain. | 109 mm | 14 g | 24 g |
-| [Goldfish](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kingyo) 金魚 | A plain white bowl. Switch the light on and goldfish swim round its wall. | 65 mm | 24 g | 14 g |
+| [Warm Table](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kotatsu) 炬燵 | A low table with a quilt, and a cat underneath that shows up when the light is on. | 54 mm | 25 g | 33 g |
+| [Goldfish](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kingyo) 金魚 | A plain white bowl, until you switch the light on and goldfish swim round its wall. | 65 mm | 24 g | 14 g |
+| [Spinning Top](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#koma) 独楽 | A spinning top with a light inside. Give it a twist and its dots turn into rings of light. | 84 mm | 20 g | 17 g |
 | [Evening Boat](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yakata) 屋形船 | A pleasure boat with lit windows. It floats level in a bowl of water. | 59 mm | 8 g | 40 g |
 
 ## Print them
@@ -87,22 +89,22 @@ Files: [`3d-models/teru`](3d-models/teru). The cloth prints standing on its hem 
 
 ### Snow Viewing
 
-Files: [`3d-models/yukimi`](3d-models/yukimi). The snow is the slowest part. Put its seam on a corner at the back and cool the top well, because it bridges up to 11 mm between the walls inside. The steepest slope is 49 degrees from upright. The feet and the six posts of the roof are thin and come last, so give each of their layers time to cool. The posts are about 2 mm thick and 15 mm long. Be careful when you take the roof off the bed.
+Files: [`3d-models/yukimi`](3d-models/yukimi). The snow is the slowest part. Hide its seam on a back corner and cool the top well, as it bridges up to 11 mm between the inner walls. Slopes top out at 49 degrees. The feet and six roof posts are thin and print last, so give their layers time to cool. Those posts are about 2 mm thick and 15 mm long, so take care lifting the roof off the bed.
 
 1. Stand the white ring of windows in the body, with its six small corners up.
 2. Put a little glue on the feet and the inner sides of the six posts. Lower the roof over the ring until the posts stand on the corners of the body.
-3. Switch the light on and lower it through the roof into the body. Through the hole underneath you reach its switch, and you can push the light out again.
+3. Switch the light on and lower it through the roof into the body. The hole underneath lets you reach its switch or push the light back out.
 4. Set the snow on the roof. It drops over the six corners of the ring and fits in six positions.
 
 ### Pocket Lantern
 
-Files: [`3d-models/odawara`](3d-models/odawara). Put the seams of all the white rings in one line and file them flat, because the rings slide inside each other with very little room. The lid is the heaviest part, 11.5 g. No slope is steeper than 48 degrees from upright, and nothing has to be bridged. Whether the rings hold depends on your printer more than for any other lamp here. If all the gaps come out 0.1 mm too small, the open lantern is 6 mm shorter. If they come out much wider than planned, it sinks shut.
+Files: [`3d-models/odawara`](3d-models/odawara). Align the seams of all the white rings and file them flat, since the rings slide inside one another with tight clearance. The lid is the heaviest part at 11.5 g. Nothing bridges, and slopes stay under 48 degrees. How well the rings grip depends heavily on printer tolerances. If the gaps come out 0.1 mm too tight, the extended lantern ends up 6 mm shorter. If they come out much looser than planned, it will sink shut.
 
 1. Stand the middle ring on its skirt. Drop an inner ring, an outer ring and a rim over it, with the narrow ends up and the flat face of the rim up.
 2. Add the other three the other way round, the rim first.
 3. Lift the middle ring from inside until it stops, and glue the collar into its end.
 4. Glue the foot and the lid onto the two rims. Keep the glue away from the rings.
-5. Stand the light in the base and screw the lantern onto it. If you want to carry it closed, tie a loop of elastic cord through the hole in the lid, because the box has no catch.
+5. Set the light in the base and screw the lantern onto it. Because the box has no catch, tie a loop of elastic cord through the hole in the lid if you want to carry it closed.
 
 ### Puffer
 
@@ -116,29 +118,48 @@ Files: [`3d-models/fugu`](3d-models/fugu). The fish body is the slowest part and
 
 ### Firefly Bell
 
-Files: [`3d-models/hotaru`](3d-models/hotaru). The bell is the slowest part. It stands 80 mm tall on a ring only 16 mm wide, so give it a brim, and put its seam on one of the five ribs. The steepest slope is 49 degrees from upright, at the shoulder. The tips of its lobes come last and are small, so let the printer slow down there. The longest bridge is 7 mm, out of sight inside the calyx.
+Files: [`3d-models/hotaru`](3d-models/hotaru). Standing 80 mm tall on a 16 mm base ring, the bell takes the longest and needs a brim. Hide its seam on one of the five ribs. The shoulder leans to 49 degrees, and the small lobe tips print last and need slower layers. The longest bridge is 7 mm, hidden inside the calyx.
 
 1. Glue the calyx onto the bell. Its five-sided plug goes into the hole, and its points lie between the ribs.
-2. Slide the ball of the stem into the keyhole of the calyx and let the bell sink until it hangs. The stem must come down between two lobes. If it does not, turn the bell round.
+2. Slide the ball of the stem into the keyhole of the calyx and let the bell sink until it hangs. The stem must come down between two lobes. If it doesn’t, turn the bell round.
 3. Set the light in the dish, with its switch over the hole.
 4. Push the foot of the stem into the slot in the lip of the dish. To reach the light later, lift the whole flower out again.
 
 ### Evening Shower
 
-Files: [`3d-models/kumo`](3d-models/kumo). The cloud is the slowest part. Put its seam in a fold at the back. Most of it leans less than 57 degrees from upright, but the left shoulders of the swellings reach about 60 to 65, so cool them well. The longest bridge is about 4 mm. The rain prints lying down, on strokes only 1.3 mm wide, so give it a brim. It is also the part to be careful with. It carries the cloud easily, but a fall can break a stroke.
+Files: [`3d-models/kumo`](3d-models/kumo). Tuck the cloud’s seam into a fold at the back. It takes longest to print, and while most walls stay under 57 degrees, the left shoulders of the puffs reach about 60 to 65 degrees and need strong cooling. The longest bridge is about 4 mm. The rain prints flat on strokes only 1.3 mm wide, so use a brim. Handle it carefully. The strokes should carry the cloud without trouble, but a fall could snap one.
 
 1. Glue the upper edge of the rain into the slot under the belly.
-2. Put a little glue into the four slots of the puddle and slide the long strokes in along their slant, until they stand on the bottom of the slots. Hold the rain upright until the glue has set.
+2. Put a little glue into the four slots of the puddle and slide the long strokes in along their slant until they bottom out in the slots. Hold the rain upright until the glue sets.
 3. Stand the light in the ring on the belly, with its switch over one of the two openings underneath.
 4. Set the cloud on the belly.
 
+### Warm Table
+
+Files: [`3d-models/kotatsu`](3d-models/kotatsu). The quilt prints upright on its hem, takes the longest, and hides its seam best in a back corner fold. Check in the slicer that its walls come out as two lines, three at the stitching and five where the cat shows. How dark the cat looks depends on your white filament. Slopes reach about 50 degrees, and the only bridge is 2 mm over the tail arch. Nothing fastens the parts together, so don’t lift the lamp by its quilt or the cat and the tea light will stay behind.
+
+1. Glue the mandarin into its seat in the table top, with the star facing up.
+2. Switch the light on and stand it in the ring of the cat’s body.
+3. Lower the quilt over both so the tail comes out through the small arch in the hem.
+4. Lay the table top on the quilt so the ridge underneath seats in the opening.
+
 ### Goldfish
 
-Files: [`3d-models/kingyo`](3d-models/kingyo). The rim is the slow part. It prints upside down, 54 mm tall, and its thin leaves need at least ten seconds a layer to cool. Let the seam of the bowl run straight up one side and call that side the back. The steepest slopes are about 52 degrees from upright, and nothing has to be bridged.
+Files: [`3d-models/kingyo`](3d-models/kingyo). The rim prints upside down, 54 mm tall, and is the slow part. Give its thin leaves at least ten seconds of cooling per layer. Run the bowl’s seam straight up one side as the back. Slopes stay around 52 degrees at most, with no bridges.
 
 1. Stand the light in the ring on the floor of the bowl, with its switch over the hole.
 2. Lower the rim onto the bowl, fish first. It needs no glue.
 3. Hold the bowl with one hand, put a finger of the other on the lily pad and turn the rim clockwise, the way the fish are facing.
+
+### Spinning Top
+
+Files: [`3d-models/koma`](3d-models/koma). Print the white body with a brim and full infill. It is the slowest part, and its heavy rim provides the inertia to keep the top spinning. Align the seams of both the body and the lid in straight lines so you can glue them on opposite sides. The underside of the body leans to 55 degrees, and no bridge exceeds 1.5 mm.
+
+1. Rub the tip of the black point smooth with fine sandpaper. Glue the lid onto the white body, with its seam opposite the seam of the body.
+2. Switch the light on and stand it on the flat side of the point. If it is narrower than 39 mm, wrap a strip of paper round it so it sits centred, otherwise the top will wobble.
+3. Lower the body over the light and turn it clockwise, seen from above, by about a tenth of a turn until it grips.
+4. Rest it in its stand, or twist the stem between thumb and finger and let go.
+5. To reach the switch again, hold the black point and turn the body back.
 
 ### Evening Boat
 

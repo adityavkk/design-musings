@@ -80,9 +80,13 @@ export class Engraver {
     const { gl, canvas } = this, w = Math.round(width * px), h = Math.round(height * px);
     const W = Math.round(width * fine), H = Math.round(height * fine);
     if (this.size?.join() === [w, h, W, H].join()) return;
+    // A finer or coarser sheet changes nothing on the canvas: the picture so far stays.
+    const kept = this.size?.[0] === w && this.size[1] === h && this.textures.pop();
     this.size = [w, h, W, H];
-    canvas.width = w;
-    canvas.height = h;
+    if (!kept) {
+      canvas.width = w;
+      canvas.height = h;
+    }
     for (const t of this.textures ?? []) gl.deleteTexture(t);
     for (const f of this.frames ?? []) gl.deleteFramebuffer(f);
     const texture = (format, levels = 1, wide = W, high = H) => {
@@ -107,7 +111,7 @@ export class Engraver {
     gl.bindTexture(gl.TEXTURE_2D, sheet);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    const mean = texture(gl.RGBA16F, 1, w, h);
+    const mean = kept || texture(gl.RGBA16F, 1, w, h);
     this.textures = [mark, near, far, sheet, lines, mean];
     this.frames = [frame(near, mark), frame(far), frame(null, sheet, lines), frame(null, sheet), frame(null, mean)];
   }
@@ -232,11 +236,20 @@ export class Engraver {
     gl.bindVertexArray(this.blank);
     gl.viewport(0, 0, w, h);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.frames[4]);
-    gl.blendColor(0, 0, 0, s.weight);
-    gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA);
+    if (s.linger) { // the last pictures fade a little, and whatever is brighter stays
+      gl.blendColor(0, 0, 0, s.linger);
+      gl.blendFunc(gl.ZERO, gl.CONSTANT_ALPHA);
+      this.show.use({ mean: sheet });
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.blendEquation(gl.MAX);
+    } else {
+      gl.blendColor(0, 0, 0, s.weight);
+      gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA);
+    }
     const edge = ink.map((v, i) => v + (paper[i] - v) * 0.55 * room); // with the room dark, the ink steps back
     this.compose.use({ fine, ratio: fine / px, paper: paper.map(v => v * (1 - 0.5 * room)), ink: edge, signal, sheet, lines });
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.blendEquation(gl.FUNC_ADD);
     gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     this.show.use({ mean });

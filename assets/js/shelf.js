@@ -11,7 +11,7 @@ const shelves = await Promise.all([...document.querySelectorAll('.shelf')].map(a
   const list = await load(shelf.dataset.rings), labels = shelf.matches('.labels'), items = [...shelf.querySelectorAll('[data-key]')].flatMap((button, i) => {
     const found = list.find(o => o.key === button.dataset.key), canvas = button.querySelector('canvas');
     if (!found) return [];
-    const o = prepare(found), rest = o.turn === undefined ? 0.5 + i * 0.7 : o.turn * Math.PI / 180;
+    const o = prepare(found), side = button.dataset.turn ?? o.turn, rest = side === undefined ? 0.5 + i * 0.7 : side * Math.PI / 180;
     const it = { o, i, button, canvas, labels, ctx: canvas.getContext('2d'), rest, turn: rest, swing: 0, on: false, light: 0, seen: false, over: false, done: false };
     if (labels) Object.assign(it, edges(o, rest));
     if (button.matches('button')) button.addEventListener('click', () => turnOn(it, !it.on));

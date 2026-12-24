@@ -75,7 +75,28 @@ export function read(info, bytes) {
     return { part, home: { turn, at }, apart: part.explode[i], moves };
   }));
   copies.forEach((c, i) => { c.id = i + 1; });
-  return { info, bytes, parts, copies, bed: layOut(copies), layers: ceil(max(...parts.map(p => p.wide[2])) / info.layer - 0.01) };
+  return { info, bytes, parts, copies, walls: walls(parts, bytes, info), bed: layOut(copies), layers: ceil(max(...parts.map(p => p.wide[2])) / info.layer - 0.01) };
+}
+
+// How far the white walls are from the flame: half of what glows is nearer. The lamp is drawn as bright as this asks for,
+// so that a wide hem or a tray does not make the rest too bright.
+function walls(parts, bytes, { flame, size }) {
+  const seen = [];
+  for (const { at, triangles, index, steps, places } of parts.filter(p => !p.black)) {
+    const corners = new (index === 2 ? Uint16Array : Uint32Array)(bytes, at[1], 3 * triangles), skip = 3 * ceil(triangles / 4096);
+    for (const m of places) for (let i = 0; i < corners.length; i += skip) {
+      const [a, b, c] = [0, 1, 2].map(k => {
+        const j = 6 * corners[i + k];
+        return [0, 1, 2].map(r => (m[r] * steps[j] + m[4 + r] * steps[j + 1] + m[8 + r] * steps[j + 2]) / 100 + m[12 + r] - flame[r]);
+      });
+      const u = b.map((v, k) => v - a[k]), w = c.map((v, k) => v - a[k]), r = hypot(...a);
+      const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+      if (dot(n, a) > 0 && a[2] > -0.3 * r) seen.push([r, hypot(...n)]); // the outside of a wall, not too far below the flame
+    }
+  }
+  const half = seen.reduce((sum, s) => sum + s[1], 0) / 2, wide = (size[0] + size[1]) / 4;
+  let sum = 0;
+  return min(wide, 1.15 * (seen.sort((a, b) => a[0] - b[0]).find(s => (sum += s[1]) >= half)?.[0] ?? wide));
 }
 
 // Numbers the smooth surfaces of a part, in the two spare bytes of each vertex. The files split the vertices

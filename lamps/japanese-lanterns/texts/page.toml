@@ -97,7 +97,7 @@ title = "How to print them"
 text = """
 Print in white and black PLA with a 0.4 mm nozzle, 0.2 mm layers and no supports. White and black parts go on separate beds, so a single-nozzle printer can make every lamp, and each bed fits on a 220 by 140 mm plate.
 
-The glowing walls are 0.84 mm thick, two printed lines. Set your line width to 0.42 mm and check in the slicer preview that those walls slice as two clean lines with nothing between them. Slower, even outer walls give the most uniform glow.
+The glowing walls are 0.84 mm thick, two printed lines. Set your line width to 0.42 mm and check in the slicer preview that those walls slice as two clean lines with nothing between them. Slower, even outer walls give the most uniform glow. The slopes in the notes for each lamp are measured from upright.
 """
 
 [[parts]]
