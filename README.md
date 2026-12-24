@@ -10,6 +10,7 @@ The live site is at [adityavkk.github.io/design-musings](https://adityavkk.githu
 | --- | --- |
 | [`lamps/`](lamps) | Lamps I design and lamps I like. |
 | [`lamps/japanese-lanterns/`](lamps/japanese-lanterns) | Small 3D-printable lanterns in the style of paper lamps. The print files live in [`3d-models/`](lamps/japanese-lanterns/3d-models), alongside the script that generates them. |
+| [`sundial/`](sundial) | A pocket sundial calculated for one latitude, with print files for eight cities and the script that makes one for yours. |
 | [`assets/`](assets) | Styles, fonts and drawing code for the site. |
 | [`tools/`](tools) | Small scripts that prepare the drawings. |
 | [`docs/`](docs) | [How the object files are structured](docs/object-files.md). |

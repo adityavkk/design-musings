@@ -271,8 +271,16 @@ a:hover, .word:hover { color: var(--signal); text-decoration-color: currentColor
 .seasons .when { color: var(--ink-3); font-variant-numeric: lining-nums tabular-nums; }
 .seasons [lang] { color: var(--ink-3); white-space: nowrap; }
 .seasons [aria-current] :is(.what, .when) { font-weight: 560; color: var(--ink); }
+/* Clock times for the rings of the sundial. */
+.times { margin-top: calc(var(--line) / 2); border-collapse: collapse; font-size: 1rem; line-height: 1.5rem; font-variant-numeric: lining-nums tabular-nums; }
+.times caption { padding-bottom: 0.4rem; text-align: left; color: var(--ink-2); text-wrap: pretty; }
+.times :is(th, td) { padding: 0.3rem 1.75rem 0.3rem 0; border-top: 1px solid var(--rule); text-align: left; font-weight: 390; }
+.times thead th { border: 0; color: var(--ink-3); }
+.times :is(th, td):last-child { padding-right: 0; }
+.times + p { margin-top: calc(var(--line) / 2); }
 .now canvas { width: 100%; aspect-ratio: 1; }
 .now a { display: block; }
+@media (width >= 62.5em) { .now { grid-row: 1 / span 4; margin-top: var(--sect); } }
 /* A choice inside a sentence. */
 select { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; field-sizing: content; text-decoration: underline 1px var(--ink-3); text-underline-offset: 0.2em; }
 select:hover { color: var(--signal); text-decoration-color: currentColor; }
