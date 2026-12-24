@@ -6,7 +6,7 @@ The page at [adityavkk.github.io/design-musings/sundial](https://adityavkk.githu
 
 ## Print files
 
-`3d-models/` holds folders for Oslo, London, New York, Kyoto, Mumbai, Singapore, São Paulo and Sydney. Only latitude matters, so a town within about two degrees of yours will do, although two degrees cost about 5 minutes at the broad ring and 10 to 30 at the first one. For other latitudes, get the files from the page or from `node build.mjs`, see below.
+`3d-models/` holds folders for Oslo, London, New York, Kyoto, Mumbai, Singapore, São Paulo and Sydney. Only latitude matters, so a town within about two degrees of yours will do. At two degrees the broad ring is about 5 minutes out, and the first ring 15 to 40 minutes in midwinter. For other latitudes, get the files from the page or from `node build.mjs`, see below.
 
 | File | Colour | What it is |
 | --- | --- | --- |

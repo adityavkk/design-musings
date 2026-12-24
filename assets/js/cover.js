@@ -13,6 +13,7 @@ const pour = pools(table, () => wake());
 const ctx = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
 const cells = [], sparks = [];
 let threads = [], ink, W = 0, H = 0, time = 0, last = 0, frame = 0, seen = false, raised = null, walker = null, next = 2;
+let pace = 1, stirred = performance.now(); // the drawing slows down and stops when nobody has moved for a while
 
 for (const source of plate.dataset.rings.trim().split(/\s+/)) {
   const [url, size] = source.split('@'), home = new URL('.', new URL(url, location));
@@ -35,7 +36,7 @@ function listen(c) {
   const { link } = c;
   let touched = false;
   link.addEventListener('pointerenter', e => e.pointerType === 'mouse' && raise(c));
-  link.addEventListener('pointerleave', e => e.pointerType === 'mouse' && document.activeElement !== link && raise(null));
+  link.addEventListener('pointerleave', e => e.pointerType === 'mouse' && !link.matches(':focus-visible') && raise(null));
   link.addEventListener('pointerdown', e => { touched = e.pointerType !== 'mouse'; });
   link.addEventListener('click', e => {
     if (touched && raised !== c) { e.preventDefault(); raise(c); }
@@ -58,7 +59,7 @@ function listen(c) {
     best.link.focus();
   });
 }
-document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !nav.contains(e.target)) raise(null); });
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest?.('.cells a')) raise(null); });
 
 function raise(c) {
   if (raised === c) return;
@@ -271,12 +272,17 @@ function place() {
 }
 function tick(now) {
   frame = 0;
-  const dt = last ? Math.min(0.06, (now - last) / 1000) : 0.016;
+  const dt = last ? Math.min(0.06, (now - last) / 1000) : 0.016, rests = !raised && now - stirred > 3400;
   last = now;
-  step(dt);
+  pace += ((rests ? 0 : 1) - pace) * (1 - Math.exp(-dt * (rests ? 2.6 : 9)));
+  if (rests && pace < 0.02) pace = 0;
+  step(still.matches ? dt : dt * pace);
   paint();
   place();
-  if (!still.matches) wake();
+  if (!still.matches && pace) wake();
+}
+for (const sign of ['pointermove', 'pointerdown', 'keydown', 'scroll', 'lights']) {
+  addEventListener(sign, () => { stirred = performance.now(); if (!pace) rest(); }, { passive: true });
 }
 function wake() {
   if (!frame && seen && !document.hidden && W) frame = requestAnimationFrame(tick);

@@ -17,6 +17,7 @@
 <link rel="preload" href="assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
 <script>try { const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t } catch {}</script>
 <link rel="stylesheet" href="assets/site.css">
+<noscript><style>.plate, .now, .needs-script { display: none }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#musings">Skip the drawing</a>
@@ -30,11 +31,12 @@
     <canvas aria-hidden="true"></canvas>
     <nav class="cells" aria-label="Lamps"></nav>
   </section>
+  <noscript><figure class="photo wide"><img src="lamps/japanese-lanterns/img/family-day.webp" width="2400" height="920" alt="Small printed lamps standing together on a table"></figure></noscript>
   <div class="frame musing" id="musings">
     <h2 class="big"><a href="lamps/">Lamps</a></h2>
     <p class="deck">Lamps I like and small ones I design for a 3D printer, including <a href="lamps/japanese-lanterns/">Japanese lanterns</a>.</p>
-    <p class="aside">
-      <span class="for-mouse">Hover over a lamp to light it. The lines on the table connect points of equal brightness.</span>
+    <p class="aside needs-script">
+      <span class="for-mouse">Hover over a lamp to light it, or tab to one and use the arrow keys. The lines on the table connect points of equal brightness.</span>
       <span class="for-touch">Tap a lamp to light it, and tap again to open it. The lines on the table connect points of equal brightness.</span>
     </p>
   </div>

@@ -19,11 +19,11 @@ const now = (t = time) => moment(place, t, latitude), aim = m => Math.abs(near(t
 
 const WHOLE = ['', 'one', 'two', 'three'], PART = ['', 'a quarter', 'half', 'three quarters'];
 const BELL = { '-2': 'five', '-1': 'four', 0: 'nine', 1: 'eight', 2: 'seven' };
-function told(k) {
+function told(k, bells = true) {
   const q = Math.round(k * 4), n = Math.abs(q) >> 2, r = Math.abs(q) & 3;
   const length = !n ? (r === 2 ? 'half an old hour' : `${PART[r]} of an old hour`) : `${WHOLE[n]}${r ? ` and ${r === 2 ? 'a half' : PART[r]}` : ''} old hour${n > 1 || r ? 's' : ''}`;
   const text = q ? `${length[0].toUpperCase()}${length.slice(1)} ${q < 0 ? 'before' : 'after'} noon` : 'Noon';
-  return !r && BELL[q / 4] ? `${text}, when the bells struck ${BELL[q / 4]}` : text;
+  return bells && !r && BELL[q / 4] ? `${text}, when the bells struck ${BELL[q / 4]}` : text;
 }
 const clock = t => new Intl.DateTimeFormat('en-GB', { timeZone: place.zone, hour: '2-digit', minute: '2-digit' }).format(t);
 const date = t => new Intl.DateTimeFormat('en-GB', { timeZone: place.zone, day: 'numeric', month: 'long' }).format(t);
@@ -32,8 +32,9 @@ function caption(m) {
   if (m.up <= 0) return `The sun is down in ${place.name}. Let the day pass to bring it back.`;
   if (aim(m) > 2) return `Turn the dial ${touch.matches ? 'with your finger ' : ''}until the shadow points at the long line, today.`;
   if (reach(m, dial.d.pin) > dial.rim(m.longitude)[0]) return `${date(time)}, ${clock(time)}. The sun is so low that the shadow runs off the dial.`;
-  if (word.dataset.pull === 'year' && goal) return `${date(time)}. ${told(m.k)}. It is the same ring all year.`;
-  return `${told(m.k)}. The clock in ${place.name} says ${clock(time)}.`;
+  if (word.dataset.pull === 'year' && goal) return `${date(time)}, ${told(m.k, false).toLowerCase()}. It is the same ring all year.`;
+  const text = told(m.k);
+  return `${text}. The clock ${text.includes('bells') ? '' : `in ${place.name} `}says ${clock(time)}.`;
 }
 
 // ---- drawing ----
@@ -104,18 +105,38 @@ thread.addEventListener('input', () => {
   run = null; live = false;
   if (!goal) begin(word);
   at = to;
+  if (!at) goal = 0; // back at the start, nothing is pulled any more
   follow();
+});
+// A finger that only scrolls past may come down on the thread. Then the browser takes over, and nothing has happened.
+let before;
+thread.addEventListener('pointerdown', () => { before = { time, turn, start, word, at, goal, hour, base, live }; });
+thread.addEventListener('pointercancel', () => {
+  run = null;
+  ({ time, turn, start, word, at, goal, hour, base, live } = before);
+  show();
 });
 $('[data-do="now"]').addEventListener('click', () => { run = null; goal = at = 0; live = true; time = Date.now(); settle(); });
 
 // ---- by hand: turn the dial, or move the sun along its way ----
 
+// What there is to hold at this spot of the drawing, counted from the middle: the sun, the dial or nothing.
+function grip(x, y, finger) {
+  const far = Math.hypot(x, y) / view.s, b = view.sun.bearing * Math.PI / 180;
+  const u = view.outer - (view.outer - view.inner) * Math.max(0, view.sun.up) / 90;
+  if (Math.hypot(x / view.s - Math.sin(b) * u, y / view.s + Math.cos(b) * u) < Math.max(view.disc + 2, 24 / view.s)) return 'sun';
+  // A finger turns the dial by its outer part. In the middle, where a dial is hard to turn, it scrolls the page.
+  return far <= dial.far + 2 && !(finger && far < dial.far * 0.35) ? 'dial' : null;
+}
+// The browser must not scroll with a finger that turns the dial.
+canvas.addEventListener('touchstart', e => {
+  const box = canvas.getBoundingClientRect(), [t] = e.changedTouches;
+  if (view && e.cancelable && e.touches.length === 1 && grip(t.clientX - box.x - view.x, t.clientY - box.y - view.y, true)) e.preventDefault();
+}, { passive: false });
 canvas.addEventListener('pointerdown', e => {
   if (!view || (e.pointerType === 'mouse' && e.button)) return;
-  const spot = q => [q.offsetX - view.x, q.offsetY - view.y], [x, y] = spot(e), far = Math.hypot(x, y) / view.s;
-  const b = view.sun.bearing * Math.PI / 180, u = view.outer - (view.outer - view.inner) * Math.max(0, view.sun.up) / 90;
-  const onSun = Math.hypot(x / view.s - Math.sin(b) * u, y / view.s + Math.cos(b) * u) < Math.max(view.disc + 2, 24 / view.s);
-  if (!onSun && far > dial.far + 2) return;
+  const spot = q => [q.offsetX - view.x, q.offsetY - view.y], [x, y] = spot(e), held = grip(x, y, e.pointerType === 'touch'), onSun = held === 'sun';
+  if (!held) return;
   canvas.setPointerCapture(e.pointerId);
   run = null; live = false; goal = at = 0; word = words[0];
   bench.classList.add('held');

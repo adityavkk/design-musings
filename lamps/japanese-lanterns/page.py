@@ -146,6 +146,11 @@ def together(html):
     return re.sub(r"(?<=\d) (?=(?:mm|cm|g|MB)\b)", "&nbsp;", html)
 
 
+def tongues(text):
+    """Mark Japanese words, so that they are read out in Japanese."""
+    return re.sub("[\u3040-\u30ff\u4e00-\u9fff]+", r'<span lang="ja">\g<0></span>', text)
+
+
 def index(s):
     """The links of a chapter: a `list` with room for a sentence each, and `names` for many at once."""
     if rows := s.get("list"):
@@ -153,7 +158,7 @@ def index(s):
             f'      <li><a href="{x["url"]}">{x["name"]}</a><p>{x["text"]}</p><p class="aside">{x["aside"]}</p></li>' for x in rows) + "\n    </ul>"
     if rows := s.get("names"):
         yield '    <ul class="names">\n' + "\n".join(
-            f'      <li><a href="{url}">{name}</a> <span>{who}.</span> <p>{text}</p></li>' for name, url, who, text in rows) + "\n    </ul>"
+            f'      <li><a href="{url}">{tongues(name)}</a> <span>{tongues(who)}.</span> <p>{text}</p></li>' for name, url, who, text in rows) + "\n    </ul>"
 
 
 def in_a_row(n, *choices):
@@ -186,7 +191,7 @@ def page(all_, t):
 <link rel="preload" href="../../assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
 <script>try {{ const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t }} catch {{}}</script>
 <link rel="stylesheet" href="../../assets/site.css">
-<noscript><style>.bench, .shelf canvas {{ display: none }}</style></noscript>
+<noscript><style>.bench, .shelf canvas, .needs-script {{ display: none }}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#{all_[0]['key']}">Skip to the lamps</a>

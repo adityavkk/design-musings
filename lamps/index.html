@@ -17,6 +17,7 @@
 <link rel="preload" href="../assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
 <script>try { const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t } catch {}</script>
 <link rel="stylesheet" href="../assets/site.css">
+<noscript><style>.plate, .hint, .shelf canvas, .needs-script { display: none }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#design">Skip the drawing</a>
@@ -32,7 +33,7 @@
     <nav class="cells" aria-label="Lamps I design"></nav>
   </section>
   <p class="wide small hint">
-    <span class="for-mouse">Each shape above is a lamp seen from the top, drawn from its print layers. The lines around a lit one are lines of equal brightness. Hover over one to see it upright.</span>
+    <span class="for-mouse">Each shape above is a lamp seen from the top, drawn from its print layers. The lines around a lit one are lines of equal brightness. Hover over one to see it upright, or tab to it and use the arrow keys.</span>
     <span class="for-touch">Each shape above is a lamp seen from the top, drawn from its print layers. The lines around a lit one are lines of equal brightness. Tap once to see it upright, and again to open it.</span>
   </p>
   <section class="frame" id="design">
@@ -44,7 +45,7 @@
   <section class="frame" id="like">
     <h2 class="big">Lamps I like</h2>
     <p>Lamps by other makers. I like Indian architectural lamps, so those come first.</p>
-    <p class="aside">Drawn from the makers’ photos. <span class="for-mouse">Hover over a lamp to light it.</span><span class="for-touch">They light up as you scroll past.</span></p>
+    <p class="aside">Drawn from the makers’ photos. <span class="needs-script"><span class="for-mouse">Hover over a lamp to light it.</span><span class="for-touch">They light up as you scroll past.</span></span></p>
     <!-- liked/page.py writes from here -->
     <h3>Indian architectural lamps</h3>
     <p>Six table lamps by <a href="https://esmaric.in/product-category/miniature-architectural-lamps/">Esmaric</a>, a self-taught maker of miniatures in New Delhi.</p>

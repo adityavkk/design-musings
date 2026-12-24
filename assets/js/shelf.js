@@ -11,7 +11,8 @@ const shelves = await Promise.all([...document.querySelectorAll('.shelf')].map(a
   const list = await load(shelf.dataset.rings), labels = shelf.matches('.labels'), items = [...shelf.querySelectorAll('[data-key]')].flatMap((button, i) => {
     const found = list.find(o => o.key === button.dataset.key), canvas = button.querySelector('canvas');
     if (!found) return [];
-    const o = prepare(found), side = button.dataset.turn ?? o.turn, rest = side === undefined ? 0.5 + i * 0.7 : side * Math.PI / 180;
+    // The page gives the turn of the 3D model, which goes round the other way.
+    const o = prepare(found), side = button.dataset.turn ? -button.dataset.turn : o.turn, rest = side === undefined ? 0.5 + i * 0.7 : side * Math.PI / 180;
     const it = { o, i, button, canvas, labels, ctx: canvas.getContext('2d'), rest, turn: rest, swing: 0, on: false, light: 0, seen: false, over: false, done: false };
     if (labels) Object.assign(it, edges(o, rest));
     if (button.matches('button')) button.addEventListener('click', () => turnOn(it, !it.on));
@@ -37,7 +38,8 @@ function edges(o, turn) {
   return { left, foot };
 }
 
-const lit = it => it.on !== it.over;
+// A press alone decides about a button. A link also lights while you point at it.
+const lit = it => it.on || (it.over && !it.button.matches('button'));
 function turnOn(it, on) {
   it.on = on;
   if (it.button.matches('button')) it.button.setAttribute('aria-pressed', on);

@@ -78,6 +78,7 @@ class ObjectView extends HTMLElement {
       canvas:focus { outline: none; }
       canvas:focus-visible { outline: 2px solid var(--signal, currentColor); outline-offset: 3px; }
       p, i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      i { forced-color-adjust: none; }
     </style><canvas tabindex="0" role="application" aria-describedby="help"></canvas>
     <p id="help">${HELP}</p><p aria-live="polite"></p><i></i>`;
     this.#canvas = root.querySelector('canvas');
@@ -163,7 +164,9 @@ class ObjectView extends HTMLElement {
       this.dispatchEvent(new CustomEvent('ready', { detail: info }));
       this.#wake();
     } catch (e) {
-      if (!signal.aborted) throw e;
+      if (signal.aborted) return;
+      this.dispatchEvent(new CustomEvent('fail'));
+      throw e;
     }
   }
 

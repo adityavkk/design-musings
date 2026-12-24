@@ -10,28 +10,42 @@ const view = document.createElement('object-view');
 const flat = !document.createElement('canvas').getContext('webgl2');
 document.documentElement.classList.toggle('flat', flat);
 const SECONDS = { apart: 1.6, print: 9 };
-let here = null, ink = inks();
+let here = null, ink = inks(), late = 0, keys = false, drawings = new Map();
 
 const benches = [...document.querySelectorAll('.bench[data-src]')].map(el => {
   const b = {
     el, slot: el.querySelector('.slot'), sketch: el.querySelector('canvas'), thread: el.querySelector('.thread'),
     say: el.querySelector('.caption'), light: el.querySelector('[data-do="light"]'), words: [...el.querySelectorAll('[data-pull]')],
-    lit: false, at: 0, goal: 0, info: null, over: null, area: 0, home: { turn: Number(el.dataset.turn ?? 24), pitch: Number(el.dataset.pitch ?? 15), zoom: 1 },
+    lit: false, at: 0, goal: 0, info: null, over: null, wait: '', failed: false, area: 0, home: { turn: Number(el.dataset.turn ?? 24), pitch: Number(el.dataset.pitch ?? 15), zoom: 1 },
   };
   b.eye = b.home;
   b.word = b.words[0];
-  b.light?.addEventListener('click', () => { b.lit = !b.lit; show(b); if (flat) sketch(b); });
+  if (!flat) {
+    vacate(b);
+    b.slot.addEventListener('focus', () => { host(b); view.focus({ preventScroll: true }); });
+  }
+  b.light?.addEventListener('click', () => { b.lit = !b.lit; show(b); hold(b); });
   for (const word of b.words) word.addEventListener('click', () => press(b, word));
   b.thread.addEventListener('input', () => {
+    call(b);
     b.at = b.goal = b.thread.value / b.thread.max;
     show(b);
   });
+  // A finger that only scrolls past may come down on the thread. Then the browser takes over, and nothing has happened.
+  let before;
+  b.thread.addEventListener('pointerdown', () => { before = { word: b.word, at: b.at, goal: b.goal }; });
+  b.thread.addEventListener('pointercancel', () => {
+    Object.assign(b, before);
+    show(b);
+    if (b.at !== b.goal) run(b);
+  });
   return b;
 });
-const pull = b => b.word.dataset.pull;
+const pull = b => b.word.dataset.pull, live = b => b.slot.classList.contains('live');
 
 // A press pulls the bead to the far end, a second press lets it go back.
 function press(b, word) {
+  call(b);
   if (word !== b.word) { b.word = word; b.at = b.goal = 0; }
   b.goal = b.goal ? 0 : 1;
   if (pull(b) === 'print') {
@@ -45,6 +59,7 @@ function press(b, word) {
   if (b.at !== b.goal) run(b);
 }
 function run(b) {
+  if (b === here && !live(b)) return; // it starts when the model is there
   const from = b.at, to = b.goal, what = pull(b), start = performance.now();
   const ms = 1000 * (SECONDS[what] ?? Number(b.word.dataset.seconds ?? 1.8)) * Math.abs(to - from);
   const wait = what === 'print' ? 700 : 0; // the parts lie down on the bed first
@@ -83,6 +98,10 @@ function show(b) {
     text = `${COUNT[n] ?? n} parts. ${touch.matches ? 'Tap' : 'Point at'} one to see its name.`;
   } else if (flat) {
     text = '';
+  } else if (b.wait && b === here && !live(b)) {
+    text = b.wait;
+  } else if (keys && b === here) {
+    text = 'The arrow keys turn it, plus and minus zoom, and Enter names the parts.';
   } else {
     text = `Drag ${touch.matches ? 'sideways ' : ''}to look around. Pull the bead to ${lower(title)}.`;
   }
@@ -100,53 +119,87 @@ function pose(b) {
 
 // ---- the viewer goes where you look ----
 
+// The Tab key finds a lamp that waits for the viewer too. It calls the viewer and hands it the keyboard.
+function vacate(b) {
+  b.slot.tabIndex = 0;
+  b.slot.setAttribute('role', 'img');
+  b.slot.setAttribute('aria-label', b.el.getAttribute('aria-label'));
+}
 function host(b) {
   if (b === here) return;
-  if (here) { here.over = null; here.slot.classList.remove('live'); sketch(here); show(here); }
+  const was = here;
   here = b;
+  keys = false;
+  if (was) {
+    was.over = null;
+    was.slot.classList.remove('live');
+    vacate(was);
+    sketch(was);
+    show(was);
+  }
+  for (const name of ['tabindex', 'role', 'aria-label']) b.slot.removeAttribute(name);
   view.setAttribute('aria-label', b.el.getAttribute('aria-label'));
   b.slot.append(view);
   Object.assign(view, b.eye, { home: b.home, src: b.el.dataset.src });
   pose(b);
+  b.wait = '';
+  clearTimeout(late);
+  late = setTimeout(() => tell(b, 'The model is on its way.'), 900);
+}
+function tell(b, text) {
+  if (b !== here || live(b)) return;
+  b.wait = text;
+  show(b);
+}
+// Pulling something calls the viewer, if any of the lamp is in sight. Until the model is there, the caption says so.
+function call(b) {
+  if (flat) return;
+  if (b.area) host(b);
+  if (b === here && b.failed) { b.failed = false; view.removeAttribute('src'); view.setAttribute('src', b.el.dataset.src); }
+  tell(b, 'The model is on its way.');
 }
 view.addEventListener('ready', e => {
   if (e.detail.key !== here.el.dataset.key) return;
   here.info = e.detail;
   here.slot.classList.add('live');
   show(here);
+  if (here.at !== here.goal) run(here);
 });
+view.addEventListener('fail', () => { here.failed = true; tell(here, 'The model didn’t load. Press one of the words to try again.'); });
 view.addEventListener('view', e => { here.eye = e.detail; });
-view.addEventListener('part', e => { if (here?.slot.classList.contains('live')) { here.over = e.detail ?? null; show(here); } });
+for (const name of ['focusin', 'focusout']) view.addEventListener(name, () => {
+  keys = name === 'focusin' && !!view.shadowRoot.activeElement?.matches(':focus-visible');
+  show(here);
+});
+view.addEventListener('part', e => { if (here && live(here)) { here.over = e.detail ?? null; show(here); } });
 
 const eye = new IntersectionObserver(list => {
   for (const e of list) benches.find(b => b.slot === e.target).area = e.intersectionRect.height * e.intersectionRect.width;
   const best = benches.reduce((a, b) => (b.area > a.area ? b : a));
+  if (keys && here.area) return; // it stays with whoever is using the keyboard
   if (best.area && best.area > (here?.area ?? 0) * 1.15) host(best);
 }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
 if (!flat) for (const b of benches) eye.observe(b.slot);
 
 // ---- a line drawing holds the place until the viewer comes ----
 
-const drawings = new Map((await (await fetch(document.querySelector('[data-rings]').dataset.rings)).json()).map(o => [o.key, prepare(o)]));
 function sketch(b) {
   const o = drawings.get(b.el.dataset.key), box = b.sketch.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2);
-  if (!o || !box.width) return;
+  if (!o || !box.width) return; // also before the drawings have come
   b.sketch.width = Math.round(box.width * k);
   b.sketch.height = Math.round(box.height * k);
   const ctx = b.sketch.getContext('2d'), high = o.height * 0.966 + o.reach * 0.515;
   const s = Math.min((box.width - 16) / (2.04 * o.span), (box.height - 16) / high);
   ctx.scale(k, k);
-  draw(ctx, o, { x: box.width / 2, y: box.height / 2, s, turn: b.eye.turn * Math.PI / 180, up: 1, light: b.lit ? 1 : 0, alpha: 1 }, ink);
+  // The viewer walks round the lamp and the drawing turns the lamp, hence the minus.
+  draw(ctx, o, { x: box.width / 2, y: box.height / 2, s, turn: -b.eye.turn * Math.PI / 180, up: 1, light: b.lit ? 1 : 0, alpha: 1 }, ink);
 }
-new ResizeObserver(list => {
-  for (const e of list) sketch(benches.find(b => b.sketch === e.target));
-}).observe(benches[0].sketch);
-for (const b of benches) sketch(b);
+function hold(b) { if (!live(b)) sketch(b); }
 
 // ---- the lights of the room ----
 
 function room(dark) {
-  for (const b of benches) { b.lit = dark && !!b.light; show(b); if (b !== here) sketch(b); }
+  for (const b of benches) { b.lit = dark && !!b.light; show(b); hold(b); }
 }
 addEventListener('lights', () => {
   const was = ink.dark;
@@ -157,7 +210,14 @@ addEventListener('lights', () => {
 room(ink.dark);
 function arrive() {
   const b = benches.find(b => b.el.dataset.key === decodeURIComponent(location.hash.slice(1)));
-  if (b?.light) { b.lit = true; show(b); }
+  if (b?.light) { b.lit = true; show(b); hold(b); }
 }
 addEventListener('hashchange', arrive);
 arrive();
+
+drawings = new Map((await (await fetch(document.querySelector('[data-rings]').dataset.rings)).json()).map(o => [o.key, prepare(o)]));
+let later;
+new ResizeObserver(() => {
+  clearTimeout(later);
+  later = setTimeout(() => benches.forEach(hold), later ? 120 : 0);
+}).observe(benches[0].sketch);

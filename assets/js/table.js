@@ -20,13 +20,25 @@ const read = text => (text ?? '').trim().split(/\s*,\s*/).map(t => t.split(/\s+/
   .map(([key, x, y, turn]) => ({ key, x: Number(x), deep: Number(y), turn: Number(turn ?? 28) * Math.PI / 180 }));
 const settings = { wide: read(scene.dataset.wide), narrow: read(scene.dataset.narrow) };
 
+// Half the width of a lamp from the side, on 24 lines from top to bottom, in millimetres from its middle. It turns, so
+// every outline counts as a full circle.
+function outline(o) {
+  const discs = [...o.rings.map(r => [r.z, r.reach]), ...o.lines.flatMap(l => l.points.map(p => [p.z, Math.hypot(p.x, p.y) + l.round]))]
+    .map(([z, r]) => [z * LIFT, r, r * RISE + 0.01]);
+  const top = Math.max(...discs.map(([y, , deep]) => y + deep)), low = Math.min(...discs.map(([y, , deep]) => y - deep));
+  return Array.from({ length: 25 }, (_, i) => {
+    const at = top + (low - top) * i / 24;
+    return [Math.max(...discs.map(([y, r, deep]) => r * Math.sqrt(Math.max(0, 1 - ((at - y) / deep) ** 2)))), at];
+  });
+}
+
 const lamps = [...objects.values()].map(o => {
-  const link = document.createElement('a'), l = { o, link, turn: 0, on: false, light: 0, hot: false, shown: false };
+  const link = document.createElement('a'), l = { o, link, shape: outline(o), turn: 0, on: false, light: 0, hot: false, shown: false };
   link.href = `${home.pathname}#${o.key}`;
-  link.innerHTML = nameTag(o);
+  link.innerHTML = `${nameTag(o)}<i></i><i></i>`; // the name, its place on the table, and the lamp itself
   let touched = false;
   link.addEventListener('pointerenter', e => e.pointerType === 'mouse' && point(l));
-  link.addEventListener('pointerleave', e => e.pointerType === 'mouse' && document.activeElement !== link && point(null));
+  link.addEventListener('pointerleave', e => e.pointerType === 'mouse' && !link.matches(':focus-visible') && point(null));
   link.addEventListener('pointerdown', e => { touched = e.pointerType !== 'mouse'; });
   link.addEventListener('click', e => {
     if (touched && hot !== l) { e.preventDefault(); point(l); }
@@ -45,7 +57,7 @@ const lamps = [...objects.values()].map(o => {
   });
   return l;
 });
-document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !nav.contains(e.target)) point(null); });
+document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest?.('.cells a')) point(null); });
 
 let ink = inks(), hot = null, W = 0, H = 0, s = 1, frame = 0, last = 0, seen = false;
 
@@ -84,16 +96,23 @@ function settle() {
   }
   // The far ones first, so that the near ones stand in front of them, on the paper and under the pointer.
   lamps.sort((a, b) => (b.deep ?? 0) - (a.deep ?? 0));
+  // Moving a link takes the keyboard away from it, so they move only when their order has changed.
+  const links = lamps.map(l => l.link), held = document.activeElement;
+  if (links.some((link, i) => nav.children[i] !== link)) nav.append(...links);
+  if (links.includes(held) && !held.hidden) held.focus({ preventScroll: true });
   for (const l of lamps) {
     if (!l.shown) continue;
     const { o, link } = l, high = o.height * LIFT * s, half = o.reach * s, edge = o.reach * RISE * s, tag = link.firstChild;
-    nav.append(link);
-    link.style.cssText = `width: ${2 * half}px; height: ${high + edge * 1.4}px; transform: translate(${l.x - half}px, ${l.y - high - edge * 0.4}px)`;
+    link.style.cssText = `left: ${l.x - half}px; top: ${l.y - high - edge * 0.4}px; width: ${2 * half}px; height: ${high + edge * 1.4}px`;
+    // The lamp itself, with a little to spare around it, inside a box that is as wide as the widest part.
+    const span = o.span * s + 3, spot = ([r, y], side) => `${span + side * (r * s + 2)}px ${high / 2 + edge * 0.4 + 20 - y * s}px`;
+    link.lastChild.style.cssText = `inset: -20px ${half - span}px; clip-path: polygon(${[...l.shape.map(p => spot(p, 1)), ...[...l.shape].reverse().map(p => spot(p, -1))]})`;
     const wide = tag.offsetWidth / 2, mid = Math.max(wide + 4, Math.min(W - wide - 4, l.x));
     tag.style.transform = `translate(${mid - l.x + half - wide}px, ${high + edge * 1.4 + 6}px)`;
   }
-  const row = lamps.filter(l => l.shown).sort((a, b) => a.x - b.x);
-  for (const l of lamps) l.link.tabIndex = l === row[0] ? 0 : -1;
+  const row = lamps.filter(l => l.shown).sort((a, b) => a.x - b.x), first = row.find(l => l.link === document.activeElement) ?? row[0];
+  for (const l of lamps) l.link.tabIndex = l === first ? 0 : -1;
+  if (hot && !hot.shown) point(null);
 }
 
 function paint() {
