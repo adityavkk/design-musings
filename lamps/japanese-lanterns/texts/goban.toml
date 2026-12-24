@@ -19,3 +19,4 @@ alt = "A thick white block on four black feet, with a black top full of small ro
 seconds = [1.2, 1.2]
 turn = 24
 pitch = 37
+full_infill = ["white"]

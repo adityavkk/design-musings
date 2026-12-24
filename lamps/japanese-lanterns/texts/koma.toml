@@ -17,3 +17,4 @@ Print the white body with a brim and full infill. It is the slowest part, and it
 alt = "A white lantern shaped like a spinning top, with a black pointed lid full of small round holes in spirals, a thin fluted stem, and a black tip that stands in a small round foot."
 pitch = 34
 seconds = [8.5, 3.2]
+full_infill = ["white"]

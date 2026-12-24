@@ -35,12 +35,12 @@ def hanging(m, reach=REACH, bridge=0.0):
 
 
 def thin(m, least=2 * LINE - 0.06, step=0.6):
-    """[(height, mm2)] of walls thinner than two printed lines."""
+    """[(height, mm2)] of walls thinner than two printed lines. Crumbs under 0.1 mm2 are only the corners of an outline."""
     out = []
     for z, here in layers(m, step):
         gone = here - _round(_round(here, -least / 2), least / 2 + 0.03)
-        if gone.area() > 0.6:
-            out.append((z, round(gone.area(), 2)))
+        if (a := sum(c.area() for c in gone.decompose() if c.area() > 0.1)) > 0.6:
+            out.append((z, round(a, 2)))
     return out
 
 

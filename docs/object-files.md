@@ -5,6 +5,7 @@ Every object on the site is drawn in the browser from two files that its program
 ```
 <project>/3d-models/<object>/<part>.stl      print files, each part lying the right way up on the bed, in millimetres
 <project>/3d-models/<object>/bed-white.stl   all white parts of one object on one bed (the same for black)
+<project>/3d-models/<object>/fit-test.stl    for some objects, a small print that shows whether two parts fit
 <project>/web/<object>.json, .bin            the same parts, lightened, for the page
 <project>/rings.json                         outlines of all objects of the project, for the line drawings
 ```

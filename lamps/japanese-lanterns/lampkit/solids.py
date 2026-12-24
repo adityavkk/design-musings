@@ -96,6 +96,12 @@ def prism(cs, z0, z1):
     return cs.extrude(z1 - z0).translate([0, 0, z0])
 
 
+def wedge(angle, width, r, z0, z1):
+    """Slice of a round cake around `angle`, `width` degrees wide."""
+    a = np.radians(np.linspace(angle - width / 2, angle + width / 2, max(3, int(width / 3))))
+    return prism(flat(np.vstack([[0, 0], np.stack([r * np.cos(a), r * np.sin(a)], -1)])), z0, z1)
+
+
 def around(m, n, turn=0.0):
     """n copies evenly around the z axis, joined."""
     return union([m.rotate([0, 0, turn + 360 / n * i]) for i in range(n)])

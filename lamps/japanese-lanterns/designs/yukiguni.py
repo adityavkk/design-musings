@@ -1,16 +1,16 @@
-"""Snow Country: one long ridge, half of it bare rock, half of it under snow, and a small train inside that carries the light.
+"""Snow Country: one mountain, half of it bare rock, half of it under snow, and a small train inside that carries the light.
 
 Both ends of the train are walls with three windows, and they just fit the opening in the black wall at the border. With
 the train in the black half, only its windows look out into the snow. Push it through, and the snow lights up.
 
-Everything is drawn where it stands: x runs along the ridge from the black mouth to the white one, with 0 at the border.
+Everything is drawn where it stands: x runs along the tunnel from the black mouth to the white one, with 0 at the border.
 """
 import numpy as np
 from manifold3d import CrossSection, JoinType, Manifold
 
 from lampkit import light
 from lampkit.model import Lamp, Move, Part, move
-from lampkit.solids import above, box, cylinder, filled, flat, ring, rounded, union
+from lampkit.solids import above, box, cylinder, flat, ring, rounded, union
 
 LINE = 0.42  # one printed line
 PAPER, ROCK = 2 * LINE, 3 * LINE  # the snow glows, the rock does not
@@ -32,21 +32,24 @@ PLAY = 0.4  # around the end walls, where they pass it
 STOP = LAP - DOOR / 2  # here an end wall closes the border
 RAIL = 2 * PAPER + GAP  # height of the rails
 
-# The land, in millimetres of bare rock.
-SNOW = 3.0  # so much more on the white half
+# The land, as the inside of the rock has it: three bodies with flat faces, each given by its corners as (x, y, height). The one
+# in the middle carries the summit and is widest at the border, so that both halves make one mountain, and on either side of it
+# a spur runs down to a mouth. Where two of them meet, a hollow is left between their crests. The first row is always the ridge,
+# which wanders a little so that neither end looks like a tent, the second is the front and the third the back.
+MIDDLE = [(-13, 0, 56.5), (-9, 1, 60.7), (7, 3, 69.7), (17.5, 2, 59.6),
+          (-17, -18, 41.5), (-18, -41.5, 0), (16, -42.5, 0), (-40, -29, 0), (40, -28, 0),
+          (-14, 18, 41.5), (-10, 40.5, 0), (5, 40.5, 0), (-40, 29, 0), (36, 27, 0)]
+LEFT = [(-6, 0, 57.5), (-20, -2, 56.2), (-44, 0, 46.9),
+        (-30, -21.5, 41), (-36, -34.5, 0), (-16, -40, 0), (-50, -21.5, 0),
+        (-27, 21.5, 42), (-34, 35.5, 0), (-3, 38, 0), (-50, 21.5, 0)]
+RIGHT = [(17, 2, 60.5), (42.5, 0, 43.4),
+         (29, -21, 38.5), (36, -35, 0), (16, -41, 0), (49, -18.5, 0),
+         (29.5, 20.5, 39), (37, 34, 0), (8, 35.5, 0), (49, 18.5, 0)]
+SNOW = 3.0  # it lies this thick on the white half, and rounds the edges that are sharp in the rock
+AIR = 1.0  # around the end walls of the train, inside the tunnel
 TOP, FOOT = 49.0, 57.0  # the mouths lean: how far they are from the border at the top of the tunnel, and on the ground
-# The ridge, as (x, height, how far behind the middle). It wanders, and at both ends it dives into the tunnel.
-RIDGE = np.array([(-62, 14, 0), (-49, 35, 0), (-41, 49, 0), (-33, 53, -2.5), (-22, 58.5, -5), (-14, 65, -6), (-6, 57.5, -2), (0, 55, 0),
-                  (5, 59.3, 1.3), (14, 68, 6.5), (21, 62.5, 6), (27, 57, 4.5), (34, 55, 2.5), (40, 50, 0.5), (47, 35, 0), (62, 14, 0)], float)
-# One spur runs down from each ear, and not straight: x on the ridge, on the shoulder of the tunnel, half way down and on
-# the ground, then how far out it is there and how far it stands out from the tunnel half way down. The other rows are the
-# ends and the border. The far side is the same, seen from behind.
-SPURS = np.array([(-47, -50, -53, -56, 22, 0), (-14, -25, -21, -33, 38, 4), (0, 0, 0, 0, 25, 0), (14, 26, 22, 35, 38, 4), (47, 50, 53, 56, 22, 0)], float)
-LEVELS = 0, 0.3, 0.6, 1
-BARE, DEEP = 0.2, 2.2  # the edges of the rock are sharp, and the snow rounds the same edges off
-CONTOURS = np.arange(9.4, 60, 11.5)  # heights of the lines on the snow. They cross the ridge only where it is steep
-RAISED = [(LINE * k / 4, 1.64 - k / 5) for k in (1, 2, 3, 4)]  # a drawn line, as (height, width) from its foot to its top
-ACROSS = np.linspace(-1, 1, 141) * np.abs(np.linspace(-1, 1, 141)) ** 0.3  # far foot, ridge, near foot; closer near the ridge
+CONTOURS = np.arange(8, 68, 7.0)  # heights of the lines on the snow, close enough together to look like a map
+RAISED = [(LINE * k / 6, 1.6 * np.sqrt(1 - ((k - 0.5) / 6) ** 2)) for k in range(1, 7)]  # a line in six steps: how far each stands out, and its width
 
 
 def arch(out=0.0):
@@ -55,43 +58,6 @@ def arch(out=0.0):
     upright = np.linspace(0, SPRING, 30, endpoint=False)
     right = np.r_[np.c_[np.full(30, WIDE + out), upright], np.c_[(WIDE + out) * (1 - u**2.6) ** (1 / 2.6), SPRING + (ROOF + out - SPRING) * u]]
     return np.r_[right, right[-2::-1] * [-1, 1]]
-
-
-def between(u, at, soft):
-    """How much each of the points `at` counts at u, going straight from one to the next, with the corners rounded."""
-    d = np.linspace(-1, 1, 9)
-    w = 1 - 0.9 * np.abs(d)
-    return np.array([np.interp(u + soft * d, at, row) for row in np.eye(len(at))]) @ w / w.sum()
-
-
-def downhill(u, more, soft):
-    """A line over the land, from its far foot over the ridge at u to its near foot, beside the spurs. Seen along the tunnel
-    it runs straight from the ridge to the ground, and where the tunnel is wider the tunnel shows through."""
-    high, back = between(u, RIDGE[:, 0], soft) @ RIDGE[:, 1:] + [more, 0]
-    share, side = between(u, SPURS[:, 0], soft), ACROSS > 0
-    near, far = share @ SPURS, share @ (SPURS[::-1] * [-1, -1, -1, -1, 1, 1])
-    x = u - near[0] + np.where(side, np.interp(abs(ACROSS), LEVELS, near[:4]), np.interp(abs(ACROSS), LEVELS, far[:4]))
-    wide, belly = np.where(side, near[4], far[4]) + more, np.where(side, near[5], far[5]) * np.minimum(abs(ACROSS) / 0.36, 1)
-    angle = np.interp(ACROSS, [-1, 0, 1], [0, np.arctan2(high, back), np.pi])
-    c, s = np.cos(angle), np.sin(angle)
-    slope = 1 / ((np.hypot(c - s * back / high, 0.02) - 0.02) / wide + s / high)  # the ridge is not quite sharp
-    skin = np.interp(abs(x), [LAP, 16], [4.2, 1.9]) if more else np.interp(abs(x), [0, 8], [1.7, 2.2])  # from the end wall to the outside
-    slim, thick = (np.interp(angle, np.arctan2(z, y), np.hypot(y, z)) for y, z in (arch(0).T, arch(5).T))
-    r = (slope**12 + (slim + (thick - slim) * skin / 5 + belly) ** 12) ** (1 / 12)  # the larger of the two, without an edge between them
-    y, z = r * c, r * s
-    return np.c_[x, np.clip(y, y[z > 0.5].min(), y[z > 0.5].max()), z]  # no knife edge on the ground
-
-
-def land(x0, x1, more, soft, inwards=0.0):
-    """Everything under the land from x0 to x1, or what is left of it `inwards` of its surface. It goes on below the ground.
-    There is a line at every bend of the ridge, so that its edges and the spurs come out clean."""
-    bends, even = RIDGE[:, 0], np.linspace(x0 - 3, x1 + 3, 76)
-    us = np.union1d(even[abs(np.subtract.outer(even, bends)).min(1) > 0.2], bends[(bends > x0 - 3) & (bends < x1 + 3)])
-    g = np.array([downhill(u, more, soft) for u in us])
-    n = np.cross(np.gradient(g, axis=1), np.gradient(g, us, axis=0))
-    g = g - inwards * n / np.linalg.norm(n, axis=-1, keepdims=True)
-    g = np.concatenate([g, g[:, [-1, 0]] * [1, 1, 0] - [0, 0, 3]], 1)
-    return filled(g) ^ box(x0, x1, -90, 90, -9, 90)
 
 
 def bar(shape, x0, x1):
@@ -109,10 +75,18 @@ def turned(m):
     return m.mirror([1, 0, 0])
 
 
+def land(x0, x1, more, tunnel):
+    """Everything under the land from x0 to x1. A ball runs over the corners: it makes the land thicker by `more` all round, and
+    rounds the edges by as much. The tunnel comes out at both ends, bigger than the end walls of the train by `tunnel`."""
+    ball = Manifold.sphere(more + 0.01, 48)  # inside the rock no thickness is left, only a point
+    bodies = [Manifold.batch_hull([ball.translate(corner) for corner in body]) for body in (MIDDLE, LEFT, RIGHT)]
+    return union([*bodies, bar(flat(arch(tunnel)), -90, 90)]) ^ box(x0, x1, -90, 90, -9, 90)
+
+
 def neck(out, x0, x1):
     """The black half where it goes into the white one, bigger all round by `out`."""
-    y = downhill(0, 0, BARE)[:, 1:]
-    return bar(flat(np.r_[y, y[[-1, 0]] * [1, 0] - [0, 3]]).offset(out, JoinType.Round, 2, 32), x0, x1)
+    outline = land(-1, 1, ROCK, AIR + ROCK).rotate([0, 0, -90]).rotate([-90, 0, 0]).slice(0)
+    return bar(outline.offset(out, JoinType.Round, 2, 32), x0, x1)
 
 
 def step(x, z):
@@ -128,7 +102,7 @@ def beyond(back=0.0):
 
 def drawn(solid, where):
     """Raised lines: the parts of a thicker solid that lie in `where`, in small steps, so that no layer hangs in the air."""
-    return union([solid(up) ^ where(wide) for up, wide in RAISED])
+    return union([solid(up) ^ where(wide, up) for up, wide in RAISED])
 
 
 def tracks(x0, x1, stop):
@@ -142,17 +116,22 @@ def tracks(x0, x1, stop):
 
 
 def snow():
-    solid = lambda up=0.0: land(0, FOOT, SNOW, DEEP, -up)
-    contours = drawn(solid, lambda wide: union([box(-1, 90, -90, 90, z - wide / 2, z + wide / 2) for z in CONTOURS]))
-    hem = drawn(solid, lambda wide: beyond(0.5 + wide) - beyond())
-    room = land(PAPER, FOOT + 3, SNOW, DEEP, PAPER + 0.02) + neck(GAP, -1, LAP)  # the mesh cuts corners, hence the 0.02
+    solid = lambda up=0.0: land(0, FOOT, ROCK + SNOW + up, AIR + PAPER + up)
+    # Each step of a line lies a little higher than the one below it, so that the line stands square on the leaning flank. The lines
+    # run over the ridge, and there a step stops where the ridge has come down to its lower edge, or it would end in a sliver. The
+    # ridge falls at 34 degrees, so straight up the snow is 1.2 times as thick as it is at right angles.
+    ridge = np.array([RIGHT[1], RIGHT[0], MIDDLE[2]])
+    until = lambda low: np.interp(low, ridge[:, 2] + 1.2 * (ROCK + SNOW), ridge[:, 0], left=90)
+    contours = drawn(solid, lambda wide, up: union([box(-1, until(low), -90, 90, low, low + wide) for low in CONTOURS + (up - wide) / 2]))
+    hem = drawn(solid, lambda wide, up: beyond(0.5 + wide) - beyond())
+    room = land(PAPER, FOOT + 3, ROCK + SNOW - PAPER, AIR) + neck(GAP, -1, LAP)
     return above(union([solid(), contours, hem]), 0) - above(room, PAPER) + tracks(LAP + GAP, FOOT - 3, STOP + WAY + ROCK / 2 + 0.1) - beyond()
 
 
 def rock():
-    solid = lambda up=0.0: land(-FOOT, 0, 0, BARE, -up)
-    hem = drawn(solid, lambda wide: turned(beyond(0.5 + wide) - beyond()))
-    room = above(land(-FOOT - 3, 0.01, 0, BARE, ROCK) + neck(-ROCK, 0, LAP - DOOR), PAPER) - step(-0.55, RAIL)
+    solid = lambda up=0.0: land(-FOOT, 0, ROCK + up, AIR + ROCK + up)
+    hem = drawn(solid, lambda wide, up: turned(beyond(0.5 + wide) - beyond()))
+    room = above(land(-FOOT - 3, 0.01, 0, AIR) + neck(-ROCK, 0, LAP - DOOR), PAPER) - step(-0.55, RAIL)
     shell = above(union([solid(), neck(0, -0.01, LAP), hem]), 0) - room + turned(tracks(-LAP, FOOT - 3, WAY - STOP + ROCK / 2 + 0.1))
     return shell - step(-0.2, PAPER + GAP) - above(bar(flat(arch(PLAY)), 1, 9), RAIL) - turned(beyond())
 
@@ -177,19 +156,23 @@ def train():
 
 
 def sketch():
-    """For the small line drawing: the land without an inside, the end of the train, and its windows and the tips of the ears
-    as sheets. The ground has a waist at the border, so that from above neither half passes for the whole lamp."""
+    """For the small line drawing: the land without an inside, the end of the train, and its windows as sheets. The ground has a
+    waist at the border, so that from above neither half passes for the whole lamp."""
     hole, face = above(bar(flat(arch(1.2)), TOP + 1, 99), 2), STOP + WAY + NOSE
-    white, black = land(0, FOOT, SNOW, DEEP) - beyond() - hole, land(-FOOT, 0, 0, BARE) - turned(beyond() + hole)
-    waist = CrossSection.hull_points([(-9, 45), (9, 45), (0, 22)])
+    white, black = land(0, FOOT, ROCK + SNOW, AIR + PAPER) - beyond() - hole, land(-FOOT, 0, ROCK, AIR + ROCK) - turned(beyond() + hole)
+    waist = CrossSection.hull_points([(-6, 50), (6, 50), (0, 22)])
     ground = (white + black).slice(0.5) - waist - waist.mirror([0, 1])
     solids = [("black", ground.extrude(1)), ("black", above(bar(rounded(CAR[0], 2 * (CAR[1] + RAIL), CAR[2]), TOP + 1, face), 1))]
     across, high, (w, h) = WINDOWS
-    sheets = [("white", 0, [(face + 0.2, y + i * w, RAIL + high + k * h) for i, k in ((-0.4, -0.4), (-0.4, 0.4), (0.4, 0.4), (0.4, -0.4))]) for y in across]
-    for colour, m, (x, top, back) in ("white", white, RIDGE[9] + [0, SNOW, 0]), ("black", black, RIDGE[5]):  # the two ears
-        foot = m.slice(top - 7).to_polygons()[0]
-        solids.append((colour, above(m, 1) - above(m, top - 7)))
-        sheets += [(colour, 0, [(*foot[foot[:, k].argmin()], top - 7), (x, back, top), (*foot[foot[:, k].argmax()], top - 7)]) for k in (0, 1)]
+    corners = [(-0.4, -0.4), (-0.4, 0.4), (0.4, 0.4), (0.4, -0.4)]
+    sheets = [("white", 0, [(face + 0.2, y + i * w, RAIL + high + k * h) for i, k in corners]) for y in across]
+    # The drawing would put a round cap on a top this small. So the uppermost millimetres are upright triangles instead, along the
+    # ridge, and for the summit another one across it.
+    for colour, half, at, last, ways in ("white", white, MIDDLE[2][:2], 9, (0, 1)), ("black", black, (0, 2), 10, (0,)):
+        top = half.bounding_box()[5]
+        foot = np.array([(*q, top - last) for q in half.slice(top - last).to_polygons()[0]])
+        solids.append((colour, above(half, 1) - above(half, top - last)))
+        sheets += [(colour, 0, [foot[foot[:, k].argmin()], (*at, top), foot[foot[:, k].argmax()]]) for k in ways]
     return {"solids": solids, "lines": sheets}
 
 

@@ -2,10 +2,11 @@
 
 Here the weight on the tray makes the whole figure bow. There is no joint and no spring. The hem is cut to two flat faces
 that meet in an edge. The figure stands on the one behind the edge and bows onto the one in front of it. The tea light sits
-low and far back, and pulls it up again.
+low and far back, with a thick heel of plastic behind it, and pulls it up again.
 
-The sums, with a light of 14 g: all in all it weighs 35 g, and the middle of that weight lies 6.6 mm behind the edge. The
-tray is 47 mm in front of it, so 5 g are enough. After the bow the middle is still 1.4 mm behind the edge, so it gets up.
+The sums, with full infill and a light of 14 g: all in all it weighs 36.5 g, and the middle of that weight lies 7.4 mm
+behind the edge. The tray is 47 mm in front of it, so 6 g are enough. After the bow the middle is still 2.3 mm behind the
+edge, so it gets up. With a light of 10 g that is 1.2 mm, and the edge prints to about half a millimetre.
 
 Everything is drawn from that edge: x is to its left hand, y runs backwards, z is the height above the table.
 """
@@ -15,7 +16,7 @@ from scipy.interpolate import CubicSpline
 
 from lampkit import light
 from lampkit.model import Lamp, Move, Part, move
-from lampkit.solids import box, cylinder, filled, flat, prism, revolve, ring, union
+from lampkit.solids import box, cylinder, filled, flat, prism, revolve, union
 
 LINE = 0.42  # one printed line
 PAPER = 2 * LINE  # thin enough to glow
@@ -24,6 +25,7 @@ FIT = 0.15  # gap per side of what slides in
 BOW = 12.0  # degrees between the two faces
 BACK = 14.5  # from the edge to the middle of the light; further back it takes more to make it bow, further forward it stays down
 FOOT = 4.0  # height of the floor it stands on
+RIM = 10.0  # height of the wall round it
 REACH = 47.0  # from the edge to the middle of the tray
 DISH = 17.5  # its radius
 HAND = 35.0  # height of the arms
@@ -173,20 +175,25 @@ def tray():
 
 def sole():
     """The floor behind the edge. It holds the light and clicks in over the thicker hem with three tabs, one at the heel and
-    one on each side. Everywhere else it goes through the hem freely."""
+    one on each side. Everywhere else it goes through the hem freely. At the heel the wall round the light is thick, as
+    ballast. Its top falls away there, so that it keeps less light from the robe."""
     low, cup, z = FOOT - 1.6, light.POCKET + light.WALL, np.array([0.0, 9])
     middle, deep, half = oval(z)
     reach = loft(z, middle, deep - 1.9, half - 1.9) + box(-11, 11, 20, 60, 0, 9) + box(-40, 40, 0, 9.5, 0, 9)
     floor = [robe(PAPER + FIT + 0.4 - d) ^ reach ^ box(-40, 40, 0, 60, low + d, FOOT - d) for d in (0, 0.2, 0.4)]
-    holder = cylinder(cup, low, FOOT) + ring(light.POCKET, cup, low, low + 5.6) - cylinder(light.SWITCH, 0, 9)
-    return union(floor) - cylinder(cup, 0, 9).translate([0, BACK, 0]) + holder.translate([0, BACK, 0])
+    up = np.array([FOOT, RIM - 2])
+    heel = loft(up, sum(oval(up)[:2]) - 2 - cup, cup + 0 * up, cup + 0 * up)  # leans like the back of the robe, 2 mm inside it
+    wall = Manifold.batch_hull([cylinder(cup, low, RIM).translate([0, BACK, 0]), heel])
+    room = cylinder(light.POCKET, FOOT, RIM + 1) + cylinder(light.SWITCH, 0, FOOT + 1)
+    return union([*floor, wall]) - room.translate([0, BACK, 0])
 
 
 def build():
     shift, names = move(y=MIDDLE), ("sole", "robe", "tray", "head", "hair")
     parts = [
         Part("sole", "Sole", "black", sole().translate([0, 0, 1.6 - FOOT]), [shift @ move(z=FOOT - 1.6)], (0, 0, 0),
-             "Prints flat. The light stands in the ring, and in front there is room for a finger to pull it all out again."),
+             "Prints flat, with full infill, because the thick heel helps the figure up. The light stands in the ring, and in front "
+             "there is room for a finger to pull it all out again."),
         Part("robe", "Robe", "white", kimono().rotate([180, 0, 0]).translate([0, 0, COLLAR]), [shift @ move(z=COLLAR, roll=180)], (0, 0, 32),
              "Prints upside down on its collar, so give it a wide brim.", bridge=6),
         Part("tray", "Tray", "black", tray(), [shift @ move(z=HAND - 0.6)], (0, -32, 32),
