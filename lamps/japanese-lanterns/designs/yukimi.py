@@ -41,7 +41,7 @@ TUCK, NOSE = 2.8, 4.8  # how far its foot lies inside the lip, and how high the 
 RIM, CROWN = 18.0, 6.0  # how deep it is at the rim, and how much deeper in the middle
 
 LANE = 11.75  # half as wide as an arm of light: the top of the snow never spans more than 11 mm from wall to wall
-REACH = 47.0  # how far out the walls in the snow go
+REACH = 48.6  # where the walls in the snow end: far enough out to carry the shoulder too, where the snow turns over
 
 # The arms of the roof carry twigs in pairs: where a pair starts, and how long it is. Far out they shade little of the snow.
 TWIGS = (38.5, 12.0), (46.0, 6.0)
@@ -141,7 +141,7 @@ def snow():
     side = hold + PAPER / 2
     walls = [wall(side / FLAT, REACH, 3), wall(side, REACH, 13).rotate([0, 0, 30])]  # to a corner, and to the middle of a side
     for way in (-30, 30):  # along both edges of an arm of light
-        walls.append(wall(side - 2 * LANE * FLAT, REACH - 2 * LANE, 0).rotate([0, 0, way]).translate([2 * LANE, 0, 0]))
+        walls.append(wall(side - 2 * LANE * FLAT, np.sqrt(REACH**2 - LANE**2) - 2 * LANE * FLAT, 0).rotate([0, 0, way]).translate([2 * LANE, 0, 0]))
     return union([shell, collar, around(union(walls), 6) ^ outer])
 
 

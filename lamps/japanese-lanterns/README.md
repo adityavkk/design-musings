@@ -2,33 +2,33 @@
 
 Fifteen small lamps for a 3D printer, lit by a battery tea light. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves. You can turn them, take them apart and look at their layers at [adityavkk.github.io/design-musings/lamps/japanese-lanterns](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/).
 
-Inspired by Japanese paper lanterns, Isamu Noguchi's Akari lamps, and the other makers in the [credits](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#credits). They grew out of [twelve studies](studies).
+They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang's printed lanterns. The [credits](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#credits) name many more makers. The set grew out of [twelve studies](studies).
 
-| Lamp | What it does | Height | White | Black |
-| --- | --- | --- | --- | --- |
-| [Four Moons](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#ariake) 有明 | A white lamp in a black sleeve with four moons cut into it, one for each side. | 84 mm | 19 g | 28 g |
-| [Ground Cherry](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hozuki) 鬼灯 | A black husk reduced to its veins, with a glowing berry inside. | 107 mm | 6 g | 28 g |
-| [Plum Year](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#bonbori) 雪洞 | A six-sided shade with a plum branch that changes season by season as you turn it. | 124 mm | 14 g | 26 g |
-| [Snow Rabbit](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#usagi) 雪うさぎ | A snow rabbit on a black tray, with leaves for ears. One of them turns. | 69 mm | 16 g | 26 g |
-| [Two Blinds](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#sudare) 簾 | Two crossed reed blinds over a white tube. A slight twist sends three pools of light climbing the sides. | 118 mm | 18 g | 38 g |
-| [Fair Weather](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#teru) てるてる坊主 | A weather doll that only gets its eyes once the sun has come out. | 92 mm | 15 g | 5 g |
-| [Snow Viewing](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yukimi) 雪見 | A garden lantern with snow on its roof. The snow is the lampshade. | 73 mm | 35 g | 28 g |
-| [Pocket Lantern](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#odawara) 小田原提灯 | A round black box, 47 mm high, that pulls out into a lantern. | 125 mm | 22 g | 25 g |
-| [Puffer](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#fugu) ふぐ提灯 | A puffer fish made from a round lantern, loose in its ring so that you can tilt it. | 75 mm | 29 g | 4 g |
-| [Firefly Bell](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hotaru) 蛍袋 | A white bellflower on a bent black stem. Touch it and it swings. | 124 mm | 12 g | 20 g |
-| [Evening Shower](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kumo) 夕立 | A white cloud that stands on its own rain. | 109 mm | 14 g | 24 g |
-| [Warm Table](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kotatsu) 炬燵 | A low table with a quilt, and a cat underneath that shows up when the light is on. | 54 mm | 25 g | 33 g |
-| [Goldfish](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kingyo) 金魚 | A plain white bowl, until you switch the light on and goldfish swim round its wall. | 65 mm | 24 g | 14 g |
-| [Spinning Top](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#koma) 独楽 | A spinning top with a light inside. Give it a twist and its dots turn into rings of light. | 84 mm | 20 g | 17 g |
-| [Evening Boat](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yakata) 屋形船 | A pleasure boat with lit windows. It floats level in a bowl of water. | 59 mm | 8 g | 40 g |
+| Lamp | What it does | Height | White | Black | Time |
+| --- | --- | --- | --- | --- | --- |
+| [Four Moons](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#ariake) 有明 | A white lamp in a black sleeve with four moons cut into it, one for each side. | 84 mm | 18 g | 27 g | 5 hours |
+| [Ground Cherry](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hozuki) 鬼灯 | A black husk reduced to its veins, with a glowing berry inside. | 107 mm | 6 g | 22 g | 5 hours |
+| [Plum Year](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#bonbori) 雪洞 | A six-sided shade with a plum branch that changes season by season as you turn it. | 124 mm | 14 g | 19 g | 4 hours |
+| [Snow Rabbit](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#usagi) 雪うさぎ | A snow rabbit on a black tray, with leaves for ears. One of them turns. | 69 mm | 16 g | 26 g | 5 hours |
+| [Two Blinds](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#sudare) 簾 | Two crossed reed blinds over a white tube. A slight twist sends three pools of light climbing the sides. | 118 mm | 18 g | 33 g | 10 hours |
+| [Fair Weather](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#teru) てるてる坊主 | A weather doll that only gets its eyes once the sun has come out. | 92 mm | 15 g | 6 g | 2 hours |
+| [Snow Viewing](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yukimi) 雪見 | A garden lantern with snow on its roof. The snow is the lampshade. | 73 mm | 37 g | 20 g | 6 hours |
+| [Pocket Lantern](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#odawara) 小田原提灯 | A round black box, 47 mm high, that pulls out into a lantern. | 125 mm | 22 g | 25 g | 5 hours |
+| [Puffer](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#fugu) ふぐ提灯 | A puffer fish made from a round lantern, loose in its ring so that you can tilt it. | 75 mm | 24 g | 4 g | 3 hours |
+| [Firefly Bell](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hotaru) 蛍袋 | A white bellflower on a bent black stem. Touch it and it swings. | 124 mm | 11 g | 14 g | 3 hours |
+| [Evening Shower](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kumo) 夕立 | A white cloud that stands on its own rain. | 109 mm | 14 g | 22 g | 4 hours |
+| [Warm Table](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kotatsu) 炬燵 | A low table with a quilt, and a cat underneath that shows up when the light is on. | 54 mm | 25 g | 19 g | 5 hours |
+| [Goldfish](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kingyo) 金魚 | A plain white bowl, until you switch the light on and goldfish swim round its wall. | 65 mm | 23 g | 12 g | 4 hours |
+| [Spinning Top](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#koma) 独楽 | A spinning top with a light inside. Give it a twist and its dots turn into rings of light. | 84 mm | 19 g | 12 g | 3 hours |
+| [Evening Boat](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yakata) 屋形船 | A pleasure boat with lit windows. It floats level in a bowl of water. | 59 mm | 7 g | 39 g | 5 hours |
 
 ## Print them
 
-- White and black PLA, 0.4 mm nozzle, 0.2 mm layers, 0.42 mm line width. No supports, no brim unless your bed needs one.
-- The STL files are in [`3d-models/`](3d-models), one folder per lamp. The files that start with `bed` pack all parts of a lamp onto as few beds as possible, white and black apart, and each part is also saved on its own, the right way up for printing. Units are millimetres.
-- Glowing walls are 0.84 mm (two lines). Check in your slicer that they slice as two lines with nothing between them. Slow outer walls, about 30 mm/s, glow more evenly.
+- White and black PLA, 0.4 mm nozzle, 0.2 mm layers, 0.42 mm line width, a 2 mm brim and no supports.
+- The STL files are in [`3d-models/`](3d-models), one folder per lamp. Files starting with `bed` pack a lamp's parts onto as few plates as possible, white and black separately, and each part is also saved on its own, the right way up for printing. Units are millimetres.
+- Glowing walls are 0.84 mm (two lines). Use the Arachne wall generator, which widens the two lines slightly on leaning walls, whereas Classic fills the gap with a thin extra line that would probably show when lit. Slow outer walls, around 30 mm/s, glow more evenly.
 - Use a battery tea light up to 39 mm wide. Never use a candle, as PLA softens around 55 °C and can burn. Pick one with a screw-down battery door and keep it away from small children, since swallowed button batteries are dangerous.
-- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, though real printers can still catch issues software misses, so start with one lamp.
+- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, and PrusaSlicer slices every bed without repairs. Grams and hours in the table are its estimates at 15% infill. It warns about weak spots in some lamps, mostly roofs and tops that close in mid-air, but raises no warnings on Four Moons, Plum Year, Two Blinds, Pocket Lantern, Evening Shower, Warm Table and Spinning Top, so start with one of those.
 
 ## Lamp by lamp
 
@@ -61,7 +61,7 @@ Files: [`3d-models/bonbori`](3d-models/bonbori). The shade takes the longest. Pu
 
 ### Snow Rabbit
 
-Files: [`3d-models/usagi`](3d-models/usagi). The snow body takes longest and prints open side down, seam at the tail. Give the nearly flat top plenty of cooling. Internal arches leaning 52 degrees carry it across bridges up to 5 mm, so expect a rough inside. The leaves print on their long inner edge to keep the stems strong. They hold by friction, so they may need light sanding or a wrap of tape.
+Files: [`3d-models/usagi`](3d-models/usagi). The snow body takes longest and prints open side down, seam at the tail. Give the nearly flat top plenty of cooling. Arches inside carry it every 6 mm, but a few lines at the very top hang up to 15 mm through the air, so expect a rough inside. The leaves print on their long inner edge to keep the stems strong. They hold by friction, so they may need light sanding or a wrap of tape.
 
 1. Press the two berries into the round holes in the face, plug first.
 2. Push the leaves into the two holes on top, without glue. The raised one goes on the rabbit’s left.
@@ -89,7 +89,7 @@ Files: [`3d-models/teru`](3d-models/teru). The cloth prints standing on its hem 
 
 ### Snow Viewing
 
-Files: [`3d-models/yukimi`](3d-models/yukimi). The snow is the slowest part. Hide its seam on a back corner and cool the top well, as it bridges up to 11 mm between the inner walls. Slopes top out at 49 degrees. The feet and six roof posts are thin and print last, so give their layers time to cool. Those posts are about 2 mm thick and 15 mm long, so take care lifting the roof off the bed.
+Files: [`3d-models/yukimi`](3d-models/yukimi). The snow is the slowest part and the hardest one in the whole set. Its top closes over 11 mm gaps between the inner walls, with some lines hanging up to 14 mm through the air, so cool it well and expect a rough underside. Hide the seam on a back corner. Slopes top out at 49 degrees. The feet and six roof posts are thin and print last, so give their layers time to cool. Those posts are about 2 mm thick and 15 mm long, so take care lifting the roof off the bed.
 
 1. Stand the white ring of windows in the body, with its six small corners up.
 2. Put a little glue on the feet and the inner sides of the six posts. Lower the roof over the ring until the posts stand on the corners of the body.
@@ -181,6 +181,7 @@ uv run build.py ariake          only this one
 uv run build.py --check         look for problems, write nothing
 uv run python -m lampkit.preview ariake ariake.png    a quick picture from six sides
 uv run pytest -n auto           all checks
+uv run python -m lampkit.slicer    slice every bed with PrusaSlicer, for the hours, grams and warnings
 uv run page.py                  write index.html and this README again
 ```
 

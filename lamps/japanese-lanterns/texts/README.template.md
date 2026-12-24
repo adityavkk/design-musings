@@ -2,19 +2,19 @@
 
 {count} small lamps for a 3D printer, lit by a battery tea light. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves. You can turn them, take them apart and look at their layers at [adityavkk.github.io/design-musings/lamps/japanese-lanterns]({site}).
 
-Inspired by Japanese paper lanterns, Isamu Noguchi's Akari lamps, and the other makers in the [credits]({site}#credits). They grew out of [twelve studies](studies).
+They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang's printed lanterns. The [credits]({site}#credits) name many more makers. The set grew out of [twelve studies](studies).
 
-| Lamp | What it does | Height | White | Black |
-| --- | --- | --- | --- | --- |
+| Lamp | What it does | Height | White | Black | Time |
+| --- | --- | --- | --- | --- | --- |
 {rows}
 
 ## Print them
 
-- White and black PLA, 0.4 mm nozzle, 0.2 mm layers, 0.42 mm line width. No supports, no brim unless your bed needs one.
-- The STL files are in [`3d-models/`](3d-models), one folder per lamp. The files that start with `bed` pack all parts of a lamp onto as few beds as possible, white and black apart, and each part is also saved on its own, the right way up for printing. Units are millimetres.
-- Glowing walls are 0.84 mm (two lines). Check in your slicer that they slice as two lines with nothing between them. Slow outer walls, about 30 mm/s, glow more evenly.
+- White and black PLA, 0.4 mm nozzle, 0.2 mm layers, 0.42 mm line width, a 2 mm brim and no supports.
+- The STL files are in [`3d-models/`](3d-models), one folder per lamp. Files starting with `bed` pack a lamp's parts onto as few plates as possible, white and black separately, and each part is also saved on its own, the right way up for printing. Units are millimetres.
+- Glowing walls are 0.84 mm (two lines). Use the Arachne wall generator, which widens the two lines slightly on leaning walls, whereas Classic fills the gap with a thin extra line that would probably show when lit. Slow outer walls, around 30 mm/s, glow more evenly.
 - Use a battery tea light up to 39 mm wide. Never use a candle, as PLA softens around 55 °C and can burn. Pick one with a screw-down battery door and keep it away from small children, since swallowed button batteries are dangerous.
-- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, though real printers can still catch issues software misses, so start with one lamp.
+- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, and PrusaSlicer slices every bed without repairs. Grams and hours in the table are its estimates at 15% infill. It warns about weak spots in some lamps, mostly roofs and tops that close in mid-air, but raises no warnings on {easy}, so start with one of those.
 
 ## Lamp by lamp
 
@@ -30,6 +30,7 @@ uv run build.py ariake          only this one
 uv run build.py --check         look for problems, write nothing
 uv run python -m lampkit.preview ariake ariake.png    a quick picture from six sides
 uv run pytest -n auto           all checks
+uv run python -m lampkit.slicer    slice every bed with PrusaSlicer, for the hours, grams and warnings
 uv run page.py                  write index.html and this README again
 ```
 

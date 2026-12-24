@@ -29,7 +29,7 @@ TILT, ASIDE = 7.0, 1.0  # the head leans, as if it were asking: degrees, and how
 
 VALLEY, SIDE, CORNER = 29.5, 36.0, 42.0  # radii at the hem: between the folds, on a small fold, at a corner of the cloth
 TURNED = 35.0  # degrees from the right to the first corner
-HUB, CROWN = 5.5, 1.5  # radius and thickness of the disc under the loop; the printer bridges it
+HUB, CROWN = 5.5, 1.9  # radius and thickness of the disc under the loop; the printer bridges it
 TAB = 2.0  # height of the four tabs that hold the foot
 
 ROPE, BAND = 1.0, 1.1  # radius of the cord, half the height of its ring
@@ -119,8 +119,8 @@ def seat(side):
 
 
 def tongue(play=0.0):
-    """The part of the loop that goes through the crown."""
-    return box(-1.5 - play, 1.5 + play, -0.7 - play, 0.7 + play, -2.1 - play, 0.3 + play)
+    """The part of the loop that goes into the crown, not through it: a printer cannot bridge around a hole."""
+    return box(-1.5 - play, 1.5 + play, -0.7 - play, 0.7 + play, -1.2 - play, 0.3 + play)
 
 
 def cloth():

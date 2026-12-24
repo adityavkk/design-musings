@@ -2,7 +2,7 @@
 
     uv run page.py
 
-Sizes, weights, part names and file sizes come from the files, so the page cannot disagree with them.
+Sizes, weights, hours, part names and file sizes come from the files, so the page cannot disagree with them.
 """
 import json
 import pathlib
@@ -14,6 +14,7 @@ from designs import ORDER
 HERE = pathlib.Path(__file__).parent
 SITE = "https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/"
 REPO = "https://github.com/adityavkk/design-musings/tree/main/lamps/japanese-lanterns"
+SLICED = json.loads((HERE / "3d-models" / "sliced.json").read_text())  # from lampkit/slicer.py
 COUNT = ("No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen "
          "Seventeen Eighteen Nineteen Twenty").split()
 
@@ -26,8 +27,10 @@ def lamps():
             yield {**tomllib.loads(text.read_text()), **json.loads(web.read_text())}
 
 
-def weight(lamp, colour):
-    return sum(p["grams"] * len(p["places"]) for p in lamp["parts"] if p["colour"] == colour)
+def cost(lamp):
+    """What it takes to print a lamp, in PrusaSlicer's estimate."""
+    it = SLICED[lamp["key"]]
+    return f"{it['white']:.0f} g", f"{it['black']:.0f} g", f"{it['hours']:.0f} hours"
 
 
 def beds(lamp, colour):
@@ -39,6 +42,11 @@ def beds(lamp, colour):
 
 def listed(items):
     return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} and {items[-1]}"
+
+
+def easy(all_):
+    """The lamps that PrusaSlicer has nothing to say against."""
+    return listed([x["name"] for x in all_ if not SLICED[x["key"]]["warnings"]])
 
 
 def paragraphs(text, indent=4):
@@ -75,6 +83,7 @@ def files(lamp):
 def section(lamp):
     w, d, h = (round(v) for v in lamp["size"])
     steps = "\n".join(f"          <li>{s}</li>" for s in lamp["steps"])
+    white, black, hours = cost(lamp)
     pull = escape(lamp["moves"][0]["title"] if lamp["moves"] else "Take it apart")
     turn = "".join(f' data-{k}="{lamp[k]}"' for k in ("turn", "pitch") if k in lamp)
     return f"""  <section class="piece wide" id="{lamp['key']}">
@@ -92,7 +101,7 @@ def section(lamp):
     </div>
     <div class="about">
 {paragraphs(lamp['story'], 6)}{photo(lamp)}
-      <p class="small num">{h} mm tall, {w if abs(w - d) < 3 else f'{w} by {d}'} mm wide. {weight(lamp, 'white'):.0f} g of white and {weight(lamp, 'black'):.0f} g of black.</p>
+      <p class="small num">{h} mm tall, {w if abs(w - d) < 3 else f'{w} by {d}'} mm wide. {white} of white, {black} of black and about {hours} of printing.</p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
@@ -109,15 +118,25 @@ def section(lamp):
 
 
 def part(s):
-    """A chapter below the lamps: text, perhaps a picture in the margin, perhaps an index of links."""
+    """A chapter below the lamps: text, perhaps a picture in the margin, perhaps links, perhaps more of these under small headings."""
     name = f' id="{s["id"]}"' if "id" in s else ""
     out = [f'    <h2{name}>{s["title"]}</h2>', paragraphs(s["text"])]
     if f := s.get("figure"):
         out.append(f'    <figure class="margin"><a href="{f["url"]}"><img src="{f["src"]}" width="{f["width"]}" height="{f["height"]}" loading="lazy" alt="{escape(f["alt"])}"></a><figcaption>{f["caption"]}</figcaption></figure>')
-    if rows := s.get("list"):
-        out.append('    <ul class="liked">\n' + "\n".join(
-            f'      <li><a href="{x["url"]}">{x["name"]}</a><p>{x["text"]}</p><p class="aside">{x["aside"]}</p></li>' for x in rows) + "\n    </ul>")
+    out += index(s)
+    for x in s.get("more", ()):
+        out += [f'    <h3>{x["title"]}</h3>', paragraphs(x["text"]), *index(x)]
     return "\n".join(out)
+
+
+def index(s):
+    """The links of a chapter: a `list` with room for a sentence each, and `names` for many at once."""
+    if rows := s.get("list"):
+        yield '    <ul class="liked">\n' + "\n".join(
+            f'      <li><a href="{x["url"]}">{x["name"]}</a><p>{x["text"]}</p><p class="aside">{x["aside"]}</p></li>' for x in rows) + "\n    </ul>"
+    if rows := s.get("names"):
+        yield '    <ul class="names">\n' + "\n".join(
+            f'      <li><a href="{url}">{name}</a> <span>{who}.</span> <p>{text}</p></li>' for name, url, who, text in rows) + "\n    </ul>"
 
 
 def in_a_row(n, *choices):
@@ -181,18 +200,18 @@ def page(all_, t):
 
 def readme(all_):
     rows = "\n".join(
-        f"| [{x['name']}]({SITE}#{x['key']}) {x['japanese']} | {x['line']} | {x['size'][2]:.0f} mm | {weight(x, 'white'):.0f} g | {weight(x, 'black'):.0f} g |"
+        f"| [{x['name']}]({SITE}#{x['key']}) {x['japanese']} | {x['line']} | {x['size'][2]:.0f} mm | {' | '.join(cost(x))} |"
         for x in all_)
     each = "\n\n".join(
         f"### {x['name']}\n\nFiles: [`3d-models/{x['key']}`](3d-models/{x['key']}). {' '.join(x['print'].split())}\n\n"
         + "\n".join(f"{i + 1}. {s}" for i, s in enumerate(x["steps"])) for x in all_)
     text = (HERE / "texts" / "README.template.md").read_text()
-    return text.format(site=SITE, rows=rows, each=each, count=COUNT[len(all_)]).strip() + "\n"
+    return text.format(site=SITE, rows=rows, each=each, count=COUNT[len(all_)], easy=easy(all_)).strip() + "\n"
 
 
 if __name__ == "__main__":
     made = list(lamps())
-    text = (HERE / "texts" / "page.toml").read_text().replace("{count}", COUNT[len(made)])
+    text = (HERE / "texts" / "page.toml").read_text().replace("{count}", COUNT[len(made)]).replace("{easy}", easy(made))
     (HERE / "index.html").write_text(page(made, tomllib.loads(text)))
     (HERE / "README.md").write_text(readme(made))
     print(f"index.html and README.md: {', '.join(x['name'] for x in made)}")

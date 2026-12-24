@@ -92,7 +92,7 @@ def snow():
     both = lambda m: m + m.mirror([0, 1, 0])
     # Most arches meet above the paper, which leaves the middle free. The two beside the ears are deeper and equally high, and
     # carry a small block around each stem. It starts as a level strip, 1 wide, from one arch to the other.
-    crown = lambda h: curve(h, *SIDE) - PAPER + 1.6 if abs(h - x) > 4 else curve(x, *SIDE) - PAPER - 1
+    crown = lambda h: curve(h, *SIDE) - PAPER + 1.0 if abs(h - x) > 4 else curve(x, *SIDE) - PAPER - 1
     inside = [arch(h, crown(h)) for h in HOOPS if -28 < h < 26]  # nearer the ends the snow is steep enough to print without
     wide = STEM + SNUG + PAPER
     block = arch(x, crown(x), 6) ^ box(x - 3, x + 3, y - wide, y + wide, crown(x) - RISE * (y + wide - 1), 60)

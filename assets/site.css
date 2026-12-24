@@ -205,9 +205,14 @@ a:hover, .word:hover { color: var(--signal); text-decoration-color: currentColor
 /* An index: the name, what it is, and in the margin who makes it and where. */
 .liked { grid-column: 1 / -1; margin-top: 0.9rem; }
 .liked li { display: grid; grid-template-columns: var(--name) calc(var(--measure) - var(--name)) calc(var(--gap) + var(--margin)); grid-template-rows: auto 1fr; align-items: baseline; padding-block: 0.4rem; --name: 11.5rem; }
-.liked li > a { grid-row: 1 / span 2; padding-right: 1rem; font-size: 1.1875rem; line-height: 1.5rem; text-wrap: balance; }
+.liked li > :is(a, span) { grid-row: 1 / span 2; padding-right: 1rem; font-size: 1.1875rem; line-height: 1.5rem; text-wrap: balance; }
 .liked p { margin: 0; font-size: 1.0625rem; line-height: 1.5rem; color: var(--ink-2); text-wrap: pretty; }
 .liked .aside { grid-column: 3; margin: 0 0 0 var(--gap); }
+/* Many names at once, in columns: what it is called, who made it and where, one sentence. */
+.names { grid-column: 1 / -1; }
+.names li { break-inside: avoid; padding-block: 0.45rem; text-wrap: pretty; }
+.names span { display: block; font-size: 0.9375rem; color: var(--ink-3); }
+.frame .names p { margin: 0; color: var(--ink-2); }
 /* With a picture in the margin, who and where moves under the sentence. */
 @media (width >= 62.5em) {
   .margin + .liked { grid-column: 1; }
@@ -267,7 +272,7 @@ a:hover, .word:hover { color: var(--signal); text-decoration-color: currentColor
 .all summary { display: inline-block; cursor: pointer; list-style: none; }
 .all summary::-webkit-details-marker { display: none; }
 .all[open] > summary { font-weight: 560; text-decoration-color: transparent; }
-.seasons { columns: 3 17rem; column-gap: 2.5rem; margin: 1rem 0; font-size: 1rem; line-height: 1.4rem; }
+.seasons, .names { columns: 3 17rem; column-gap: 2.5rem; margin: 1rem 0; font-size: 1rem; line-height: 1.4rem; }
 .seasons li { display: grid; grid-template-columns: 7.25rem 1fr; padding-block: 0.22rem; break-inside: avoid; }
 .seasons .when { color: var(--ink-3); font-variant-numeric: lining-nums tabular-nums; }
 .seasons [lang] { color: var(--ink-3); white-space: nowrap; }
