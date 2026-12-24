@@ -1,0 +1,19 @@
+line = "A black husk worn down to its veins, with a glowing berry inside."
+story = """
+The ground cherry wears its fruit in a red paper husk. In autumn the red fades, and sometimes a skeleton of veins stays on the plant all winter. Its name can be written with the characters for demon and light. At Bon, when the spirits of the dead are welcomed home, it is set out in gardens and on house altars.
+
+The veins here are drawn the way a leaf divides. The largest opening is split again and again by one more vein, each thinner than the last. All of them climb, so the husk prints without supports. When the light is on, ten fine lines show on the crown of the berry: the fins that held it up during the print are still inside.
+"""
+steps = [
+  "Stand the light in the foot, with its switch over the hole underneath.",
+  "Put the berry over the low ring around the light.",
+  "Lower the husk until its five notches find the five teeth on the foot. It fits in five positions.",
+  "Nothing is glued. To lift the husk off, take its tip between two fingers.",
+]
+print = """
+The husk is the slowest part. One layer can be forty separate dots, so use dry filament, and slow down for the thin tip. Its veins lean about 50 degrees from upright at most.
+
+The flat crown of the berry rests on ten fins inside it. The gaps between them are up to 8 mm wide, and the star where they meet is 11 mm across, so cool it well. It may come out rough inside, where nobody looks. Put its seam at the back.
+"""
+alt = "A drop-shaped net of black veins with a bent tip, on a low black foot with a stem. A round white berry sits inside."
+seconds = [2.2]

@@ -1,6 +1,6 @@
 // The cover: every object is a cell on a thread. Point at one and it stands up and lights;
 // the light then walks along the threads to its neighbours.
-import { prepare, draw, wall, random, smooth, css } from './rings.js';
+import { prepare, draw, wall, random, smooth, css, nameTag } from './rings.js';
 import { inks } from './lights.js';
 import { pools } from './pools.js';
 
@@ -16,14 +16,11 @@ let threads = [], ink, W = 0, H = 0, time = 0, last = 0, frame = 0, seen = false
 
 for (const source of plate.dataset.rings.trim().split(/\s+/)) {
   const [url, size] = source.split('@'), home = new URL('.', new URL(url, location));
-  const list = await (await fetch(url)).json(), title = document.querySelector(`#musings a[href="${url.replace('rings.json', '')}"]`);
-  for (const one of list) {
+  for (const one of await (await fetch(url)).json()) {
     const o = prepare(one), rnd = random('cell ' + o.key), link = document.createElement('a');
     link.href = `${home.pathname}#${o.key}`;
     link.tabIndex = cells.length ? -1 : 0;
-    link.innerHTML = '<span class="tag"><b></b> <span></span></span>';
-    link.querySelector('b').textContent = o.name;
-    link.querySelector('.tag span').textContent = title?.textContent ?? '';
+    link.innerHTML = nameTag(o);
     const c = {
       o, link, rnd, size: size * (0.86 + 0.34 * rnd()), turn: rnd() * 6.28, spin: (rnd() < 0.5 ? -1 : 1) * (0.02 + 0.02 * rnd()),
       phase: [rnd() * 6.28, rnd() * 6.28], up: 0, light: 0, until: 0, fade: 1, near: [], x: 0, y: 0, ax: 0, ay: 0,

@@ -1,27 +1,26 @@
 # Design musings
 
-Small objects, drawn by programs, printed and lit.
+Small objects, and the ideas they start from. Lamps first.
 
-**Explore them at [adityavkk.github.io/design-musings](https://adityavkk.github.io/design-musings/).** Point at a cell to stand a lamp up, press a lamp to switch its light, or turn the lights of the whole site off.
+**Explore them at [adityavkk.github.io/design-musings](https://adityavkk.github.io/design-musings/).** Point at a lamp to light it, open one to turn it, take it apart and watch it print, or turn off the lights of the whole site.
 
 ## What is here
 
 | Folder | What it holds |
 | --- | --- |
-| [`3d-models/`](3d-models) | Things to print. |
-| [`3d-models/december-lanterns`](3d-models/december-lanterns) | Twelve little lanterns, drawn closely after Annie Tang's December Advent set. |
-| `assets/` | Styles, type and drawing code of the site. |
-| `tools/` | Small scripts that prepare the drawings. |
-
-New paper lamps with their print files are on the way.
+| [`lamps/`](lamps) | Lamps I design, and lamps I like. |
+| [`lamps/japanese-lanterns/`](lamps/japanese-lanterns) | Small paper-like lanterns for a 3D printer. The print files are in its [`3d-models/`](lamps/japanese-lanterns/3d-models) folder, next to the program that draws them. |
+| [`assets/`](assets) | Styles, type and drawing code of the site. |
+| [`tools/`](tools) | Small scripts that prepare the drawings. |
+| [`docs/`](docs) | [How the object files are built up](docs/object-files.md). |
 
 ## How the site works
 
 The repository is the site. There is no build step: GitHub Pages serves the files as they are. To look at it on your own computer, run `python3 -m http.server` in this folder and open the address it prints.
 
-The line drawings are not pictures. Every object is cut into its print layers, and the page draws the outlines of those layers. From above they look like the growth rings of a cell, from the side like the lamp.
+The drawings are not pictures. Every object is cut into its print layers, and the page draws the outlines of those layers. From above they look like the growth rings of a cell, from the side like the lamp. The viewer on the lantern pages engraves the real print files, line by line, on the graphics card.
 
-The lines around the lit lamps on the cover are real light: each one joins the spots on the table that get equally much of it. One lamp alone makes circles. Where the light of two lamps meets, their lines run together.
+The lines around the lit lamps are real light: each one joins the spots on the table that get equally much of it. One lamp alone makes circles. Where the light of two lamps meets, their lines run together.
 
 ## Type
 

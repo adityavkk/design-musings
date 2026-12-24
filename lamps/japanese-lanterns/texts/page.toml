@@ -1,0 +1,102 @@
+# The words of the page and of the README. Each lamp has its own file next to this one.
+# {count} is the number of lamps on the page. Sizes, weights and part names come from the print files.
+
+description = "{count} small lamps for a 3D printer, each starting with something Japanese. Turn them, light them, take them apart and print them."
+deck = "{count} small lamps for a 3D printer. Each one starts with something Japanese, and does one thing you would not expect."
+aside = "Inspired by Japanese paper lamps, by Annie Tang’s <a href=\"https://tangentobjects.com/products/3d-print-files-december-advent\">December Advent lanterns</a> and by other makers of small lanterns."
+
+[[parts]]
+title = "Where it began"
+text = """
+First came <a href="studies/">twelve studies</a>, drawn closely after Annie Tang’s December Advent lanterns. The lamps on this page are new. They keep the small scale, the soft white walls and the black details, and they take their ideas from elsewhere: a plant, a snowfall, a boat on the river, a wish for good weather.
+"""
+
+[[parts]]
+title = "Where the ideas come from"
+text = """
+Old lamps, prints and plants. These are the real things, and the makers who were there before me.
+"""
+
+[parts.figure]
+url = "https://www.metmuseum.org/art/collection/search/41057"
+src = "img/harunobu-plum-blossoms-at-night.webp"
+width = 720
+height = 1109
+alt = "A colour woodblock print. A woman on a veranda lifts a white six-sided paper lamp on a stick towards a flowering plum branch. Around her the night is flat black."
+caption = "Suzuki Harunobu, Woman Admiring Plum Blossoms at Night, about 1766. The Metropolitan Museum of Art, New York."
+
+[[parts.list]]
+name = "Ariake andon"
+url = "https://museumcollection.tokyo/en/works/6558873"
+text = "The bedside lamp behind Four Moons. It spent the evening on its box and the night inside it."
+aside = "Japan, 19th century. Edo-Tokyo Museum."
+
+[[parts.list]]
+name = "Odawara lantern"
+url = "https://museumcollection.tokyo/en/works/6238912"
+text = "A traveller’s lantern. Push its two lids together, and the paper folds away between them."
+aside = "Japan. Edo-Tokyo Museum."
+
+[[parts.list]]
+name = "Fugu lantern"
+url = "https://pittrivers-object.blogspot.com/2022/06/a-toxic-fascination-pufferfish-fugu-in.html"
+text = "A real puffer fish, dried, with a light inside. Such lanterns were toys, souvenirs and restaurant signs."
+aside = "Collected in 1909. Pitt Rivers Museum, Oxford."
+
+[[parts.list]]
+name = "Snow rabbit on a tray"
+url = "https://www.metmuseum.org/art/collection/search/45396"
+text = "A boy holds a snow rabbit on a lacquer tray, and a woman paints its eyes."
+aside = "Painting, about 1780. The Metropolitan Museum of Art, New York."
+
+[[parts.list]]
+name = "Sudden Shower over Shin-Ohashi Bridge and Atake"
+url = "https://www.metmuseum.org/art/collection/search/55433"
+text = "Rain drawn as a net of fine crossing lines, cut into wood."
+aside = "Utagawa Hiroshige, 1857. The Metropolitan Museum of Art, New York."
+
+[[parts.list]]
+name = "Hyphae"
+url = "https://n-e-r-v-o-u-s.com/projects/networks/hyphae/"
+text = "Lamps grown by a program, the way a leaf grows its veins. No two are alike."
+aside = "Nervous System, 2011."
+
+[[parts.list]]
+name = "A lamp after Physalis alkekengi"
+url = "https://re.public.polimi.it/handle/11311/1187027"
+text = "The same plant as Ground Cherry, five years before mine, printed and with veins drawn by a program."
+aside = "Graziosi and others, Politecnico di Milano, 2021."
+
+[[parts.list]]
+name = "Mouse lamp"
+url = "https://colbase.nich.go.jp/collection_items/kyohaku/M%E7%94%B264?locale=en"
+text = "The best trick of all. The mouse is hollow and full of oil. When the dish runs low, more drips from its mouth."
+aside = "Japan, 18th to 19th century. Kyoto National Museum."
+
+[[parts]]
+title = "How to print them"
+text = """
+White and black PLA, 0.2 mm layers, a 0.4 mm nozzle, no supports. White and black parts lie on separate beds, so a printer with a single nozzle can make every lamp. Each bed fits a plate of 220 by 140 mm.
+
+The walls that glow are two printed lines thick, 0.84 mm. Set the line width to 0.42 mm, and check in the slicer that those walls come out as two lines with nothing between them. Slow, even outer walls glow best.
+"""
+
+[[parts]]
+title = "Which light"
+text = """
+A battery tea light, up to 39 mm wide. Never a candle: PLA goes soft at about 55 degrees and can burn.
+
+Take one whose battery door closes with a screw, and keep it away from small children. A button battery is dangerous when it is swallowed.
+"""
+
+[[parts]]
+title = "Has anyone printed one yet?"
+text = """
+Not yet. The program that draws the lamps also checks them, layer by layer: nothing hangs in the air, no wall is thinner than two lines, moving parts run free, the light goes in, and every lamp stays on its feet when it leans by 14 degrees. A real printer may still have its own opinion, so start with one lamp.
+"""
+
+[[parts]]
+title = "Change them"
+text = """
+Each lamp is one short <a href="https://github.com/adityavkk/design-musings/tree/main/lamps/japanese-lanterns/designs">Python file</a> with its sizes at the top. Change a number, run <code>build.py</code>, and it checks the lamp and writes new print files.
+"""

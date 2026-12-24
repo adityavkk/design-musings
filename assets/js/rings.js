@@ -19,23 +19,35 @@ export function smooth(a, b, t) {
   return t * t * (3 - 2 * t);
 }
 
-// Even steps along a closed outline, starting at the same bearing on every ring.
+// The name that shows next to an object.
+export const nameTag = o => `<span class="tag"><b>${o.name}</b> <span lang="ja">${o.japanese ?? ''}</span></span>`;
+
+// Even steps along a closed outline. Every outline starts where it crosses the level line through its middle, on the
+// right, so that the points of two layers match.
 function even(path, n) {
-  const m = path.length / 2, at = new Float64Array(m + 1);
-  let first = 0, best = -Infinity;
+  const m = path.length / 2, x = i => path[2 * (i % m)], y = i => path[2 * (i % m) + 1];
+  let low = Infinity, high = -Infinity;
+  for (let i = 0; i < m; i++) { low = Math.min(low, y(i)); high = Math.max(high, y(i)); }
+  const level = (low + high) / 2;
+  let first = 0, start = -Infinity;
   for (let i = 0; i < m; i++) {
-    const v = path[2 * i] - Math.abs(path[2 * i + 1]) * 3;
-    if (v > best) { best = v; first = i; }
+    if (y(i) > level === y(i + 1) > level) continue;
+    const at = x(i) + (x(i + 1) - x(i)) * (level - y(i)) / (y(i + 1) - y(i));
+    if (at > start) { start = at; first = i; }
   }
-  const x = i => path[2 * ((i + first) % m)], y = i => path[2 * ((i + first) % m) + 1];
-  for (let i = 0; i < m; i++) at[i + 1] = at[i] + Math.hypot(x(i + 1) - x(i), y(i + 1) - y(i));
+  const px = [start], py = [level], at = [0];
+  for (let i = 1; i <= m + 1; i++) {
+    px.push(i > m ? start : x(first + i));
+    py.push(i > m ? level : y(first + i));
+    at.push(at[i - 1] + Math.hypot(px[i] - px[i - 1], py[i] - py[i - 1]));
+  }
   const out = new Float32Array(2 * n);
   for (let k = 0, i = 0; k < n; k++) {
-    const d = at[m] * k / n;
+    const d = at[m + 1] * k / n;
     while (at[i + 1] < d) i++;
     const t = (d - at[i]) / (at[i + 1] - at[i] || 1);
-    out[2 * k] = x(i) + (x(i + 1) - x(i)) * t;
-    out[2 * k + 1] = y(i) + (y(i + 1) - y(i)) * t;
+    out[2 * k] = px[i] + (px[i + 1] - px[i]) * t;
+    out[2 * k + 1] = py[i] + (py[i + 1] - py[i]) * t;
   }
   return out;
 }
@@ -49,10 +61,11 @@ function inside(p, x, y) {
 }
 
 const ROD = 4.6; // outlines smaller than this (mm) are legs, wires and slats, drawn as one line from layer to layer
+const FINE = 1.3; // where there is room, steps between layers are filled in down to this many mm, so that slopes stay smooth
 
 export function prepare(o) {
   const rnd = random(o.key), heights = [...new Set(o.rings.map(r => r[0]))];
-  const step = heights.length > 1 ? (heights.at(-1) - heights[0]) / (heights.length - 1) : 1;
+  const steps = heights.slice(1).map((z, i) => z - heights[i]).sort((a, b) => a - b), step = steps[steps.length >> 1] ?? 1;
   const mid = o.size[2] / 2;
   const rings = o.rings.map(([z, black, ...path]) => {
     const raw = path.map(v => v / 10), n = raw.length / 2;
@@ -70,7 +83,7 @@ export function prepare(o) {
     let wide = 0;
     for (let i = 0; i < 2 * n; i += 2) wide = Math.max(wide, Math.hypot(raw[i] - cx, raw[i + 1] - cy));
     return {
-      z: z - mid, black: !!black, reach, round, cx, cy, rod: round < ROD && wide < 2.4 * round + 1,
+      z: z - mid, black: black === 1, dull: black === 2, reach, round, cx, cy, rod: round < ROD && wide < 1.7 * round + 0.3, raw, nest: 0,
       points: even(raw, Math.max(24, Math.min(144, Math.round(wide * 2.6)))),
       weight: rnd() ** 1.4, start: rnd(), span: 0.06 + 0.2 * rnd(),
     };
@@ -85,6 +98,8 @@ export function prepare(o) {
       if (d < near) { near = d; r.next = q; }
     }
   }
+  const tied = new Set(rings.map(r => r.next));
+  for (const r of rings) if (r.rod && !r.next && !tied.has(r)) r.rod = false;
   // From above, a growth ring is an outline that lies wholly inside the one before it.
   const cells = [];
   for (const r of rings.filter(r => !r.rod && r.round > r.reach * 0.5).sort((a, b) => b.reach - a.reach)) {
@@ -93,8 +108,72 @@ export function prepare(o) {
     if (last) for (let i = 0; fits && i < r.points.length; i += 2) fits = inside(last.points, r.points[i], r.points[i + 1]);
     if (fits) cells.push(r);
   }
-  const heart = cells.at(-1);
-  return { ...o, rings, cells, heart: [heart.cx, heart.cy], flame: o.flame[2] - mid, step, height: o.size[2], reach: cells[0].reach };
+  const heart = cells.at(-1), layers = stack(rings, step), lines = (o.lines ?? []).map(l => thin(l, layers.own, mid));
+  for (const r of rings) delete r.raw;
+  return { ...o, rings, lines, layers, cells, heart: [heart.cx, heart.cy], flame: o.flame[2] - mid, step, height: o.size[2], reach: cells[0].reach, span: Math.max(...rings.map(r => r.reach), ...lines.flatMap(l => l.points.map(p => Math.hypot(p.x, p.y) + l.round))) };
+}
+
+// A thin part: a line of points such as a reed or a vein, or, without a radius, the edge of a sheet such as a leaf.
+// Each point knows which way it faces, away from the body beside it.
+function thin([black, round, ...p], layers, mid) {
+  const points = [];
+  for (let i = 0; i < p.length; i += 3) {
+    const x = p[i] / 10, y = p[i + 1] / 10, z = p[i + 2] / 10 - mid;
+    let nx = x, ny = y, near = Infinity, within = null;
+    for (const r of layers.reduce((a, b) => (Math.abs(b.z - z) < Math.abs(a.z - z) ? b : a)).rings) {
+      const c = r.points, n = c.length;
+      for (let k = 0; !r.rod && k < n; k += 2) {
+        const ax = c[k], ay = c[k + 1], bx = c[(k + 2) % n] - ax, by = c[(k + 3) % n] - ay;
+        const t = Math.max(0, Math.min(1, ((x - ax) * bx + (y - ay) * by) / (bx * bx + by * by || 1)));
+        const dx = x - ax - bx * t, dy = y - ay - by * t, d = Math.hypot(dx, dy);
+        if (d < near) { near = d; [nx, ny] = [dx, dy]; within = c; }
+      }
+    }
+    const long = (Math.hypot(nx, ny) || 1) * (within && inside(within, x, y) ? -1 : 1);
+    points.push({ x, y, z, nx: nx / long, ny: ny / long });
+  }
+  return { black: black === 1, dull: black === 2, round: round / 10, points };
+}
+
+// The outlines layer by layer, lowest first, with in-between layers where one outline turns into the next.
+function stack(rings, step) {
+  const layers = [], more = Math.max(1, Math.round(step / FINE));
+  for (const r of rings) {
+    if (layers.at(-1)?.z !== r.z) layers.push({ z: r.z, rings: [], between: false });
+    layers.at(-1).rings.push(r);
+  }
+  for (const { rings } of layers) {
+    for (const r of rings) r.nest = rings.filter(q => q !== r && q.round > r.round && inside(q.points, r.points[0], r.points[1])).length;
+  }
+  const out = [];
+  layers.forEach((layer, i) => {
+    out.push(layer);
+    const above = layers[i + 1]?.z - layer.z < 1.6 * step ? layers[i + 1] : null; // nothing but thin parts may lie between two layers
+    for (let k = 1; above && k < more; k++) out.push({ z: layer.z + (above.z - layer.z) * k / more, rings: [], between: true });
+    if (!above) return;
+    const met = new Set();
+    for (const r of layer.rings) {
+      if (r.rod) continue;
+      let next = null, least = Infinity;
+      for (const q of above.rings) {
+        const off = Math.hypot(q.cx - r.cx, q.cy - r.cy), ratio = q.round / r.round;
+        if (q.rod || q.black !== r.black || q.dull !== r.dull || q.nest !== r.nest || off > step + 0.35 * r.round || ratio < 0.5 || ratio > 2) continue;
+        if (off + Math.abs(q.round - r.round) < least) { least = off + Math.abs(q.round - r.round); next = q; }
+      }
+      const n = next && Math.max(r.points.length, next.points.length) / 2, a = next && even(r.raw, n), b = next && even(next.raw, n);
+      met.add(next);
+      for (let k = 1; k < more; k++) {
+        const t = k / more, at = out[out.length - more + k];
+        if (next) at.rings.push({ ...r, z: at.z, points: a.map((v, j) => v + (b[j] - v) * t), cx: r.cx + (next.cx - r.cx) * t, cy: r.cy + (next.cy - r.cy) * t, round: r.round + (next.round - r.round) * t });
+        else if (t <= 0.5) at.rings.push({ ...r, z: at.z });
+      }
+    }
+    // An outline without a partner goes on for half the way, so that nothing shows through where shapes split or join.
+    for (const q of above.rings) {
+      if (!q.rod && !met.has(q)) for (let k = Math.ceil(more / 2); k < more; k++) out[out.length - more + k].rings.push({ ...q, z: out[out.length - more + k].z });
+    }
+  });
+  return { all: out, own: layers, more };
 }
 
 // How far the outline seen from above reaches in a given direction, in mm.
@@ -225,27 +304,78 @@ function blend(ctx, o, v, ink, a) {
 }
 
 function fromTheSide(ctx, o, v, ink) {
-  const { s, light } = v, slab = o.step * s * v.lift, edge = 2.3;
-  const black = ink.dark ? mix(ink.paper, ink.ink, 0.1) : ink.ink, seam = ink.dark ? ink.ink : ink.paper;
+  const { s, light } = v, tall = o.step * s * v.lift, fine = tall > 2.6, edge = 2.3;
+  const layers = fine ? o.layers.all : o.layers.own, slab = fine ? tall / o.layers.more : tall;
+  // On dark paper white is a dim grey, and black is darker than the room.
+  const black = ink.dark ? ink.paper.map(v => v * 0.5) : ink.ink, white = ink.dark ? mix(ink.paper, ink.ink, 0.2) : ink.paper, seam = ink.dark ? ink.ink : ink.paper;
+  const far = r => r.cx * v.sin + r.cy * v.cos, runs = facing(o, v, layers);
   ctx.globalAlpha = 1;
   // A solid silhouette first, so that the outline is one line.
   ctx.strokeStyle = css(ink.ink);
-  for (const r of o.rings) r.rod ? rod(ctx, r, v, edge) : (trace(ctx, r.points, v, r.z), ctx.lineWidth = slab + edge, ctx.stroke());
-  for (const r of o.rings) {
-    const far = Math.hypot((r.z - o.flame) * 0.8, r.round) / 34;
-    const glow = r.black ? 0 : light * Math.max(0.3, Math.min(1, 1.35 - 0.4 * far * far));
-    ctx.strokeStyle = ctx.fillStyle = css(r.black ? black : mix(ink.paper, ink.lamp, glow));
-    if (r.rod) { rod(ctx, r, v, 0); continue; }
-    trace(ctx, r.points, v, r.z);
-    ctx.lineWidth = slab;
-    ctx.stroke();
-    ctx.fill();
-    ctx.globalAlpha = r.black ? 0.42 : 0.42 + 0.4 * r.weight;
-    ctx.strokeStyle = css(r.black ? seam : ink.dark && light > 0.5 ? mix(ink.paper, ink.lamp, 0.2) : ink.ink);
-    ctx.lineWidth = r.black ? 0.5 : 0.65 + 0.35 * r.weight;
-    ctx.stroke();
-    ctx.globalAlpha = 1;
+  for (const { rings } of layers) {
+    for (const r of rings) r.rod ? rod(ctx, r, v, edge) : (trace(ctx, r.points, v, r.z), ctx.lineWidth = slab + edge, ctx.stroke());
   }
+  for (const l of o.lines) line(ctx, l, v, edge);
+  const lines = list => {
+    for (const l of list ?? []) {
+      ctx.strokeStyle = css(l.black ? black : mix(white, ink.lamp, l.dull ? 0 : light));
+      line(ctx, l, v, 0);
+    }
+  };
+  for (const [i, { rings, between }] of layers.entries()) {
+    lines(runs.before[i]);
+    // What lies inside another outline is hidden by it. Side by side, the far one comes first.
+    for (const r of rings.length > 1 ? rings.toSorted((a, b) => b.nest - a.nest || far(b) - far(a)) : rings) {
+      const away = Math.hypot((r.z - o.flame) * 0.8, r.round) / 34;
+      const glow = r.black || r.dull ? 0 : light * Math.max(0.3, Math.min(1, 1.35 - 0.4 * away * away));
+      ctx.strokeStyle = ctx.fillStyle = css(r.black ? black : mix(white, ink.lamp, glow));
+      if (r.rod) { rod(ctx, r, v, 0); continue; }
+      trace(ctx, r.points, v, r.z);
+      ctx.lineWidth = slab;
+      ctx.stroke();
+      ctx.fill();
+      if (between) continue;
+      ctx.globalAlpha = r.black ? (ink.dark ? 0.3 : 0.42) : 0.42 + 0.4 * r.weight;
+      ctx.strokeStyle = css(r.black ? seam : ink.dark && light > 0.5 && !r.dull ? mix(ink.paper, ink.lamp, 0.2) : ink.ink);
+      ctx.lineWidth = r.black ? 0.5 : 0.65 + 0.35 * r.weight;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    lines(runs.after[i]);
+  }
+}
+
+// Thin parts go between the layers: what faces away from the eye comes before the layers beside it, what faces the eye after them.
+function facing(o, v, layers) {
+  const before = [], after = [];
+  const put = r => {
+    const at = Math.max(0, layers.findLastIndex(l => l.z <= (r.away ? r.low - r.round : r.high + r.round)));
+    ((r.away ? before : after)[at] ??= []).push(r);
+  };
+  for (const { black, dull, round, points } of o.lines) {
+    let run;
+    const back = p => p.nx * v.sin + p.ny * v.cos, whole = !round && points.reduce((sum, p) => sum + back(p), 0) > 0;
+    for (let i = 1; i < points.length; i++) {
+      const p = points[i - 1], q = points[i], away = round ? back(p) + back(q) > 0 : whole;
+      if (run?.away !== away) {
+        if (run) put(run);
+        run = { black, dull, round, away, points: [p], low: p.z, high: p.z };
+      }
+      run.points.push(q);
+      run.low = Math.min(run.low, q.z);
+      run.high = Math.max(run.high, q.z);
+    }
+    if (run) put(run);
+  }
+  return { before, after };
+}
+
+function line(ctx, l, v, edge) {
+  ctx.beginPath();
+  for (const p of l.points) ctx.lineTo(v.x + (p.x * v.cos - p.y * v.sin) * v.s, v.y - ((p.x * v.sin + p.y * v.cos) * v.rise + p.z * v.lift) * v.s);
+  if (!l.round) { ctx.closePath(); ctx.fillStyle = ctx.strokeStyle; ctx.fill(); }
+  ctx.lineWidth = Math.max(l.round && l.round < 0.6 ? 0.7 : 1.1, 1.9 * l.round * v.s) + edge;
+  ctx.stroke();
 }
 
 function rod(ctx, r, v, edge) {

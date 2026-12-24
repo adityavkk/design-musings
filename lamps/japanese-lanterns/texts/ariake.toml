@@ -1,0 +1,17 @@
+line = "A paper lamp and a black cover with four moons. A quarter turn brings the next one."
+story = """
+In old Japan a lamp like this stood by the pillow and burned all night. While people were awake, the paper lamp stood on top of its box. At bedtime it went inside, and light came out only through the moons cut into the box. It is said to be named after the ariake moon, the one that is still in the sky at daybreak. The Edo-Tokyo Museum keeps <a href="https://museumcollection.tokyo/en/works/6558873">one from the 19th century</a>.
+
+Here the box is a cover, open at both ends. In the evening the lamp stands on it. At night it goes over the lamp, and you turn the moon you want towards the bed: full, gibbous, half or crescent. Put the cover on upside down, and the moons wax instead of wane.
+"""
+steps = [
+  "Press the two halves of the cover together so that the moons match. A drop of glue in each corner keeps them there.",
+  "Stand the light in the foot. The hole underneath is for its switch.",
+  "Hold the paper box with its corners above the four lugs, lower it over the light and turn it an eighth.",
+  "Slide the cover over the paper box, either way up, or set the lamp on top of it.",
+]
+print = """
+Put the seams of the paper box and of the cover in a corner, where they show least. The paper box is the tallest part and takes the longest. No slope is steeper than 45 degrees, and nothing has to be bridged. Only at the tips of the crescent does a layer reach out by half a millimetre, so they come out slightly round.
+"""
+alt = "A small black box with soft corners, open at the top. A crescent moon is cut into its front and a half moon into its side, and a thin white line runs above its round black foot."
+seconds = [2.4, 2.2]

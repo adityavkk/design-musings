@@ -1,0 +1,19 @@
+line = "An egg of snow with leaves for ears. Turn one, and the rabbit listens the other way."
+story = """
+A snow rabbit sits on a tray: an egg of snow, two leaves for ears and two red berries for eyes. A haiku printed in 1774 warns that it grows thin while you stroke it. In <a href="https://www.metmuseum.org/art/collection/search/45396">a painting from about 1780</a>, a woman paints its eyes while a boy holds the tray.
+
+This one keeps its weight. The snow is a paper lantern lying on its side, and the hoops that draw its lines also hold up its back from inside. One ear is raised, as if it had heard something. It turns on its stem.
+"""
+steps = [
+  "Press the two berries into the round holes in the face, plug first.",
+  "Push the leaves into the two holes on top, without glue. The raised one goes on the rabbit’s left.",
+  "Switch the light on and stand it in the ring on the tray.",
+  "Lower the rabbit over the light until it sits around the low line on the tray. Lift it by its body later, because the ears come off.",
+]
+print = """
+The snow prints open side down, with its seam at the tail, and takes the longest. Its back is almost level on top, so give the last layers plenty of cooling. Arches inside carry it. They lean 52 degrees from upright, and the longest bridge is 5 mm. Expect a rough inside there.
+
+The leaves print on their long inner edge, which keeps the stems strong. The stems hold by friction, so they may need a little sanding, or a turn of tape.
+"""
+alt = "A white half egg with fine lines around it, two black leaves for ears, one of them raised, and two black berries for eyes, on a black tray with cut corners."
+seconds = [1.6, 1.8]

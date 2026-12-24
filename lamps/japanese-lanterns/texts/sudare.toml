@@ -1,0 +1,19 @@
+line = "Two blinds of black reeds lean in opposite ways. Turn one by a single reed, and three pools of light climb the lamp."
+story = """
+In summer, blinds of split bamboo or reeds hang in Japanese doors and windows. They let the wind through, and nobody can look from a bright street into a darker room. Around the year 1000, Sei Shonagon rolled one up so that her empress could see the snow.
+
+This lamp wears two of them round a tube of white paper. Their reeds lean in opposite ways, so light gets out only where the gaps of both line up. That happens in three round pools, one above the other. They drift when you walk past, and they climb when you turn the outer blind: by the time one reed has gone by, 3 mm, each pool is where the next one was.
+"""
+steps = [
+  "Lower the tea light into the stand, with its switch over the hole in the foot.",
+  "Put the outer blind over the inner one. Its ring rests on top.",
+  "Slide the white tube down the middle and press it into the stand.",
+  "Carry the lamp by its foot. To get at the light, hold the foot, pull the roof up and turn the stand over.",
+]
+print = """
+Every layer of the blinds is about fifty separate dots, so they print slowly. Dry filament keeps hairs out of the gaps. Line the seam of the white tube up behind a reed, and it disappears.
+
+The steepest slope is 45 degrees, at the edge of the foot, and the longest bridge is about 2 mm, from reed to reed. The tips at the lower end of the outer blind are free for 4 mm, and those are the ones to be careful with.
+"""
+alt = "A column of thin black reeds between a round white roof and a round black foot, with three round pools of light behind the reeds."
+seconds = [6, 2.5]

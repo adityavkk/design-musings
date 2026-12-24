@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lamps, design musings</title>
+<meta name="description" content="Lamps I design, and lamps I like.">
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t } catch {}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#design">Skip the drawing</a>
+<header class="masthead">
+  <a class="name" href="https://adityavkk.github.io/">Aditya</a>
+  <a class="here" href="../">Design musings</a>
+  <h1 class="here">Lamps</h1>
+  <button class="lights word" type="button" hidden>Lights off</button>
+</header>
+<main>
+  <section class="plate wide" aria-label="The lamps I design, drawn as cells on a thread" data-rings="japanese-lanterns/rings.json@1">
+    <canvas aria-hidden="true"></canvas>
+    <nav class="cells" aria-label="Lamps I design"></nav>
+  </section>
+  <p class="wide small hint">
+    <span class="for-mouse">Each cell is a lamp seen from above, drawn from its real print layers. The lines around a lit one join the spots that get the same light. Point at a lamp to stand it up.</span>
+    <span class="for-touch">Each cell is a lamp seen from above, drawn from its real print layers. The lines around a lit one join the spots that get the same light. Tap a lamp to stand it up, and again to open it.</span>
+  </p>
+  <section class="frame" id="design">
+    <h2 class="big">Lamps I design</h2>
+    <h3><a href="japanese-lanterns/">Japanese lanterns</a></h3>
+    <p>Small lamps for a 3D printer. Each starts with something Japanese and does one thing you would not expect. Turn them, light them, take them apart and print them.</p>
+    <p class="aside">They began with <a href="japanese-lanterns/studies/">twelve studies</a> drawn closely after Annie Tang’s December Advent lanterns.</p>
+  </section>
+  <section class="frame" id="like">
+    <h2 class="big">Lamps I like</h2>
+    <p>All by other people. The names lead to the makers.</p>
+    <h3>Indian architectural lamps</h3>
+    <p>Six table lamps by <a href="https://esmaric.in/product-category/miniature-architectural-lamps/">Esmaric</a>, a self-taught maker of miniatures in New Delhi.</p>
+    <ul class="liked">
+      <li><a href="https://esmaric.in/product/gopuram-lamp-the-temple-gateway-of-the-south/">Gopuram</a><p>The gate tower of a South Indian temple, five shrinking storeys above a tall doorway, with the light under a cloth shade.</p></li>
+      <li><a href="https://esmaric.in/product/vijaya-lamp/">Vijaya</a><p>The stone chariot of Hampi with the first tier of its lost tower put back, under a cloth shade.</p></li>
+      <li><a href="https://esmaric.in/product/sehar-haveli-lamp-miniature-urban-haveli-facade-handcrafted-heritage-light/">Sehar Haveli</a><p>A North Indian town house with a railed balcony. The square shade of printed cotton stands where the next storey would be.</p></li>
+      <li><a href="https://esmaric.in/product/jaipur-lamp-miniature-architectural-facade-handcrafted-heritage-light/">Jaipur</a><p>A Jaipur-style facade: a scalloped green arch round a door with gold-coloured panels, under a square shade of printed cotton.</p></li>
+      <li><a href="https://esmaric.in/product/aangan-a-living-courtyard-lamp/">Aangan</a><p>A traditional Indian courtyard: four red pillars round a small planter, lit through the open roof from the shade above.</p></li>
+      <li><a href="https://esmaric.in/product/nagara-lamp/">Nagara</a><p>A North Indian temple in miniature, from plinth to spire. The maker left off the sacred finial and put the light there.</p></li>
+    </ul>
+    <h3>Japanese-inspired and printable</h3>
+    <p>Small lanterns for a 3D printer, designed by Annie Tang of <a href="https://tangentobjects.com/">Tangent Objects</a> in California.</p>
+    <ul class="liked">
+      <li><a href="https://tangentobjects.com/products/3d-print-files-december-advent">December Advent Bundle</a><p>Twelve small ribbed lanterns, from egg and drum to gourd and cube, lit by LED tea lights.</p></li>
+      <li><a href="https://tangentobjects.com/products/3d-print-digital-download-pagoda">Pagoda</a><p>Three ribbed tiers on short black legs. The print files are free.</p></li>
+      <li><a href="https://tangentobjects.com/products/3d-print-digital-download-tomago-taiko">Tamago &amp; Taiko</a><p>An egg and a drum, ribbed like paper lanterns, each on three black legs.</p></li>
+      <li><a href="https://tangentobjects.com/products/3d-print-files-momo-mochi-tokkuri">Momo, Mochi &amp; Tokkuri</a><p>Three ribbed lanterns shaped like a peach, stacked rice cakes and a sake flask.</p></li>
+    </ul>
+    <h3>Indian artisanal lighting</h3>
+    <ul class="liked">
+      <li><a href="https://opaquestudio.in/products/parabola-floor-lamp">Parabola</a><p>A narrow teak arch with handmade green ceramic tiles set into both legs and a white globe light on top.</p><p class="aside">Opaque Studio, Greater Noida</p></li>
+      <li><a href="https://www.gulmoharlane.com/products/the-royal-palm-lamp-stand-antique-brass">Royal Palm</a><p>A metal lamp stand in an antique brass finish, shaped like a palm: scaly trunk, crown of curved leaves below the bulb.</p><p class="aside">Gulmohar Lane, Jaipur</p></li>
+      <li><a href="https://www.instagram.com/kaikraftzbysarita/reel/DgsE6QJI8vR/">Nila</a><p>A Prussian blue glass urn on a reclaimed wood base, under a hand-pleated shade made from a handwoven Kerala sari.</p><p class="aside">Kai Kraftz, Karjat</p></li>
+      <li><a href="https://tamarindtaless.com/product/chettinad-panel-lamps-reimagined-architectural-woodwork">Chettinad Panel Lamps</a><p>Carved wooden panels salvaged from old Chettinad homes, each turned into a table lamp with a plain linen shade.</p><p class="aside">Tamarind Taless, Noida and Coimbatore</p></li>
+      <li><a href="https://thisandthat.in/product-category/collections/light/">Niraba</a><p>The studio works with Dhokra metal and Sabai grass. Its lamps have shades of stitched grass, some on knobbly or looped metal, others on refurbished teak.</p><p class="aside">This and That, Ahmedabad</p></li>
+      <li><a href="https://www.advancednature.com/pages/lamps">Advanced Nature</a><p>Table and floor lamps made from waste and discarded materials, among them a spotted rabbit and a vase of glowing flowers.</p><p class="aside">Pune</p></li>
+      <li><a href="https://www.nameplaceanimalthing.com/products/mushroom-floor-lamps-set-of-two">Mushroom Floor Lamps</a><p>Tall mushrooms of hand-stitched fabric over a steel frame, lit from top to bottom so the ribs show as dark lines.</p><p class="aside">Name Place Animal Thing, Mumbai</p></li>
+      <li><a href="https://www.lxbxh.in/">Length Breadth Height</a><p>Sculptural lamps in alabaster, clay and Tyvek, from small wall lights to a painted totem of stacked lanterns.</p><p class="aside">Pune</p></li>
+    </ul>
+    <h3>Retro and functional</h3>
+    <ul class="liked">
+      <li><a href="https://www.amazon.com/dp/B0CR67T65Y">COSYLUX floor lamp</a><p>A mushroom in rust-red metal. A small bowl hides the bulb, so the light reflects off the white inside of the dome.</p><p class="aside">COSYLUX</p></li>
+      <li><a href="https://www.ikea.com/us/en/p/vaestmaerke-wireless-charger-with-lighting-90618432/">VÄSTMÄRKE</a><p>A shallow white glass bowl with a magnetic phone charger in the middle. Press the charger and light spreads through the glass.</p><p class="aside">IKEA, Älmhult</p></li>
+      <li><a href="https://www.logitechg.com/en-us/shop/p/litra-beam-lx-led-light">Litra Beam LX</a><p>A slim bar on a desk stand, lit on both sides: white light for your face, coloured light for the space behind.</p><p class="aside">Logitech G, Lausanne</p></li>
+    </ul>
+  </section>
+</main>
+<footer class="colophon">
+  <p><a href="../">All musings</a></p>
+  <a href="https://github.com/adityavkk/design-musings/tree/main/lamps">This folder on GitHub</a>
+</footer>
+<script type="module" src="../assets/js/lights.js"></script>
+<script type="module" src="../assets/js/cover.js"></script>
+</body>
+</html>

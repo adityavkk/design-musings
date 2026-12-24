@@ -1,0 +1,20 @@
+line = "A pleasure boat with lit windows. It floats level in a bowl of water."
+story = """
+A yakatabune is a pleasure boat with a roof like a house, made for evenings on the river. A court diary of 1017 already mentions two. In the 1650s one on the Sumida had nine rooms and a kitchen, and a comic verse says that such a boat comes like a mountain crawling out.
+
+This one has room for a tea light. By my sums it lies 14 mm deep in the water, swings back when you push it, and can lean 17 degrees before water reaches the rail. When it is lit, level lines appear behind the bars of its windows.
+"""
+steps = [
+  "Float the empty hull in a bowl for an hour. If it lets water in, brush the inside with clear varnish and let it dry.",
+  "Stand the paper box and the four window walls on a table, wide band down. Glue the walls to the box, end walls first, with the side that lay on the print bed against the paper.",
+  "Put a little glue on the ledges at both ends of the opening in the deck, and lower the cabin in.",
+  "Switch the light on and set it on the floor of the hull, between the two low curved ribs.",
+  "Lay the roof on with its longer overhang towards the bow. Its four tabs drop into the corners of the cabin.",
+]
+print = """
+Print the hull the way it floats, with three walls and the seam at the stern. It is the slowest part, and the one that keeps the water out. Its steepest slope is about 50 degrees from upright, and its longest bridge is a little over 10 mm, hidden under the foredeck.
+
+The roof stands on its long edge, 55 mm high on a footing 1.3 mm wide, so give it a brim.
+"""
+alt = "A small black boat with a high bow and a long curved roof. White windows between thin black bars run all round its cabin."
+seconds = [1.4]

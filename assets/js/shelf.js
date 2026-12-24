@@ -4,8 +4,8 @@ import { prepare, draw } from './rings.js';
 import { inks } from './lights.js';
 
 const shelf = document.querySelector('.shelf'), still = matchMedia('(prefers-reduced-motion: reduce)');
-const list = (await (await fetch(shelf.dataset.rings)).json()).map(prepare);
-const tall = Math.max(...list.map(o => o.height)), broad = Math.max(...list.map(o => o.reach));
+const list = (await (await fetch(shelf.dataset.rings)).json()).filter(o => shelf.querySelector(`[data-key="${o.key}"]`)).map(prepare);
+const tall = Math.max(...list.map(o => o.height)), broad = Math.max(...list.map(o => o.span));
 let ink = inks(), frame = 0, last = 0;
 
 const items = list.map((o, i) => {

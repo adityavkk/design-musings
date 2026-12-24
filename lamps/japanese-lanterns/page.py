@@ -1,0 +1,191 @@
+"""Write index.html and README.md from the texts and from the files that build.py made.
+
+    uv run page.py
+
+Sizes, weights, part names and file sizes come from the files, so the page cannot disagree with them.
+"""
+import json
+import pathlib
+import tomllib
+from html import escape
+
+from designs import ORDER
+
+HERE = pathlib.Path(__file__).parent
+SITE = "https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/"
+REPO = "https://github.com/adityavkk/design-musings/tree/main/lamps/japanese-lanterns"
+COUNT = ("No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen "
+         "Seventeen Eighteen Nineteen Twenty").split()
+
+
+def lamps():
+    """Every lamp that has both a text and files, in order."""
+    for key in ORDER:
+        text, web = HERE / "texts" / f"{key}.toml", HERE / "web" / f"{key}.json"
+        if text.exists() and web.exists():
+            yield {**tomllib.loads(text.read_text()), **json.loads(web.read_text())}
+
+
+def weight(lamp, colour):
+    return sum(p["grams"] * len(p["places"]) for p in lamp["parts"] if p["colour"] == colour)
+
+
+def beds(lamp, colour):
+    """[(file, what to call it, megabytes)] of the full beds of one colour."""
+    found = sorted((HERE / "3d-models" / lamp["key"]).glob(f"bed-{colour}*.stl"))
+    names = [f"the {colour} bed" if len(found) == 1 else f"{colour} bed {i + 1}" for i in range(len(found))]
+    return [(f"3d-models/{lamp['key']}/{f.name}", name, f.stat().st_size / 1e6) for f, name in zip(found, names)]
+
+
+def listed(items):
+    return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} and {items[-1]}"
+
+
+def paragraphs(text, indent=4):
+    return "\n".join(f"{' ' * indent}<p>{' '.join(p.split())}</p>" for p in text.strip().split("\n\n"))
+
+
+def words(lamp):
+    out = ['<button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>']
+    for i, m in enumerate(lamp["moves"]):
+        slow = f' data-seconds="{lamp["seconds"][i]}"' if "seconds" in lamp else ""
+        title = escape(m["title"])
+        out.append(f'<button class="word" type="button" data-pull="move {i}"{slow} data-word="{title}" aria-pressed="false">{title}</button>')
+    for pull, word in (("apart", "Take it apart"), ("print", "Watch it print")):
+        out.append(f'<button class="word" type="button" data-pull="{pull}" data-word="{word}" aria-pressed="false">{word}</button>')
+    return "\n        ".join(out)
+
+
+def photo(lamp):
+    if not (HERE / "img" / f"{lamp['key']}-day.webp").exists():
+        return ""
+    return "\n      <div class=\"photo\">" + "".join(
+        f'<img class="{when}" src="img/{lamp["key"]}-{when}.webp" width="960" height="1200" loading="lazy" alt="{escape(lamp["alt"])}{also}">'
+        for when, also in (("day", ""), ("lit", " Its light is on."))) + "</div>"
+
+
+def files(lamp):
+    plates = [f'<a href="{path}" download>{name}</a> ({size:.1f} MB)' for c in ("white", "black") for path, name, size in beds(lamp, c)]
+    parts = [f'<a href="3d-models/{lamp["key"]}/{p["name"]}.stl" download>{escape(p["title"].lower())}</a>'
+             + (f" ({len(p['places'])} times)" if len(p["places"]) > 1 else "") for p in lamp["parts"]]
+    return (f'<p>{COUNT[len(plates)]} files print the whole lamp: {listed(plates)}.</p>\n'
+            f'        <p class="small">Or part by part: {listed(parts)}.</p>')
+
+
+def section(lamp):
+    w, d, h = (round(v) for v in lamp["size"])
+    steps = "\n".join(f"          <li>{s}</li>" for s in lamp["steps"])
+    pull = escape(lamp["moves"][0]["title"] if lamp["moves"] else "Take it apart")
+    turn = f' data-turn="{lamp["turn"]}"' if "turn" in lamp else ""
+    return f"""  <section class="piece wide" id="{lamp['key']}">
+    <header>
+      <h2>{lamp['name']} <span lang="ja">{lamp['japanese']}</span></h2>
+      <p class="line">{lamp['line']}</p>
+    </header>
+    <div class="bench" role="group" aria-label="{lamp['name']}" data-key="{lamp['key']}" data-src="web/{lamp['key']}.json"{turn}>
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        {words(lamp)}
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="{pull}">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+{paragraphs(lamp['story'], 6)}{photo(lamp)}
+      <p class="small num">{h} mm tall, {w if abs(w - d) < 3 else f'{w} by {d}'} mm wide. {weight(lamp, 'white'):.0f} g of white and {weight(lamp, 'black'):.0f} g of black.</p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+{steps}
+        </ol>
+      </details>
+      <details>
+        <summary class="word">Print it yourself</summary>
+{paragraphs(lamp['print'], 8)}
+        {files(lamp)}
+      </details>
+    </div>
+  </section>"""
+
+
+def part(s):
+    """A chapter below the lamps: text, perhaps a picture in the margin, perhaps an index of links."""
+    out = [f'    <h2>{s["title"]}</h2>', paragraphs(s["text"])]
+    if f := s.get("figure"):
+        out.append(f'    <figure class="margin"><a href="{f["url"]}"><img src="{f["src"]}" width="{f["width"]}" height="{f["height"]}" loading="lazy" alt="{escape(f["alt"])}"></a><figcaption>{f["caption"]}</figcaption></figure>')
+    if rows := s.get("list"):
+        out.append('    <ul class="liked">\n' + "\n".join(
+            f'      <li><a href="{x["url"]}">{x["name"]}</a><p>{x["text"]}</p><p class="aside">{x["aside"]}</p></li>' for x in rows) + "\n    </ul>")
+    return "\n".join(out)
+
+
+def page(all_, t):
+    shelf = "\n".join(
+        f'    <li><a data-key="{x["key"]}" href="#{x["key"]}"><canvas aria-hidden="true"></canvas>'
+        f'<span class="name">{x["name"]}</span></a></li>' for x in all_)
+    parts = "\n".join(part(s) for s in t["parts"])
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese lanterns, design musings</title>
+<meta name="description" content="{escape(t['description'])}">
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
+<script>try {{ const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t }} catch {{}}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<noscript><style>.bench, .shelf canvas {{ display: none }}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#{all_[0]['key']}">Skip to the lamps</a>
+<header class="masthead">
+  <a class="name" href="https://adityavkk.github.io/">Aditya</a>
+  <a class="here" href="../../">Design musings</a>
+  <a class="here" href="../">Lamps</a>
+  <button class="lights word" type="button" hidden>Lights off</button>
+</header>
+<main>
+  <div class="frame top">
+    <h1 class="title">Japanese lanterns</h1>
+    <p class="deck">{t['deck']}</p>
+    <p class="aside">{t['aside']}</p>
+  </div>
+  <ul class="shelf row wide" data-rings="rings.json">
+{shelf}
+  </ul>
+{chr(10).join(section(x) for x in all_)}
+  <div class="frame">
+{parts}
+  </div>
+</main>
+<footer class="colophon">
+  <p><a href="../">All lamps</a></p>
+  <a href="{REPO}">This folder on GitHub</a>
+</footer>
+<script type="module" src="../../assets/js/lights.js"></script>
+<script type="module" src="../../assets/js/shelf.js"></script>
+<script type="module" src="../../assets/js/bench.js"></script>
+</body>
+</html>
+"""
+
+
+def readme(all_):
+    rows = "\n".join(
+        f"| [{x['name']}]({SITE}#{x['key']}) {x['japanese']} | {x['line']} | {x['size'][2]:.0f} mm | {weight(x, 'white'):.0f} g | {weight(x, 'black'):.0f} g |"
+        for x in all_)
+    each = "\n\n".join(
+        f"### {x['name']}\n\nFiles: [`3d-models/{x['key']}`](3d-models/{x['key']}). {' '.join(x['print'].split())}\n\n"
+        + "\n".join(f"{i + 1}. {s}" for i, s in enumerate(x["steps"])) for x in all_)
+    text = (HERE / "texts" / "README.template.md").read_text()
+    return text.format(site=SITE, rows=rows, each=each, count=COUNT[len(all_)]).strip() + "\n"
+
+
+if __name__ == "__main__":
+    made = list(lamps())
+    text = (HERE / "texts" / "page.toml").read_text().replace("{count}", COUNT[len(made)])
+    (HERE / "index.html").write_text(page(made, tomllib.loads(text)))
+    (HERE / "README.md").write_text(readme(made))
+    print(f"index.html and README.md: {', '.join(x['name'] for x in made)}")

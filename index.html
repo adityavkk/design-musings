@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design musings, Aditya</title>
-<meta name="description" content="Small objects, drawn by programs, printed and lit. Turn them, light them and take them apart.">
+<meta name="description" content="Small objects, and the ideas they start from. Lamps first.">
 <meta name="theme-color" content="#fafafa">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,30 +19,24 @@
   <button class="lights word" type="button" hidden>Lights off</button>
 </header>
 <main>
-  <section class="plate wide" aria-label="The objects on this site, drawn as cells on a thread" data-rings="3d-models/december-lanterns/rings.json@1">
+  <section class="plate scene wide" aria-label="Lamps standing together on a table" data-rings="lamps/japanese-lanterns/rings.json" data-wide="bonbori 5 250 10, sudare -160 215 0, hozuki 165 220 20, teru -40 95 25, ariake -245 95 -30, usagi 100 80 -28, yakata 235 20 18, fugu -140 -10 46" data-narrow="bonbori 0 340 10, sudare -85 260 0, hozuki 85 240 20, teru 78 90 25, usagi -50 70 -28, yakata 55 -110 18, fugu -80 -110 46">
     <canvas aria-hidden="true"></canvas>
-    <nav class="cells" aria-label="Objects"></nav>
+    <nav class="cells" aria-label="Lamps"></nav>
   </section>
-  <p class="wide small hint">
-    <span class="for-mouse">Each cell is a lamp seen from above, drawn from its real print layers. The lines around a lit one join the spots that get the same light. Point at a lamp to stand it up.</span>
-    <span class="for-touch">Each cell is a lamp seen from above, drawn from its real print layers. The lines around a lit one join the spots that get the same light. Tap a lamp to stand it up, and again to open it.</span>
-  </p>
-  <ul class="titles wide" id="musings">
-    <li>
-      <h2><a href="3d-models/december-lanterns/">Twelve little lanterns</a></h2>
-      <p>A dozen small lanterns for one tea light each, drawn closely after Annie Tang’s December Advent set.</p>
-    </li>
-    <li>
-      <h2>Paper lamps</h2>
-      <p>Six new ones that start from old Japanese lamp types. Each does one thing you would not expect. They are being drawn now, and their print files will be here.</p>
-    </li>
-  </ul>
+  <div class="frame musing" id="musings">
+    <h2 class="big"><a href="lamps/">Lamps</a></h2>
+    <p class="deck">Lamps I like, and lamps I design. The newest are <a href="lamps/japanese-lanterns/">small paper lanterns</a> for a 3D printer.</p>
+    <p class="aside">
+      <span class="for-mouse">Point at a lamp to light it. The lines on the table join the spots that get the same light.</span>
+      <span class="for-touch">Tap a lamp to light it, and again to open it. The lines on the table join the spots that get the same light.</span>
+    </p>
+  </div>
 </main>
 <footer class="colophon">
   <p>Everything here is drawn by small programs.</p>
   <a href="https://github.com/adityavkk/design-musings">Source and print files</a>
 </footer>
 <script type="module" src="assets/js/lights.js"></script>
-<script type="module" src="assets/js/cover.js"></script>
+<script type="module" src="assets/js/table.js"></script>
 </body>
 </html>

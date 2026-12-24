@@ -1,0 +1,19 @@
+line = "One plum branch on six paper sides. Turn the lit shade, and a year goes by."
+story = """
+A bonbori is a lamp with a paper shade, most often six-sided and open at the top. The word is said to come from honnori, “faintly”, the way light shows through paper. By day this one is plain white. With the light on, the same plum branch appears on every side: in bud, with its first flowers, in full bloom, losing its petals, with fruit in the rain, and bare in front of the moon.
+
+Turn the shade by one side, and the branch stands still while the year moves on. On the windy side, every petal that is missing from the flowers is still in the air. The rain belongs there: Japan writes its rainy season as “plum rain”, because the fruit ripens then.
+"""
+steps = [
+  "Push the tray onto the six-sided pin of the stand, with a drop of glue.",
+  "Put a little glue in the groove of the rim and press it onto the wide edge of the shade.",
+  "Switch the light on and set it in the round cup of the tray.",
+  "Lower the shade over the light and turn it until it settles in line with the foot.",
+]
+print = """
+The shade is the slowest part. Put its seam on a corner and print its outer walls slowly. The drawing is one or two printed lines thicker than the paper, so it shows as a soft watermark, softer than on this page. How clearly depends on your white filament.
+
+The steepest slopes are about 45 degrees, at the top of the post and under the lines of the drawing. The stand has the longest bridge, 10 mm, out of sight under the foot, and its thin post needs at least ten seconds a layer to cool.
+"""
+alt = "A small white lamp with six sides, wider at the top, on a slim black stand. A plum branch in flower shows in its lit sides."
+seconds = [1.8, 1.6]
