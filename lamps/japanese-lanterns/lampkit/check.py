@@ -94,15 +94,14 @@ def move_problems(lamp):
 
 def light_problems(lamp):
     """Nothing may stand in the room the light needs."""
-    foot = lamp.flame[2] - light.FLAME
-    room = light.body(foot).translate([lamp.flame[0], lamp.flame[1], 0])
+    room = light.body(-light.FLAME).transform(np.c_[light.frame(lamp.stem), lamp.flame])
     return [f"{p.name} is {v:.1f} mm3 inside the room of the light"
             for p in lamp.parts for m in p.placed() if (v := (m ^ room).volume()) > 0.5]
 
 
 def tilt(lamp, light_grams=14.0):
     """How far the finished lamp can lean before it falls over, in degrees (with its light in place)."""
-    weight, moment = light_grams, light_grams * np.r_[lamp.flame[0], lamp.flame[1], lamp.flame[2] - light.FLAME + 9]
+    weight, moment = light_grams, light_grams * (np.asarray(lamp.flame, float) - light.frame(lamp.stem)[:, 2] * (light.FLAME - 9))
     for m in lamp.solids():
         mesh = m.to_mesh()
         v = np.asarray(mesh.vert_properties)[:, :3][np.asarray(mesh.tri_verts)]

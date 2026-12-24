@@ -2,7 +2,7 @@
 
 {count} small lamps for a 3D printer, lit by a battery tea light. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves. You can turn them, take them apart and look at their layers at [adityavkk.github.io/design-musings/lamps/japanese-lanterns]({site}).
 
-They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang's printed lanterns. The [credits]({site}#credits) name many more makers. The set grew out of [twelve studies](studies).
+They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang's printed lanterns. The [credits]({site}#credits) name many more makers. The set grew out of [twelve paper lanterns](studies).
 
 ![All the lamps on one table in the dark, lit](img/family-lit.webp)
 

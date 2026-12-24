@@ -10,7 +10,7 @@ const view = document.createElement('object-view');
 const flat = !document.createElement('canvas').getContext('webgl2');
 document.documentElement.classList.toggle('flat', flat);
 const SECONDS = { apart: 1.6, print: 9 };
-let here = null, ink = inks(), late = 0, keys = false, drawings = new Map();
+let here = null, ink = inks(), late = 0, keys = false, moving = false, drawings = new Map();
 
 const benches = [...document.querySelectorAll('.bench[data-src]')].map(el => {
   const b = {
@@ -22,7 +22,7 @@ const benches = [...document.querySelectorAll('.bench[data-src]')].map(el => {
   b.word = b.words[0];
   if (!flat) {
     vacate(b);
-    b.slot.addEventListener('focus', () => { host(b); view.focus({ preventScroll: true }); });
+    b.slot.addEventListener('focus', () => { if (!moving) { host(b); view.focus({ preventScroll: true }); } });
   }
   b.light?.addEventListener('click', () => { b.lit = !b.lit; show(b); hold(b); });
   for (const word of b.words) word.addEventListener('click', () => press(b, word));
@@ -127,7 +127,7 @@ function vacate(b) {
 }
 function host(b) {
   if (b === here) return;
-  const was = here;
+  const was = here, held = keys, back = document.activeElement === b.slot;
   here = b;
   keys = false;
   if (was) {
@@ -139,12 +139,17 @@ function host(b) {
   }
   for (const name of ['tabindex', 'role', 'aria-label']) b.slot.removeAttribute(name);
   view.setAttribute('aria-label', b.el.getAttribute('aria-label'));
+  // Whoever scrolls on keeps their place among the keyboard's stops, and finds the viewer there on coming back.
+  moving = true;
+  if (held) was.slot.focus({ preventScroll: true });
   b.slot.append(view);
+  moving = false;
+  if (back) view.focus({ preventScroll: true });
   Object.assign(view, b.eye, { home: b.home, src: b.el.dataset.src });
   pose(b);
   b.wait = '';
   clearTimeout(late);
-  late = setTimeout(() => tell(b, 'The model is on its way.'), 900);
+  late = setTimeout(() => tell(b, 'The model is loading.'), 900);
 }
 function tell(b, text) {
   if (b !== here || live(b)) return;
@@ -156,7 +161,7 @@ function call(b) {
   if (flat) return;
   if (b.area) host(b);
   if (b === here && b.failed) { b.failed = false; view.removeAttribute('src'); view.setAttribute('src', b.el.dataset.src); }
-  tell(b, 'The model is on its way.');
+  tell(b, 'The model is loading.');
 }
 view.addEventListener('ready', e => {
   if (e.detail.key !== here.el.dataset.key) return;

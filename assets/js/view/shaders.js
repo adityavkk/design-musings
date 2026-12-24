@@ -75,6 +75,7 @@ uniform float layer;   // height of a printed layer
 uniform float cut;     // height printed so far
 uniform float print;   // 1 while the parts lie on the bed
 uniform vec4 flame;    // where the light sits and how bright it is
+uniform vec3 stem;     // from its foot to its flame, in the room
 uniform float reach;   // how far the walls are from it, roughly
 uniform float grain;   // changes from frame to frame, so that soft shadows average out
 uniform vec3 paper, ink, lamp;
@@ -85,7 +86,7 @@ layout(location = 1) out vec4 lines; // widths of the edges: ink, paper, signal
 const vec3 SUN = vec3(-.50, .62, .60); // upper left, over the reader's shoulder
 const float GAP = 5., WIDEST = 1.9;
 
-struct Spot { uint id, face; vec3 p, n, kind; float steep; bool inside; };
+struct Spot { uint id, face; vec3 p, n, kind; float steep; bool inside; }; // kind: black, scatter, named
 
 // From a pixel and its depth back to millimetres.
 vec3 place(ivec2 c, float d) {
@@ -133,12 +134,12 @@ vec2 lit(Spot me, vec3 ray, float r) {
   for (float i = 0.; i < 8.; i++) {
     float t = spin + i * 2.39996;
     vec2 d = texture(walls, view * (ray + 1.7 * sqrt((mod(i * 3., 8.) + .5) / 8.) * (a * cos(t) + b * sin(t)))).xy;
-    d = vec2(step(r - .9, d.x) * (d.y < r - 3. ? .5 : 1.), step(r - .8, min(d.x, d.y)));
+    d = vec2(step(r - max(.9, me.kind.y), d.x) * (d.y < r - 3. ? .5 : 1.), step(r - .8, min(d.x, d.y)));
     sum += d;
     if (i == 3. && sum == d * 4.) { sum *= 2.; break; } // no edge of a shadow near
   }
   // The body of the tea light, a wide drum just under the flame, keeps light from the lowest part.
-  float low = smoothstep(-.6, -.1, (view * ray).z / r);
+  float low = smoothstep(-.6, -.1, dot(view * ray, stem) / r);
   return sum / 8. * vec2(mix(.6, 1., low), low);
 }
 

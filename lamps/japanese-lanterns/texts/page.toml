@@ -4,14 +4,16 @@
 
 description = "{count} small lamps for a 3D printer, each starting from something Japanese. With models you can turn and take apart, and print files."
 deck = "{count} small lamps for a 3D printer. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves."
-aside = "Inspired by Japanese paper lanterns, Isamu Noguchi’s Akari lamps and Annie Tang’s printed lanterns. The <a href=\"#credits\">credits</a> name many more."
+aside = "Inspired by Japanese paper lanterns, Isamu Noguchi’s Akari lamps and Annie Tang’s printed lanterns. The <a href=\"#credits\">credits</a> name many more. It all began with <a href=\"#twelve\">twelve paper lanterns</a>."
 photo = "A computer picture of all {number}, made from the print files."
 
 [[parts]]
 title = "Where it began"
+id = "twelve"
 text = """
-These started from <a href="studies/">twelve studies</a> of small paper lanterns. The lamps here are just as small, with the same thin white walls and black parts. The ideas come from elsewhere.
+Before these I drew <a href="studies/">twelve paper lanterns</a>, which follow the shapes of Annie Tang’s December set. The lamps above are just as small and have the same thin white walls and black parts, but the ideas come from elsewhere.
 """
+photo = { name = "twelve", alt = "On one table: Drum, Orchard, Flying Saucer, Handbell, Triple Stack, Double Gourd, Square Lantern, Tall Egg, Pleated Dome, Leaning Pear, Pebble and Soft Waist.", caption = "A computer picture of the first twelve." }
 
 [[parts]]
 title = "Credits"
@@ -35,7 +37,7 @@ aside = "The Noguchi Museum, New York."
 [[parts.list]]
 name = "Annie Tang, Tangent Objects"
 url = "https://tangentobjects.com/"
-text = "Small ribbed lanterns for a tea light that you print yourself. My twelve studies started from the December set and follow its shapes."
+text = "Small ribbed lanterns for a tea light that you print yourself. My first twelve lanterns started from the December set and follow its shapes."
 aside = "California."
 
 [[parts.more]]

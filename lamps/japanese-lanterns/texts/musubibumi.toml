@@ -1,0 +1,20 @@
+line = "A letter tied in a knot. Push its loose end in and the star on its front is complete."
+story = """
+Some Japanese letters used to be folded into a narrow strip and tied in a knot, with a line of ink drawn over the fastening. At first <a href="https://kotobank.jp/word/%E7%B5%90%E7%8A%B6">only love letters</a> were sent like that, and later formal ones were too.
+
+If you knot a strip of paper and press it flat, you get a regular pentagon. Fold the end over once more and hold it up to the light, and <a href="https://makezine.com/article/science/math-monday-paper-knot-pentagons">a five-pointed star</a> shows where the layers overlap. The inside of this lamp’s front has the same overlapping layers, except for the last one. By day it is a plain white knot. With the light on, the last line of the star stops a third of the way across, and pushing the loose end in takes it to the other corner.
+"""
+steps = [
+  "Glue the black cup to the floor of the letter, level with the open back.",
+  "Put a drop of glue in the pocket of the ink stroke and press it onto the loose end, on the side with the tail.",
+  "Slide the loose end in from the left, behind the front, with its tail pointing back.",
+  "Switch the light on and set it in the cup from behind. You can reach the switch from below, through the hole in the cup.",
+  "Hold the loose end by its black edge and push it in to finish the star.",
+]
+print = """
+The letter is the slowest part, with walls only two lines wide and 46 mm tall. It prints lying on its front, which will show every scratch, so use a smooth bed. Set the white bed to full infill. The star shows because the front is thicker in some places than in others, and hollow infill would spoil it. Put the seam on a corner of the pentagon, and give the narrow black stroke a brim.
+
+The tea light’s own body will shade the lowest 15 to 18 mm of the front, so expect the two lower points of the star to be dimmer than in my pictures.
+"""
+alt = "A white pentagon stands on one of its sides like a flat paper knot, with one end of the strip rising steeply to the right and the other lying out to the left, where a thin black stroke marks its edge."
+seconds = [2.6]

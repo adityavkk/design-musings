@@ -1,0 +1,19 @@
+line = "Push the train through the mountain and its white half lights up."
+story = """
+Yasunari Kawabata’s novel Snow Country opens with a train coming out of a long tunnel into the snow. Here the train carries the light. While it stands in the black half of the mountain, all you see is a glow in the tunnel and three lit windows. Push it through with a finger and the white half lights up around it.
+
+The tunnel in the book <a href="https://ja.wikipedia.org/wiki/%E9%9B%AA%E5%9B%BD_(%E5%B0%8F%E8%AA%AC)">is a real one</a>. It opened in 1931 under Mount Tanigawa and was still new when the story came out. The mountain has two summits, both of them called ears, and I borrowed them for the lamp.
+"""
+steps = [
+  "Put a little glue round the neck of the black half and under the lip of its floor. Slide the white half over it until the two floors meet, and let it dry standing on a flat table.",
+  "Switch the light on and set it in the ring between the two ends of the train.",
+  "Slide the train into either mouth and push until its trailing end drops over the small bump on the rails.",
+  "The switch is underneath. To reach it, push the train out of the nearer mouth.",
+]
+print = """
+Both halves print standing on the side where they meet. In the files their floors already point to the back, so set the seam to the rear and it ends up underneath. The black half is the slowest part, and a narrow brim steadies both. The longest bridges are the tops of the train’s windows, just under 5 mm.
+
+The bump that stops the train is 0.7 mm high. If it feels too stiff, take a little off it with a file.
+"""
+alt = "A long, low mountain with two peaks, its left half black and sharp-edged like bare rock, its right half white and rounded with fine level lines, and a small black train with three windows at the mouth of its tunnel."
+seconds = [3.5]

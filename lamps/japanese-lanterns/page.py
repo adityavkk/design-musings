@@ -65,23 +65,28 @@ def words(lamp):
     return "\n        ".join(out)
 
 
+def photo(name, label, caption, wide=" wide"):
+    """A group on one table, by day on a light page and lit on a dark one. The pictures are made by tools/picture.py."""
+    shots = "".join(
+        f'''
+      <picture class="{when}">
+        <source media="(width < 40em)" srcset="img/{name}-tall-{when}.webp" width="1000" height="1100">
+        <img src="img/{name}-{when}.webp" width="2400" height="920" loading="lazy" alt="">
+      </picture>''' for when in ("day", "lit"))
+    return f"""  <figure class="photo{wide}">
+    <div role="img" aria-label="{escape(label)}">{shots}
+    </div>
+    <figcaption>{caption} <button class="lights word" type="button" hidden>Lights off</button></figcaption>
+  </figure>"""
+
+
 def family(all_, caption):
-    """All lamps on one table, by day on a light page and lit on a dark one. The pictures are made by tools/picture.py."""
+    """All lamps of the page together."""
     names, group = {x["key"]: x["name"] for x in all_}, json.loads((HERE / "img" / "family.json").read_text())["objects"]
     there = [pathlib.Path(x["web"]).stem for x in group]
     if sorted(there) != sorted(names):
         raise SystemExit("img/family.json has other lamps on its table than the page: change it and take the pictures again")
-    shots = "".join(
-        f'''
-      <picture class="{when}">
-        <source media="(width < 40em)" srcset="img/family-tall-{when}.webp" width="1000" height="1100">
-        <img src="img/family-{when}.webp" width="2400" height="920" loading="lazy" alt="">
-      </picture>''' for when in ("day", "lit"))
-    return f"""  <figure class="photo wide">
-    <div role="img" aria-label="On one table: {escape(listed([names[k] for k in there]))}.">{shots}
-    </div>
-    <figcaption>{caption} <button class="lights word" type="button" hidden>Lights off</button></figcaption>
-  </figure>"""
+    return photo("family", f"On one table: {listed([names[k] for k in there])}.", caption)
 
 
 def files(lamp):
@@ -135,6 +140,8 @@ def part(s):
     out = [f'    <h2{name}>{s["title"]}</h2>', paragraphs(s["text"])]
     if f := s.get("figure"):
         out.append(f'    <figure class="margin"><a href="{f["url"]}"><img src="{f["src"]}" width="{f["width"]}" height="{f["height"]}" loading="lazy" alt="{escape(f["alt"])}"></a><figcaption>{f["caption"]}</figcaption></figure>')
+    if g := s.get("photo"):
+        out.append(photo(g["name"], g["alt"], g["caption"], wide=""))
     out += index(s)
     for x in s.get("more", ()):
         out += [f'    <h3>{x["title"]}</h3>', paragraphs(x["text"]), *index(x)]

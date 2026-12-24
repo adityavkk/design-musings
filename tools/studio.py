@@ -97,9 +97,9 @@ def smooth(ob):
     bpy.ops.object.shade_smooth_by_angle(angle=math.radians(30))
 
 
-def tea_light(flame, cup, glow):
-    """An LED tea light. `flame` is the middle of its glowing tip, 24.4 mm above its own foot."""
-    at = Matrix.Translation(flame)
+def tea_light(flame, stem, cup, glow):
+    """An LED tea light. `flame` is the middle of its glowing tip, 24.4 mm from its own foot, and `stem` the way from there."""
+    at = Matrix.Translation(flame) @ Vector(stem).to_track_quat("Z", "Y").to_matrix().to_4x4()
     bpy.ops.mesh.primitive_cylinder_add(radius=18.6, depth=17, vertices=96)
     body = bpy.context.object
     edge = body.modifiers.new("edge", "BEVEL")
@@ -198,8 +198,8 @@ def main(job_file, raw_file):
             black.objects.link(ob)
     cup = plain("cup", (0.82, 0.81, 0.78), 0.35)
     tip = glowing("tip", look["kelvin"], look["flame"]) if look["flame"] else plain("tip", (0.90, 0.80, 0.60), 0.4)
-    for flame in job["flames"]:
-        tea_light(flame, cup, tip)
+    for flame, stem in job["lights"]:
+        tea_light(flame, stem, cup, tip)
 
     bpy.ops.mesh.primitive_plane_add(size=2e5)
     floor = bpy.context.object

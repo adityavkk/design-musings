@@ -15,12 +15,14 @@ Every object on the site is drawn in the browser from two files that its program
 | --- | --- |
 | `size`, `bounds` | width, depth and height, and the box around the finished object |
 | `flame` | where the light sits |
+| `stem` | which way the tea light points, from its foot to its flame, if it doesn’t stand upright: `[0, -1, 0]` lies with the flame to the front |
 | `layer` | height of one printed layer |
 | `parts[]` | one entry per printed part, stored the way it lies on the print bed |
 | `parts[].colour` | `white` or `black` |
 | `parts[].at` | byte offsets of its vertices and of its triangles in the `.bin` file |
 | `parts[].vertices`, `triangles`, `index` | how many there are, and the bytes per index (2 or 4) |
 | `parts[].places` | one 4 x 4 matrix per copy, by columns: from the print bed to its place in the finished object |
+| `parts[].scatter` | black parts up to this many millimetres in front of it throw no shadow on it, because the light comes in from all sides. Missing where shadows are sharp |
 | `parts[].explode` | one vector per copy: how far it moves when the object is taken apart |
 | `moves[]` | what the finished object can do. `parts` turn by `turn` degrees around `axis` through `pivot` and shift by `shift`. `share` says how much of the move each part makes |
 | `rings[]` | outlines of the finished object at even heights, lowest first. `z` is the height, and `paths` holds x and y in tenths of a millimetre. At one height the outermost outline comes last |

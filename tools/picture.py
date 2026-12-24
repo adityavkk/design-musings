@@ -73,7 +73,7 @@ def turned(degrees, axis=(0, 0, 1), pivot=(0, 0, 0)):
 
 
 def placed(web, turn=0.0, apart=0.0, move=(), x=0.0, y=0.0, flame=True):
-    """(parts, flames) of one object: every printed copy with its file, colour and place."""
+    """(parts, lights) of one object: every printed copy with its file, colour and place, and where the tea light stands."""
     info = json.loads(web.read_text())
     stand = shift(x, y) @ turned(turn)
     moves = [(info["moves"][int(i)], float(amount)) for i, amount in (m.split(":") for m in move)]
@@ -87,7 +87,8 @@ def placed(web, turn=0.0, apart=0.0, move=(), x=0.0, y=0.0, flame=True):
                     far = amount * step["share"][step["parts"].index(part["name"])]
                     m = shift(*(far * v for v in step["shift"])) @ turned(far * step["turn"], step["axis"], step["pivot"]) @ m
             parts.append({"stl": str(file.resolve()), "colour": part["colour"], "matrix": stand @ shift(*(apart * v for v in away)) @ m})
-    return parts, [stand @ [*info["flame"], 1]] if flame else []
+    up = np.asarray(info.get("stem", (0, 0, 1)), float)
+    return parts, [stand @ np.c_[[*info["flame"], 1], [*up, 0]]] if flame else []
 
 
 def corners(part):
@@ -224,7 +225,7 @@ def main():
     else:
         things = [placed(a.file, apart=a.apart, move=a.move)]
         whole = turned(25 if a.turn is None else a.turn)
-    parts, flames = ([one for t in things for one in t[i]] for i in (0, 1))
+    parts, lights = ([one for t in things for one in t[i]] for i in (0, 1))
     for part in parts:
         part["matrix"] = whole @ part["matrix"]
     points = np.concatenate([corners(part) for part in parts])
@@ -242,7 +243,7 @@ def main():
     for mode in ("day", "lit") if a.mode == "both" else (a.mode,):
         start = time.time()
         with tempfile.TemporaryDirectory() as folder:
-            raw = shoot({"mode": mode, "parts": parts, "flames": [(sunk @ whole @ f)[:3].tolist() for f in flames],
+            raw = shoot({"mode": mode, "parts": parts, "lights": [(sunk @ whole @ v)[:3].T.tolist() for v in lights],
                          "camera": camera, "size": size, "samples": a.samples, "look": described.get("look", {}) if group else {}}, pathlib.Path(folder))
         path = a.out / f"{a.name or described.get('key') or a.file.stem}-{mode}.{a.type}"
         quality = save(develop(raw, mode, max(size) * LENS / 36 / camera["distance"]), path)

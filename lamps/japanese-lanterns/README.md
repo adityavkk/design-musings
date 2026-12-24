@@ -1,8 +1,8 @@
 # Japanese lanterns
 
-Fifteen small lamps for a 3D printer, lit by a battery tea light. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves. You can turn them, take them apart and look at their layers at [adityavkk.github.io/design-musings/lamps/japanese-lanterns](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/).
+Twenty-one small lamps for a 3D printer, lit by a battery tea light. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves. You can turn them, take them apart and look at their layers at [adityavkk.github.io/design-musings/lamps/japanese-lanterns](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/).
 
-They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang's printed lanterns. The [credits](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#credits) name many more makers. The set grew out of [twelve studies](studies).
+They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang's printed lanterns. The [credits](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#credits) name many more makers. The set grew out of [twelve paper lanterns](studies).
 
 ![All the lamps on one table in the dark, lit](img/family-lit.webp)
 
@@ -12,17 +12,23 @@ This is a computer picture. It is made from the print files by [`tools/picture.p
 | --- | --- | --- | --- | --- | --- |
 | [Four Moons](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#ariake) 有明 | A white lamp in a black sleeve with four moons cut into it, one for each side. | 84 mm | 18 g | 27 g | 5 hours |
 | [Ground Cherry](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hozuki) 鬼灯 | A black husk reduced to its veins, with a glowing berry inside. | 107 mm | 6 g | 22 g | 5 hours |
+| [Bar Curtain](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#noren) 暖簾 | Three guests at a small bar. By day you only see their legs. | 91 mm | 33 g | 9 g | 5 hours |
 | [Plum Year](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#bonbori) 雪洞 | A six-sided shade with a plum branch that changes season by season as you turn it. | 124 mm | 14 g | 19 g | 4 hours |
+| [Go Board](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#goban) 碁盤 | A go board with 81 stars. A white stone turns one into a small moon, and a black one puts it out. | 58 mm | 27 g | 25 g | 6 hours |
 | [Snow Rabbit](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#usagi) 雪うさぎ | A snow rabbit on a black tray, with leaves for ears. One of them turns. | 69 mm | 16 g | 26 g | 5 hours |
 | [Two Blinds](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#sudare) 簾 | Two crossed reed blinds over a white tube. A slight twist sends three pools of light climbing the sides. | 118 mm | 18 g | 33 g | 10 hours |
+| [Snow Country](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yukiguni) 雪国 | Push the train through the mountain and its white half lights up. | 70 mm | 13 g | 28 g | 5 hours |
 | [Fair Weather](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#teru) てるてる坊主 | A weather doll that only gets its eyes once the sun has come out. | 92 mm | 15 g | 6 g | 2 hours |
 | [Snow Viewing](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yukimi) 雪見 | A garden lantern with snow on its roof. The snow is the lampshade. | 73 mm | 37 g | 20 g | 6 hours |
+| [Tea Carrier](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#chahakobi) 茶運び | Put something on the tray and it bows. | 96 mm | 15 g | 6 g | 3 hours |
 | [Pocket Lantern](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#odawara) 小田原提灯 | A round black box, 47 mm high, that pulls out into a lantern. | 125 mm | 22 g | 25 g | 5 hours |
 | [Puffer](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#fugu) ふぐ提灯 | A puffer fish made from a round lantern, loose in its ring so that you can tilt it. | 75 mm | 24 g | 4 g | 3 hours |
+| [Knotted Letter](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#musubibumi) 結び文 | A letter tied in a knot. Push its loose end in and the star on its front is complete. | 103 mm | 19 g | 2 g | 2 hours |
 | [Firefly Bell](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hotaru) 蛍袋 | A white bellflower on a bent black stem. Touch it and it swings. | 124 mm | 11 g | 14 g | 3 hours |
 | [Evening Shower](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kumo) 夕立 | A white cloud that stands on its own rain. | 109 mm | 14 g | 22 g | 4 hours |
 | [Warm Table](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kotatsu) 炬燵 | A low table with a quilt, and a cat underneath that shows up when the light is on. | 54 mm | 25 g | 19 g | 5 hours |
 | [Goldfish](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kingyo) 金魚 | A plain white bowl, until you switch the light on and goldfish swim round its wall. | 65 mm | 23 g | 12 g | 4 hours |
+| [Airtight Chest](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kiridansu) 桐箪笥 | Push the black drawer in and the white one slides out with the light. | 48 mm | 35 g | 11 g | 5 hours |
 | [Spinning Top](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#koma) 独楽 | A spinning top with a light inside. Give it a twist and its dots turn into rings of light. | 84 mm | 19 g | 12 g | 3 hours |
 | [Evening Boat](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yakata) 屋形船 | A pleasure boat with lit windows. It floats level in a bowl of water. | 59 mm | 7 g | 39 g | 5 hours |
 
@@ -32,7 +38,7 @@ This is a computer picture. It is made from the print files by [`tools/picture.p
 - The STL files are in [`3d-models/`](3d-models), one folder per lamp. Files starting with `bed` pack a lamp's parts onto as few plates as possible, white and black separately, and each part is also saved on its own, the right way up for printing. Units are millimetres.
 - Glowing walls are 0.84 mm (two lines). Use the Arachne wall generator, which widens the two lines slightly on leaning walls, whereas Classic fills the gap with a thin extra line that would probably show when lit. Slow outer walls, around 30 mm/s, glow more evenly.
 - Use a battery tea light up to 39 mm wide and 42 mm tall, flame included. Never use a candle, as PLA softens around 55 °C and can burn. Pick one with a screw-down battery door and keep it away from small children, since swallowed button batteries are dangerous.
-- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, and PrusaSlicer slices every bed without repairs. Grams and hours in the table are its estimates at 15% infill. It raises no warnings on Four Moons, Plum Year, Two Blinds, Pocket Lantern, Evening Shower, Warm Table and Spinning Top, so start with one of those. It does warn about the rest: some have parts that barely hold on to the bed, others have roofs and tops that close in mid-air.
+- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, and PrusaSlicer slices every bed without repairs. Grams and hours in the table are its estimates at 15% infill. It raises no warnings on Four Moons, Plum Year, Go Board, Two Blinds, Snow Country, Pocket Lantern, Knotted Letter, Evening Shower, Warm Table, Airtight Chest and Spinning Top, so start with one of those. It does warn about the rest: some have parts that barely hold on to the bed, others have roofs and tops that close in mid-air.
 
 ## Lamp by lamp
 
@@ -54,6 +60,15 @@ Files: [`3d-models/hozuki`](3d-models/hozuki). The husk takes longest because on
 3. Lower the husk until its five notches seat on the five teeth around the foot. It fits in five positions.
 4. Nothing needs glue. To lift the husk off, hold its tip between two fingers.
 
+### Bar Curtain
+
+Files: [`3d-models/noren`](3d-models/noren). The stall takes longest, a good three hours, and all its walls are upright. Run its seam up beside one of the two posts to hide it. The curtain stands 65 mm tall on a hem 1.3 mm thick, so give it a wide brim and a slow outer wall. Its slits are only 0.6 mm wide, and if one of them closes up you can open it again with a knife. The guests are 3 mm thick and print lying on their backs. Their knees are the weakest spot, so when you take one out of the bar, lift it straight up. How clear the shadows get depends on your white filament. I have only worked them out on a computer.
+
+1. Stand the tea light in its ring at the back, with its switch over the hole in the floor.
+2. Lower each guest until the foot of the stool sits in its slot and the knees hook over the counter. The bald man goes on the left, the woman in the middle and the raccoon dog on the right.
+3. Slide the five loops of the curtain onto the rail.
+4. Lay the rail in the two open hooks. Nothing is glued.
+
 ### Plum Year
 
 Files: [`3d-models/bonbori`](3d-models/bonbori). The shade takes the longest. Put its seam on a corner and slow down the outer walls. The branch drawing is one or two lines thicker than the surrounding wall, so it reads as a faint watermark, softer than in the preview here. How sharp it looks depends on your white filament. Slopes top out around 45 degrees at the top of the post and beneath the drawing lines. The longest bridge is 10 mm, hidden under the stand’s foot, and the thin post needs at least ten seconds of cooling per layer.
@@ -62,6 +77,15 @@ Files: [`3d-models/bonbori`](3d-models/bonbori). The shade takes the longest. Pu
 2. Put a little glue in the groove of the rim and press it onto the wide edge of the shade.
 3. Switch the light on and set it in the round cup of the tray.
 4. Lower the shade over the light and turn it until it settles in line with the foot.
+
+### Go Board
+
+Files: [`3d-models/goban`](3d-models/goban). The block prints upside down, with its ceiling on the bed, and takes longest. Keep its walls at two lines, put the seam on a back corner and set the white bed to full infill, or the pattern inside the ceiling will show in the stars. The slopes reach about 50 degrees in the bowl and inside the white stones, and the only bridges are the 4 mm roofs of those stones. Print the stones on the same bed as the big parts, so that their small layers have time to cool. The lone white stone in the corner sits far from the light and should glow less than the other five. Nothing holds the block to the base, so lift the lamp by its feet. The stones are 9 mm wide, so keep this lamp away from small children.
+
+1. Glue the black plate onto the block with a few drops along the edge, setting its six wide holes over the ones in the block. Push both against a book so that their sides line up.
+2. Switch the light on and set it in the bowl between the feet.
+3. Lower the block over the base until its corners rest on the four arms.
+4. Lay the stones on the board as in the picture, the white ones on the wide holes. For a whole game, print about 40 of each colour. On the other stars, a white stone will only glimmer.
 
 ### Snow Rabbit
 
@@ -80,6 +104,15 @@ Files: [`3d-models/sudare`](3d-models/sudare). Each layer of the blinds is about
 2. Put the outer blind over the inner one. Its ring rests on top.
 3. Slide the white tube down the middle and press it into the stand.
 4. Carry the lamp by its foot. To get at the light, hold the foot, pull the roof up and turn the stand over.
+
+### Snow Country
+
+Files: [`3d-models/yukiguni`](3d-models/yukiguni). Both halves print standing on the side where they meet. In the files their floors already point to the back, so set the seam to the rear and it ends up underneath. The black half is the slowest part, and a narrow brim steadies both. The longest bridges are the tops of the train’s windows, just under 5 mm. The bump that stops the train is 0.7 mm high. If it feels too stiff, take a little off it with a file.
+
+1. Put a little glue round the neck of the black half and under the lip of its floor. Slide the white half over it until the two floors meet, and let it dry standing on a flat table.
+2. Switch the light on and set it in the ring between the two ends of the train.
+3. Slide the train into either mouth and push until its trailing end drops over the small bump on the rails.
+4. The switch is underneath. To reach it, push the train out of the nearer mouth.
 
 ### Fair Weather
 
@@ -100,6 +133,16 @@ Files: [`3d-models/yukimi`](3d-models/yukimi). The snow is the slowest part and 
 3. Switch the light on and lower it through the roof into the body. The hole underneath lets you reach its switch or push the light back out.
 4. Set the snow on the roof. It drops over the six corners of the ring and fits in six positions.
 
+### Tea Carrier
+
+Files: [`3d-models/chahakobi`](3d-models/chahakobi). The robe takes by far the longest. It prints upside down on a collar only 14 mm across, so give it a wide brim, and put the seam in a fold at the back. The slopes reach about 50 degrees along the tops of the sleeves. The longest bridge is 5.5 mm, hidden inside the hair. The balance depends on your tea light, and I worked it out for a 14-gram one. A heavier 20-gram tea light needs about seven grams on the tray, while a 10-gram one may not pull the figure back up, so weigh yours before you print.
+
+1. Slide the two arms of the tray into the slots in the sleeves as far as they go, with a drop of glue on each.
+2. Glue the neck into the collar with the high side of the head towards the tray. Then glue on the hair, topknot to the back.
+3. Stand the light in the ring of the sole and switch it on.
+4. Hook the heel of the sole over the back of the hem and press the front up until it clicks.
+5. To change the battery, reach under the front of the robe and pull the sole down. For the switch alone, lay the figure on its back and use the hole.
+
 ### Pocket Lantern
 
 Files: [`3d-models/odawara`](3d-models/odawara). Align the seams of all the white rings and file them flat, since the rings slide inside one another with tight clearance. The lid is the heaviest part at 11.5 g. Nothing bridges, and slopes stay under 48 degrees. How well the rings grip depends on how accurate your printer is. If the gaps come out 0.1 mm too tight, the extended lantern ends up 6 mm shorter. If they come out much looser than planned, it will sink shut.
@@ -119,6 +162,16 @@ Files: [`3d-models/fugu`](3d-models/fugu). The fish body is the slowest part and
 3. Glue the tabs of the side fins into their slots, with the blades pointing back.
 4. Lay the belly in the ring, flat side up and with its short straight edge to the front, and stand the light on it.
 5. Lower the fish over the light until it settles.
+
+### Knotted Letter
+
+Files: [`3d-models/musubibumi`](3d-models/musubibumi). The letter is the slowest part, with walls only two lines wide and 46 mm tall. It prints lying on its front, which will show every scratch, so use a smooth bed. Set the white bed to full infill. The star shows because the front is thicker in some places than in others, and hollow infill would spoil it. Put the seam on a corner of the pentagon, and give the narrow black stroke a brim. The tea light’s own body will shade the lowest 15 to 18 mm of the front, so expect the two lower points of the star to be dimmer than in my pictures.
+
+1. Glue the black cup to the floor of the letter, level with the open back.
+2. Put a drop of glue in the pocket of the ink stroke and press it onto the loose end, on the side with the tail.
+3. Slide the loose end in from the left, behind the front, with its tail pointing back.
+4. Switch the light on and set it in the cup from behind. You can reach the switch from below, through the hole in the cup.
+5. Hold the loose end by its black edge and push it in to finish the star.
 
 ### Firefly Bell
 
@@ -154,6 +207,16 @@ Files: [`3d-models/kingyo`](3d-models/kingyo). The bowl takes longest. The rim p
 1. Stand the light in the ring on the floor of the bowl, with its switch over the hole.
 2. Lower the rim onto the bowl, fish first. It needs no glue.
 3. Hold the bowl with one hand, put a finger of the other on the lily pad and turn the rim clockwise, the way the fish are facing.
+
+### Airtight Chest
+
+Files: [`3d-models/kiridansu`](3d-models/kiridansu). Everything depends on the fit, 0.25 mm of air on each side of a drawer. If your printer makes the gap 0.1 mm wider, the same push only gets half as far, so print the chest and the black drawer first and see how they slide. All three parts have their undersides at the back of the bed. Set the seam to the back and it ends up out of sight. The chest prints lying on its back and is the slowest part, about two and a half hours. No part has a bridge. The black drawer has room for spare batteries.
+
+1. Switch the light on and lay it on its side in the white drawer, from behind, with the flame towards the front.
+2. Slide both drawers into the chest, the white one on the right. Push the white one shut, and the black one comes out.
+3. Hold the chest from behind with your fingers and push the black drawer in with your thumb.
+4. If a drawer sticks, rub candle wax on the two low runners it slides on. If it runs freely but stops early, air is leaking past it, and one turn of thin paper glued round its back end will help.
+5. Each push loses a little air. When the drawers no longer come out far enough, pull one out by hand and start again.
 
 ### Spinning Top
 

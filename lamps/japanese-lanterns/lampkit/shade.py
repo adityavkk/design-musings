@@ -7,6 +7,7 @@ import sys
 
 import numpy as np
 
+from .light import frame
 from .solids import union
 
 FLAME = [(0, 0, -4), (0, 0, 0), (0, 0, 4), (3, 0, 0), (-3, 0, 0), (0, 3, 0), (0, -3, 0)]  # a plastic flame, roughly
@@ -28,7 +29,7 @@ def samples(m, n, seed=1):
 
 def shade(lamp, n=3000):
     """Points on the paper that shows from outside, and the share of the flame each of them sees past the black parts."""
-    flame = np.asarray(lamp.flame, float)
+    flame, tip = np.asarray(lamp.flame, float), FLAME @ frame(lamp.stem).T
     white, black = union(lamp.solids("white")), lamp.solids("black")
     p, normal = samples(white, n)
     out = ((p - flame) * normal).sum(1) > 0
@@ -39,7 +40,7 @@ def shade(lamp, n=3000):
     if not black:
         return p, np.ones(len(p))
     black = union(black)
-    clear = np.array([[not black.ray_cast(flame + f, q - 0.03 * v) for f in FLAME] for q, v in zip(p, normal)], float)
+    clear = np.array([[not black.ray_cast(flame + f, q - 0.03 * v) for f in tip] for q, v in zip(p, normal)], float)
     return p, clear.mean(1)
 
 

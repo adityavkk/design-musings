@@ -96,12 +96,14 @@ def web(lamp, tolerance=0.03, crease=38):
             "places": [np.round(np.asarray(m, float).T.ravel(), 6).tolist() for m in p.places],
             "explode": [[round(float(c), 2) for c in e] for e in p.explodes()],
             "grams": round(p.solid.volume() * DENSITY, 1), "layers": int(round(top / LAYER)),
+            **({"scatter": p.scatter} if p.scatter else {}),
         })
     b = lamp.bounds()
     info = {
         "key": lamp.key, "name": lamp.name, "japanese": lamp.japanese, "bin": f"{lamp.key}.bin",
         "size": [round(float(v), 1) for v in b[3:] - b[:3]], "bounds": [round(float(v), 2) for v in b],
-        "flame": [round(float(v), 2) for v in lamp.flame], "layer": LAYER, "parts": parts, "rings": rings(lamp), "lines": lines(lamp),
+        "flame": [round(float(v), 2) for v in lamp.flame],
+        **({"stem": [round(float(v), 4) for v in lamp.stem]} if tuple(lamp.stem) != (0, 0, 1) else {}), "layer": LAYER, "parts": parts, "rings": rings(lamp), "lines": lines(lamp),
         "moves": [{"title": m.title, "parts": list(m.parts), "turn": m.turn, "shift": list(m.shift), "axis": list(m.axis),
                    "pivot": list(m.pivot), "share": list(m.share) or [1] * len(m.parts)} for m in lamp.moves],
     }
@@ -117,6 +119,8 @@ def write(lamp, folder):
         old.unlink()
     for p in lamp.parts:
         (prints / f"{p.name}.stl").write_bytes(stl(p.solid, f"{lamp.key} {p.name}, millimetres"))
+    if lamp.trial:
+        (prints / "fit-test.stl").write_bytes(stl(lamp.trial, f"{lamp.key} fit test, millimetres"))
     info, blob = web(lamp)
     (page / f"{lamp.key}.json").write_text(json.dumps(info, separators=(",", ":"), ensure_ascii=False))
     (page / f"{lamp.key}.bin").write_bytes(blob)

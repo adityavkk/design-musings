@@ -5,6 +5,7 @@ const { PI, sin, cos, min, max, hypot, sqrt, ceil, abs } = Math;
 export const clamp = (v, a, b) => max(a, min(b, v));
 export const mix = (a, b, t) => a + (b - a) * t;
 export const smooth = t => (t = clamp(t, 0, 1), t * t * (3 - 2 * t));
+export const UP = [0, 0, 1];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const blend = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
 
@@ -80,7 +81,7 @@ export function read(info, bytes) {
 
 // How far the white walls are from the flame, on average, each counted by how large the flame sees it. The lamp is drawn
 // as bright as this asks for, so that a wide hem or a tray does not make the rest too bright.
-function walls(parts, bytes, { flame, size }) {
+function walls(parts, bytes, { flame, size, stem = UP }) {
   let far = 0, seen = 0;
   for (const { at, triangles, index, steps, places } of parts.filter(p => !p.black)) {
     const corners = new (index === 2 ? Uint16Array : Uint32Array)(bytes, at[1], 3 * triangles), skip = 3 * ceil(triangles / 4096);
@@ -91,7 +92,7 @@ function walls(parts, bytes, { flame, size }) {
       });
       const u = b.map((v, k) => v - a[k]), w = c.map((v, k) => v - a[k]), r = hypot(...a);
       const facing = dot([u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], a);
-      if (facing > 0 && a[2] > -0.3 * r) far += facing, seen += facing / r; // the outside of a wall, not too far below the flame
+      if (facing > 0 && dot(a, stem) > -0.3 * r) far += facing, seen += facing / r; // the outside of a wall, not too far below the flame
     }
   }
   return min((size[0] + size[1]) / 4, seen ? 1.1 * far / seen : Infinity);

@@ -1,6 +1,6 @@
 // Runs the shaders: one context, one sheet that is larger than the canvas, one frame at a time.
 import * as shaders from './shaders.js';
-import { seen, bedLines } from './scene.js';
+import { seen, bedLines, UP } from './scene.js';
 
 const ROOM = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 
@@ -173,7 +173,7 @@ export class Engraver {
     const poses = object.copies.map(c => seen(c, s.view, [0, s.middle, 0]));
 
     const data = new Float32Array(8 * (object.copies.length + 1));
-    object.copies.forEach((c, i) => data.set([...poses[i].up, c.part.black, 0, s.part === c.part.name], 8 * (i + 1)));
+    object.copies.forEach((c, i) => data.set([...poses[i].up, c.part.black, c.part.scatter ?? 0, s.part === c.part.name], 8 * (i + 1)));
     gl.bindTexture(gl.TEXTURE_2D, this.copies);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, 2, data.length / 8, 0, gl.RGBA, gl.FLOAT, data);
 
@@ -211,7 +211,7 @@ export class Engraver {
     const { paper, ink, lamp, signal, dusk } = s.inks, room = dusk * s.light;
     this.shade.use({
       lens, shift, size: [W, H], fine, layer: s.layer, cut: s.cut, print: s.print, reach: s.walls, grain: s.grain,
-      flame: [...s.flame, s.light], view: s.view.flat(), paper, ink, lamp, dusk,
+      flame: [...s.flame, s.light], stem: object.info.stem ?? UP, view: s.view.flat(), paper, ink, lamp, dusk,
       marks: mark, near, far, copies: this.copies, walls: this.walls,
     });
     gl.drawArrays(gl.TRIANGLES, 0, 3);

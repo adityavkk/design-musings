@@ -251,8 +251,9 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 /* A shelf of small objects in as few rows as fit, and objects to handle: the words choose what the thread pulls.
    The page counts how many go in a row, so that the last row is nearly full. */
 .shelf.row { --in-a-row: var(--wide, 8); grid-template-columns: repeat(var(--in-a-row), minmax(0, 1fr)); gap: 1rem clamp(0.5rem, 1.5vw, 1.5rem); }
-.shelf a { display: block; text-decoration-color: transparent; -webkit-tap-highlight-color: transparent; }
-.shelf a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.frame > .shelf.row, .frame > .photo { grid-column: 1 / -1; margin-top: calc(var(--line) * 1.25); }
+.shelf a[data-key] { display: block; text-decoration-color: transparent; -webkit-tap-highlight-color: transparent; }
+.shelf a[data-key]:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 
 /* Lamps by other people: each stands on a shelf above its label, as in a museum. */
 .labels { --unit: 1.45px; --tall: calc(var(--high) * var(--unit)); grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.25rem 0; margin-top: 1.25rem; }
@@ -337,6 +338,11 @@ select:hover { color: var(--signal); text-decoration-color: currentColor; }
 .switching .photo .lit { transition: opacity 600ms var(--ease); }
 .photo figcaption { margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.25rem; color: var(--ink-2); }
 .photo .word { margin-left: 0.6rem; }
+/* One lamp in each drawing or picture, with its name and a sentence under it. */
+.portraits { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1rem, 2.5vw, 2.25rem); margin-top: 1.25rem; }
+.portraits .name { justify-content: start; font-size: 1.1875rem; text-align: left; }
+.portraits .num { font-size: 0.9375rem; font-weight: 390; }
+.portraits p { margin: 0.2rem 0 0; font-size: 0.9375rem; line-height: 1.35rem; color: var(--ink-2); text-wrap: pretty; }
 
 /* A bead on a thread. */
 .thread { appearance: none; width: min(100%, 26rem); height: 2.75rem; margin: 0 auto; background: none; cursor: grab; touch-action: pan-y; --bead: 1.5rem; }
@@ -383,6 +389,7 @@ main { flex: 1; overflow-x: clip; }
   .shelf.row { --in-a-row: var(--middling, 5); }
   .labels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .labels.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portraits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .piece { grid-template: auto / minmax(0, var(--measure)); }
   .bench { grid-area: auto; position: static; height: auto; }
   .slot { flex: none; width: 100%; aspect-ratio: 1 / 1.05; max-height: max(13rem, calc(100svh - 9rem)); margin-top: 0.5rem; } /* with the phone on its side the words still fit under the lamp */
@@ -396,8 +403,10 @@ main { flex: 1; overflow-x: clip; }
   .shelf.row { --in-a-row: 3; }
   .labels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .labels.four { --unit: 1.45px; }
+  .portraits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
   .labels li { padding-right: 1.25rem; }
   .shelf .name { flex-direction: column; align-items: center; gap: 0; line-height: 1.3rem; padding-top: 0.3rem; }
+  .portraits .name { align-items: start; }
   .masthead { padding-block: 0.625rem; font-size: 1.25rem; }
   .plate canvas { height: clamp(20rem, 60svh, 32rem); }
 }

@@ -33,6 +33,7 @@ class Part:
     explode: tuple = (0, 0, 0)  # how far a copy moves when the lamp comes apart; a list gives one per copy
     note: str = ""  # one sentence on printing or fitting it
     bridge: float = 0.0  # widest gap in mm the printer has to span in this part; keep it under 12
+    scatter: float = 0.0  # black parts up to this many mm before it throw no shadow on it, because light comes in from all sides
 
     @property
     def count(self):
@@ -82,6 +83,8 @@ class Lamp:
     # For the small line drawing: `lines` are thin parts as (colour, radius, points), where radius 0 means the edge
     # of a thin sheet. `solids` replace the parts that are cut into layers, as (colour, solid).
     sketch: dict = field(default_factory=dict)
+    stem: tuple = (0, 0, 1)  # from the foot of the light to its flame: up, unless it lies on its side
+    trial: Manifold = None  # a small print that shows whether a fit is right before the long prints start; becomes fit-test.stl
 
     def solids(self, colour=None):
         return [m for p in self.parts if colour in (None, p.colour) for m in p.placed()]

@@ -1,0 +1,21 @@
+line = "Put something on the tray and it bows."
+story = """
+In the Edo period there were <a href="https://en.wikipedia.org/wiki/Karakuri_puppet">dolls that served tea</a>, usually driven by a wound spring made of whalebone. A doll set off when you put a cup on its tray, and when the guest took the cup it stopped.
+
+This one stays where it is and bows. Lay a chocolate or two coins on the tray, and the whole figure tips forward on an edge under its hem. Take them away and it stands up again, because the tea light sits behind that edge and pulls it back. There is no hinge and no spring in it. By my sums it takes about five grams to make it bow, and at more than 30 it falls on its nose.
+"""
+steps = [
+  "Slide the two arms of the tray into the slots in the sleeves as far as they go, with a drop of glue on each.",
+  "Glue the neck into the collar with the high side of the head towards the tray. Then glue on the hair, topknot to the back.",
+  "Stand the light in the ring of the sole and switch it on.",
+  "Hook the heel of the sole over the back of the hem and press the front up until it clicks.",
+  "To change the battery, reach under the front of the robe and pull the sole down. For the switch alone, lay the figure on its back and use the hole.",
+]
+print = """
+The robe takes by far the longest. It prints upside down on a collar only 14 mm across, so give it a wide brim, and put the seam in a fold at the back. The slopes reach about 50 degrees along the tops of the sleeves. The longest bridge is 5.5 mm, hidden inside the hair.
+
+The balance depends on your tea light, and I worked it out for a 14-gram one. A heavier 20-gram tea light needs about seven grams on the tray, while a 10-gram one may not pull the figure back up, so weigh yours before you print.
+"""
+alt = "A small white figure without a face, in a long pleated robe that trails behind it. It holds a round black tray far out in front, and its black hair ends in a small topknot."
+seconds = [1.6]
+turn = 50

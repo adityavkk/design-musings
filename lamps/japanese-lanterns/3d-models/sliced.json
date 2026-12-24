@@ -11,6 +11,16 @@
   "black": 18.72,
   "warnings": {}
  },
+ "chahakobi": {
+  "hours": 2.51,
+  "white": 14.66,
+  "black": 6.15,
+  "warnings": {
+   "bed-white": [
+    "Low bed adhesion"
+   ]
+  }
+ },
  "fugu": {
   "hours": 2.96,
   "white": 23.6,
@@ -21,6 +31,12 @@
     "Low bed adhesion"
    ]
   }
+ },
+ "goban": {
+  "hours": 5.76,
+  "white": 27.2,
+  "black": 24.71,
+  "warnings": {}
  },
  "hotaru": {
   "hours": 3.2,
@@ -58,6 +74,12 @@
    ]
   }
  },
+ "kiridansu": {
+  "hours": 5.47,
+  "white": 34.75,
+  "black": 10.87,
+  "warnings": {}
+ },
  "koma": {
   "hours": 3.42,
   "white": 19.22,
@@ -75,6 +97,22 @@
   "white": 13.9,
   "black": 21.92,
   "warnings": {}
+ },
+ "musubibumi": {
+  "hours": 2.28,
+  "white": 18.66,
+  "black": 2.11,
+  "warnings": {}
+ },
+ "noren": {
+  "hours": 5.11,
+  "white": 32.98,
+  "black": 8.76,
+  "warnings": {
+   "bed-white": [
+    "Low bed adhesion"
+   ]
+  }
  },
  "odawara": {
   "hours": 4.76,
@@ -118,6 +156,12 @@
     "Long bridging extrusions"
    ]
   }
+ },
+ "yukiguni": {
+  "hours": 5.33,
+  "white": 12.9,
+  "black": 27.62,
+  "warnings": {}
  },
  "yukimi": {
   "hours": 6.38,

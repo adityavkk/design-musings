@@ -23,7 +23,11 @@ const settings = { wide: read(scene.dataset.wide), narrow: read(scene.dataset.na
 // Half the width of a lamp from the side, on 24 lines from top to bottom, in millimetres from its middle. It turns, so
 // every outline counts as a full circle.
 function outline(o) {
-  const discs = [...o.rings.map(r => [r.z, r.reach]), ...o.lines.flatMap(l => l.points.map(p => [p.z, Math.hypot(p.x, p.y) + l.round]))]
+  const along = l => l.points.flatMap((p, i) => {
+    const q = l.points[i + 1] ?? (l.round ? p : l.points[0]); // a sheet comes back to its first point
+    return [0, 0.25, 0.5, 0.75].map(t => [p.z + (q.z - p.z) * t, Math.hypot(p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t) + l.round]);
+  });
+  const discs = [...o.rings.map(r => [r.z, r.reach]), ...o.lines.flatMap(along)]
     .map(([z, r]) => [z * LIFT, r, r * RISE + 0.01]);
   const top = Math.max(...discs.map(([y, , deep]) => y + deep)), low = Math.min(...discs.map(([y, , deep]) => y - deep));
   return Array.from({ length: 25 }, (_, i) => {
@@ -59,7 +63,7 @@ const lamps = [...objects.values()].map(o => {
 });
 document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !e.target.closest?.('.cells a')) point(null); });
 
-let ink = inks(), hot = null, W = 0, H = 0, s = 1, frame = 0, last = 0, seen = false;
+let ink = inks(), hot = null, W = 0, H = 0, s = 1, k = 1, frame = 0, last = 0, seen = false; // k: canvas pixels for each pixel of the page
 
 function point(l) {
   if (hot === l) return;
@@ -71,8 +75,9 @@ function point(l) {
 const wants = l => (l === hot || l.on ? 1 : 0);
 
 function settle() {
-  const box = canvas.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2.5);
+  const box = canvas.getBoundingClientRect();
   if (!box.width) return;
+  k = Math.min(devicePixelRatio || 1, 2.5);
   W = box.width; H = box.height;
   canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
   ctx.setTransform(k, 0, 0, k, 0, 0);
@@ -115,12 +120,33 @@ function settle() {
   if (hot && !hot.shown) point(null);
 }
 
+// A lamp that has not changed since the last frame gets a sheet of its own, and from then on it is only copied from there.
+function stand(l) {
+  const { o } = l, view = { x: l.x, y: l.y - o.height / 2 * LIFT * s, s, turn: l.turn, up: 1, light: l.light, alpha: 1 };
+  const now = [k, s, l.x, l.y, l.turn, l.light].join(' '), same = l.now === now && l.ink === ink;
+  Object.assign(l, { now, ink, kept: same && l.kept });
+  if (!same) return draw(ctx, o, view, ink);
+  const wide = o.span * s + 6, high = (o.height / 2 * LIFT + o.span * RISE) * s + 6;
+  const left = Math.floor((view.x - wide) * k), top = Math.floor((view.y - high) * k), sheet = l.sheet ??= document.createElement('canvas');
+  if (!l.kept) {
+    sheet.width = Math.ceil(2 * wide * k) + 1;
+    sheet.height = Math.ceil(2 * high * k) + 1;
+    const pen = sheet.getContext('2d');
+    pen.setTransform(k, 0, 0, k, -left, -top);
+    draw(pen, o, view, ink);
+    l.kept = true;
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(sheet, left, top);
+  ctx.setTransform(k, 0, 0, k, 0, 0);
+}
+
 function paint() {
   ctx.clearRect(0, 0, W, H);
   const box = table.getBoundingClientRect(), shift = canvas.getBoundingClientRect().left - box.left, shed = [];
   for (const l of lamps) {
     if (!l.shown) continue;
-    draw(ctx, l.o, { x: l.x, y: l.y - l.o.height / 2 * LIFT * s, s, turn: l.turn, up: 1, light: l.light, alpha: 1 }, ink);
+    stand(l);
     shed.push([shift + l.x, l.y, (l.o.flame + l.o.height / 2) * s, l.light, 1 / RISE]);
   }
   pour(shed, {

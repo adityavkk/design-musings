@@ -3,6 +3,8 @@
 Only battery lights. PLA softens at about 55 degrees, so a real candle would sag the walls and can set
 them alight.
 """
+import numpy as np
+
 from .solids import cylinder, ring, union
 
 DIAMETER = 39.0  # the widest common ones; many are 36 to 38
@@ -23,3 +25,11 @@ def cup(z, floor=1.6, deep=4.0):
 def body(z, tall=TALL):
     """The room a light needs when its foot rests at height z. Nothing else may be inside it."""
     return union([cylinder(DIAMETER / 2, z, z + BODY), cylinder(9.0, z + BODY - 1, z + tall)])
+
+
+def frame(stem):
+    """3x3 matrix that stands a light up along `stem`, the way from its foot to its flame."""
+    up = np.asarray(stem, float) / np.linalg.norm(stem)
+    side = np.cross((0, 1, 0) if abs(up[1]) < 0.9 else (1, 0, 0), up)
+    side /= np.linalg.norm(side)
+    return np.stack([side, np.cross(up, side), up], 1)

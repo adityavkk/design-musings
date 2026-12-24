@@ -14,6 +14,7 @@ This is a computer picture made from the print files. Nobody has printed the lam
 | --- | --- |
 | [`lamps/`](lamps) | Lamps I design and lamps I like. |
 | [`lamps/japanese-lanterns/`](lamps/japanese-lanterns) | Small 3D-printable lanterns in the style of paper lamps. The print files live in [`3d-models/`](lamps/japanese-lanterns/3d-models), alongside the script that generates them. |
+| [`lamps/japanese-lanterns/studies/`](lamps/japanese-lanterns/studies) | Twelve paper lanterns, the set I started with. Pictures and drawings only. |
 | [`sundial/`](sundial) | A pocket sundial calculated for one latitude, with print files for eight cities and the script that makes one for yours. |
 | [`assets/`](assets) | Styles, fonts and drawing code for the site. |
 | [`tools/`](tools) | Small scripts that prepare the drawings and take the computer pictures. |
