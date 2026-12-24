@@ -1,0 +1,17 @@
+line = "A persimmon with a light inside. The leaves come off in one piece, stalk and all."
+story = """
+The four stiff leaves on a persimmon are its calyx, and in Japan the dried ones are <a href="https://kotobank.jp/word/%E6%9F%BF%E8%94%95">a remedy for hiccups</a>. Here they are a lid. Lift them by the stalk and the lamp lights the ceiling.
+"""
+steps = [
+  "Put a little glue in the hole in the leaves and push the stalk in, slanting end up, until its collar fills the hole.",
+  "Switch the light on and stand it in the ring of the foot.",
+  "Lower the fruit over the light. The three notches in its floor drop over the three tabs of the foot, and a sixth of a turn either way locks it.",
+  "Set the leaves on top without glue. The ring underneath is a little square, like the mouth of the fruit, so it only goes in with a leaf over each flat side.",
+  "To reach the switch, turn the fruit another sixth of a turn, lift it off and take the light out.",
+]
+print = """
+The fruit prints as it stands, 59 mm tall. Its walls lean out by up to 50 degrees from vertical at the bottom and in by as much at the shoulder. Run its seam up the middle of a flat side, where a leaf covers the top of it, and turn that side to the back. The leaves print upside down with the flat square on the bed, and lean out by 45 degrees at the folds and 50 at the tips. The stalk stands on only 50 mm², so give it a brim. Nothing needs supports, and there is nothing to bridge.
+"""
+alt = "A wide, low white lantern in the shape of a persimmon, a little square seen from above. Four broad black leaves, folded down from a flat square like paper, lie on its shoulder, with a short thick stalk in the middle."
+turn = 26
+pitch = 20

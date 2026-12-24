@@ -1,0 +1,17 @@
+{
+  "key": "twelve-tall", "size": [1000, 1100], "pitch": 26, "margin": 0.03,
+  "objects": [
+    {"web": "../studies/web/square.json", "x": -205, "y": 331, "turn": -26},
+    {"web": "../studies/web/dome.json", "x": -88, "y": 331, "turn": 0},
+    {"web": "../studies/web/drum.json", "x": 28, "y": 331, "turn": -20},
+    {"web": "../studies/web/stack.json", "x": 133, "y": 331, "turn": -20},
+    {"web": "../studies/web/gourd.json", "x": -133, "y": 146, "turn": -20},
+    {"web": "../studies/web/pear.json", "x": -23, "y": 146, "turn": -16},
+    {"web": "../studies/web/handbell.json", "x": 85, "y": 146, "turn": 0},
+    {"web": "../studies/web/egg.json", "x": -162, "y": -39, "turn": 0},
+    {"web": "../studies/web/saucer.json", "x": -46, "y": -39, "turn": 8},
+    {"web": "../studies/web/orchard.json", "x": 81, "y": -39, "turn": -26},
+    {"web": "../studies/web/waist.json", "x": -123, "y": -224, "turn": -32},
+    {"web": "../studies/web/pebble.json", "x": 65, "y": -224, "turn": -14}
+  ]
+}

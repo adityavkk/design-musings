@@ -2,6 +2,9 @@
 # {count} is the number of lamps on the page, {number} the same in the middle of a sentence, {easy} names the ones that slice without a warning. Sizes, weights, hours and
 # part names come from the print files.
 
+title = "Japanese lanterns"
+picture = "family"  # img/family-day.webp and so on
+share = "share-lit.jpg"
 description = "{count} small lamps for a 3D printer, each starting from something Japanese. With models you can turn and take apart, and print files."
 deck = "{count} small lamps for a 3D printer. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves."
 aside = "Inspired by Japanese paper lanterns, Isamu Noguchi’s Akari lamps and Annie Tang’s printed lanterns. The <a href=\"#credits\">credits</a> name many more. It all began with <a href=\"#twelve\">twelve paper lanterns</a>."
@@ -11,9 +14,9 @@ photo = "A computer picture of all {number}, made from the print files."
 title = "Where it began"
 id = "twelve"
 text = """
-Before these I drew <a href="studies/">twelve paper lanterns</a>, which follow the shapes of Annie Tang’s December set. The lamps above are just as small and have the same thin white walls and black parts, but the ideas come from elsewhere.
+Before these I drew <a href="studies/">twelve paper lanterns</a>, first after the shapes of Annie Tang’s December set and then again with shapes of my own. The lamps above are just as small and have the same thin white walls and black parts, but the ideas come from elsewhere.
 """
-photo = { name = "twelve", alt = "On one table: Drum, Orchard, Flying Saucer, Handbell, Triple Stack, Double Gourd, Square Lantern, Tall Egg, Pleated Dome, Leaning Pear, Pebble and Soft Waist.", caption = "A computer picture of the first twelve." }
+photo = { name = "twelve", caption = "A computer picture of the first twelve." }
 
 [[parts]]
 title = "Credits"
@@ -37,7 +40,7 @@ aside = "The Noguchi Museum, New York."
 [[parts.list]]
 name = "Annie Tang, Tangent Objects"
 url = "https://tangentobjects.com/"
-text = "Small ribbed lanterns for a tea light that you print yourself. My first twelve lanterns started from the December set and follow its shapes."
+text = "Small ribbed lanterns for a tea light that you print yourself. My first twelve lanterns followed the December set, before I drew them again."
 aside = "California."
 
 [[parts.more]]
@@ -61,7 +64,7 @@ aside = "Shigeru Uchida for Asano, Gifu, 1990."
 [[parts.more.list]]
 name = "Michiyuki-tou"
 url = "https://rinao.jp/project/hys_12_michiyukitou/"
-text = "Small lanterns to carry by hand, with a wire handle and two AA batteries."
+text = "Small paper lanterns to carry by hand, with an LED inside."
 aside = "Rina Ono for Hayashi Kougei, Gifu, 2011."
 
 [[parts.more.list]]
@@ -109,7 +112,7 @@ names = [
   ["Folded plastic lamp shade", "https://www.thingiverse.com/thing:110736", "hakalan, Thingiverse, 2013", "Thin plastic that imitates folded paper, drawn by a Python script."],
   ["Chinese New Year Lantern", "https://www.myminifactory.com/object/3d-print-chinese-new-year-lantern-5486", "Jennifer Yu, MyMiniFactory, 2015", "Just the ribs of a round lantern, with fish and a lotus between them."],
   ["Origami Lantern", "https://souzoumaker.com/project/2019/01/15/origami-lantern.html", "Souzou Maker, 2019", "Plastic printed straight onto washi."],
-  ["Printable “Paper” Lantern", "https://www.thingiverse.com/thing:2735772", "fetchbeer, Thingiverse, 2019", "A plain cube for a battery tea light, with walls two layers thick."],
+  ["Printable “Paper” Lantern", "https://www.thingiverse.com/thing:2735772", "fetchbeer, Thingiverse", "A plain cube for a battery tea light, with walls two layers thick."],
   ["Levitating Chinese Lantern", "https://www.instructables.com/Chinese-Floating-Lantern/", "T3chFlicks, Instructables, 2020", "Round, red, and floating over a magnet."],
   ["Japanese Shoji Lamps (Mini)", "https://www.thingiverse.com/thing:4462953", "Dheera Venkatraman, Thingiverse, 2020", "White screens one layer thick, in a frame that needs no glue."],
   ["Wavy Lamp", "https://www.core77.com/posts/109763/Student-Turns-Digital-Design-Class-Project-Into-a-Successful-Product-by-Embracing-Additive-Manufacturing", "Sean Kim, Wooj, Brooklyn, 2021", "Made after the designer’s own Akari lamp tore."],
@@ -199,6 +202,7 @@ aside = "Japan, 18th to 19th century. Kyoto National Museum."
 
 [[parts]]
 title = "How to print them"
+id = "print"
 text = """
 Print in white and black PLA with a 0.4 mm nozzle, 0.2 mm layers, a 2 mm brim and no supports. White and black parts go on separate beds so a single-nozzle printer can make every lamp, and each bed fits on a 220 by 140 mm plate.
 
@@ -207,6 +211,7 @@ The glowing walls are 0.84 mm thick (two printed lines). Set your line width to 
 
 [[parts]]
 title = "Which light"
+id = "light"
 text = """
 Use a battery tea light, up to 39 mm wide and 42 mm tall including its plastic flame. In some lamps a taller one would hold the shade up. Never use a real candle, since PLA softens around 55 degrees and can burn.
 
@@ -216,7 +221,7 @@ Pick a tea light with a screw-down battery door and keep it away from small chil
 [[parts]]
 title = "Has anyone printed one yet?"
 text = """
-Not yet. The generator script checks every lamp layer by layer for overhangs, walls thinner than two lines, parts that would rub, room for the tea light, and whether it stays up when it leans by 14 degrees. PrusaSlicer also slices every bed without repairs, and the grams and hours above are its estimates at 15% infill.
+Not yet. The generator script checks every lamp layer by layer for overhangs, walls thinner than two lines, parts that would rub, room for the tea light, and whether it stays up when it leans by 14 degrees. PrusaSlicer also slices every bed without repairs, and the grams and hours above are its estimates, at 15% infill or at full infill where the print notes ask for it.
 
 The slicer raises no warnings on {easy}, so start with one of those. It does warn about the rest: some have parts that barely hold on to the bed, others have roofs and tops that close in mid-air.
 """

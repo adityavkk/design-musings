@@ -1,21 +1,18 @@
 """Draw the lamps, check them and write their files.
 
-    uv run build.py                 all lamps
+    uv run build.py                 all lamps, the first twelve too
     uv run build.py ariake hozuki   only these
     uv run build.py --check         look for problems, write nothing
 """
-import pathlib
 import sys
 
 from lampkit import beds, check, export
-from designs import ORDER, load
-
-HERE = pathlib.Path(__file__).parent
+from designs import ORDER, TWELVE, home, load
 
 
 def main(args):
     failed = False
-    for key in [a for a in args if not a.startswith("-")] or ORDER:
+    for key in [a for a in args if not a.startswith("-")] or ORDER + TWELVE:
         lamp = load(key)
         bad = check.problems(lamp)
         failed |= bool(bad)
@@ -26,12 +23,12 @@ def main(args):
             print("  problem:", text)
         if "--check" in args:
             continue
-        export.write(lamp, HERE)
+        export.write(lamp, home(key))
         for colour in ("white", "black"):
             plates = beds.lay([p for p in lamp.parts if p.colour == colour])
             for i, plate in enumerate(plates):
                 name = f"bed-{colour}{'' if len(plates) == 1 else f'-{i + 1}'}.stl"
-                (HERE / "3d-models" / lamp.key / name).write_bytes(export.stl(plate, f"{lamp.key} {name[:-4]}, millimetres"))
+                (home(key) / "3d-models" / key / name).write_bytes(export.stl(plate, f"{lamp.key} {name[:-4]}, millimetres"))
     return failed
 
 

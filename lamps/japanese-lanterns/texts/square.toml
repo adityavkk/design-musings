@@ -1,0 +1,18 @@
+line = "A paper box to carry from room to room. You never have to open it, because the light screws out from below."
+story = """
+The first andon were <a href="https://kotobank.jp/word/%E8%A1%8C%E7%81%AF-429567">carried about by hand</a>, a papered frame with a handle on top. The handle of this one runs down both sides to the tray, so the tray carries the weight and the paper carries none.
+"""
+steps = [
+  "Try the foot in the tray first. It should turn in with two fingers. If it doesn’t, scrape a little plastic off the edge of the hole on the side that lay on the print bed.",
+  "Put a thin line of glue into the groove of the tray and set the paper box into it, open side down. The two folds in the paper go where the tray has its slots.",
+  "Put a drop of glue into both slots and slide the handle down the folds until it stands on the bottom of them.",
+  "Switch the light on and stand it in the foot, with its switch over the hole.",
+  "Hold the lamp by its tray, bring the foot up from below and turn it in. Less than a sixth of a turn makes it tight.",
+  "The switch can be reached through the hole in the foot. For a new battery, turn the foot out again.",
+]
+print = """
+The paper box takes the longest and prints upside down, with its ceiling on the bed. The ceiling is three layers thick and has to be solid. Hide the seam in one of the two folds, where the handle covers it. The shoulders lean out by 49 degrees from vertical in their first layers and by less in every layer after that. There are no bridges anywhere. The handle lies flat and is only 2.6 mm wide, so print the black bed with a brim and full infill.
+"""
+alt = "A tall white paper box with soft corners and seven fine level lines stands on a slim black tray. A flat black handle lies in a fold on either side of it and arches over the top. Below the tray there is a smaller round foot with a finely ribbed edge."
+pitch = 22
+full_infill = ["black"]

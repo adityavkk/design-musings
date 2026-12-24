@@ -1,0 +1,17 @@
+line = "Three dumplings on a skewer, with a dark glaze running down the top one. Pull the skewer and the glaze comes off with it."
+story = """
+Mitarashi dumplings are grilled on a skewer and covered in <a href="https://kotobank.jp/word/%E5%BE%A1%E6%89%8B%E6%B4%97%E5%9B%A3%E5%AD%90">a sweet soy glaze</a>. There should be five of them. With five the lamp would be 19 cm tall, and my printer stops at 15, so there are three.
+"""
+steps = [
+  "Spread a little glue on the cone at the foot of the skewer and set it into the round hole in the glaze. The cone centres itself.",
+  "Stand the light in the ring in the middle of the dish, with its switch over the hole.",
+  "Lower the dumplings over the light. Turn them until they drop onto the dish, and then a sixth of a turn further until they lock.",
+  "Put the glaze on at a slant, longest drip first, so that the drop at its end rests on the second dumpling. It comes off the same way when you pull the skewer up and towards that drip.",
+  "You can reach the switch from below, through the hole in the dish. To change the battery, turn the dumplings back, lift them off and take the light out.",
+]
+print = """
+Nothing here needs supports, and there isn’t a single bridge. The dumplings print standing on their lower edge, with the seam in one straight line that you can turn to the back later. The glaze prints upside down on a ring less than 1.5 mm wide, so give it a brim. The creases between the dumplings, the outside of the glaze and the cone under the skewer lean to 50 degrees, which is as steep as it gets.
+
+The longest drip prints on its own for its last 17 mm. Give each of those layers ten seconds or more, or the thin tip stays soft. Put the skewer on the same bed as the glaze, because its stick is only 4 mm thick and cools better when the printer has something else to do in between.
+"""
+alt = "Three soft white dumplings stand one on top of the other in a low black dish. A black glaze covers the top one and runs down it in uneven drips, the longest of which reaches the second dumpling. The end of a black skewer sticks out of the top."

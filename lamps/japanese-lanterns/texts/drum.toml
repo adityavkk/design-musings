@@ -1,0 +1,19 @@
+line = "A paper drum between two flat black caps, with a hoop to carry it by."
+story = """
+The old <a href="https://kotobank.jp/word/%E7%AE%B1%E6%8F%90%E7%81%AF">box lantern</a> is a paper cylinder between two flat round caps. Fold it and all the paper disappears into the caps, so you are left holding a box.
+
+My paper is plastic and doesn’t fold, but the handle does. The hoop is half of the upper rim, so when you lay it down the rim is whole again.
+"""
+steps = [
+  "Put a thin line of glue into the round groove under the cap and press the upper edge of the paper into it. Turn the seam of the paper to the side where the rim is whole.",
+  "Pull the ends of the hoop about 2 mm outwards and let its two pins click into the holes in the rim. The small flat for your fingernail, in the middle of the hoop, faces the side where the rim is missing. This joint gets no glue.",
+  "Switch the light on and stand it in the foot, with its switch over the hole.",
+  "Lower the paper over the light and turn it until it drops. A sixth of a turn more locks it, and then you can carry the lamp by its hoop.",
+  "The switch can be reached through the hole in the foot. For a new battery, turn the paper back by a sixth and lift it off.",
+]
+print = """
+The paper takes the longest. It is 69 mm tall, two printed lines thick and close to upright all the way. Let its seam run up one of the eight faint lines on the inside. The cap and the foot print as they stand in the lamp, and the steepest slopes are 45 degrees, under the three tabs of the foot. The longest bridge is 1 mm, at the top of the two holes for the hoop. The hoop lies flat and is only 2.4 mm wide, so print the black bed with a brim and full infill.
+"""
+alt = "A white ribbed paper drum between two flat black caps, with a thin black hoop standing over it in a half circle. The upper cap is a shallow tray with a round hole. The front half of its rim is missing, because that half is the hoop."
+pitch = 18
+full_infill = ["black"]

@@ -1,0 +1,15 @@
+line = "A school bell with a light where the clapper would be."
+story = """
+Its Japanese name, shinrei, is also the word for <a href="https://kotobank.jp/word/%E6%8C%AF%E9%88%B4">ringing a bell by hand</a> at the start and end of a lesson. This one makes no sound. Pick it up by the handle and the light stays behind on the table.
+"""
+steps = [
+  "Spread a little glue in the ring-shaped groove under the handle and push the upper edge of the bell into it until it sits level all round. Let it dry for an hour, because from then on you pick the lamp up by this joint.",
+  "Switch the light on and stand it in the ring of the black dish.",
+  "Lower the bell over the light. The hole in its floor has a sloping edge, so it settles onto the ring by itself.",
+  "To switch the light off, pick up the bell and put it aside. The switch is under the light, above the hole in the dish.",
+]
+print = """
+The bell prints as it stands, on its lip and its thin floor. Its dome leans inwards to 50 degrees, so give the last centimetre plenty of cooling. The handle prints upright, standing on its wide end. Its neck is only 9.5 mm thick, so print the black bed with full infill. There are no bridges anywhere. Put the seams of the bell and the handle at the back, one above the other.
+"""
+alt = "A small white bell with a wide plain lip, fine level lines round its waist and a smooth dome, standing just above the table. A slim black handle rises from the top, turned like a chair leg, with a round knob at its end."
+full_infill = ["black"]

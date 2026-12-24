@@ -3,8 +3,9 @@
     uv run python -m lampkit.slicer              all lamps
     uv run python -m lampkit.slicer ariake       only this one
 
-The numbers go to 3d-models/sliced.json, and page.py puts them on the page. If PrusaSlicer is not in the usual place,
-name its program in the variable PRUSA_SLICER.
+The numbers go to sliced.json next to the print files, and page.py puts them on the page. Beds are sliced with 15% infill, and those of
+a colour that the lamp's text lists under `full_infill` with full infill. If PrusaSlicer is not in the usual place, name its program in the
+variable PRUSA_SLICER.
 """
 import json
 import os
@@ -13,10 +14,12 @@ import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 from concurrent.futures import ThreadPoolExecutor
 
-MODELS = pathlib.Path(__file__).parents[1] / "3d-models"
-KEPT = MODELS / "sliced.json"
+from designs import ORDER, TWELVE, home
+
+TEXTS = pathlib.Path(__file__).parent.parent / "texts"
 PROGRAM = os.environ.get("PRUSA_SLICER", "/Applications/PrusaSlicer.app/Contents/MacOS/PrusaSlicer")
 
 LINE = 0.42
@@ -32,11 +35,12 @@ SETTINGS = {  # white and black PLA, as the page advises; slow walls glow more e
     "solid_infill_speed": 50, "top_solid_infill_speed": 30, "bridge_speed": 25, "travel_speed": 120, "first_layer_speed": 20,
     "fan_always_on": 1, "slowdown_below_layer_time": 10,
 }
+FULL = {"fill_density": "100%", "fill_pattern": "rectilinear"}
 
 
-def sliced(stl):
+def sliced(stl, full=False):
     """(hours, grams, warnings) of one file."""
-    options = [f"--{k.replace('_', '-')}={v}" for k, v in SETTINGS.items()]
+    options = [f"--{k.replace('_', '-')}={v}" for k, v in (SETTINGS | (FULL if full else {})).items()]
     with tempfile.TemporaryDirectory() as folder:
         out = pathlib.Path(folder) / "out.gcode"
         for last in (False, False, True):
@@ -58,21 +62,24 @@ def sliced(stl):
 
 def slice_lamp(key):
     out = {"hours": 0.0, "white": 0.0, "black": 0.0, "warnings": {}}
-    for stl in sorted((MODELS / key).glob("bed-*.stl")):
-        hours, grams, warnings = sliced(stl)
+    full = tomllib.loads((TEXTS / f"{key}.toml").read_text()).get("full_infill", [])
+    for stl in sorted((home(key) / "3d-models" / key).glob("bed-*.stl")):
+        colour = stl.name.split("-")[1].removesuffix(".stl")
+        hours, grams, warnings = sliced(stl, colour in full)
         out["hours"] += hours
-        out[stl.name.split("-")[1].removesuffix(".stl")] += grams
+        out[colour] += grams
         if warnings:
             out["warnings"][stl.stem] = warnings
     return key, {k: round(v, 2) if isinstance(v, float) else v for k, v in out.items()}
 
 
 if __name__ == "__main__":
-    kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
-    keys = sys.argv[1:] or sorted(p.name for p in MODELS.iterdir() if p.is_dir())
+    fresh = {}
     with ThreadPoolExecutor(3) as pool:
-        for key, found in pool.map(slice_lamp, keys):
-            kept[key] = found
+        for key, found in pool.map(slice_lamp, sys.argv[1:] or ORDER + TWELVE):
+            fresh.setdefault(home(key) / "3d-models" / "sliced.json", {})[key] = found
             warnings = "; ".join(f"{bed}: {', '.join(w).lower()}" for bed, w in found["warnings"].items())
             print(f"{key:10} {found['hours']:5.1f} hours, {found['white']:.0f} g white, {found['black']:.0f} g black. {warnings or 'No warnings.'}")
-    KEPT.write_text(json.dumps(dict(sorted(kept.items())), indent=1) + "\n")
+    for file, found in fresh.items():
+        kept = json.loads(file.read_text()) if file.exists() else {}
+        file.write_text(json.dumps(dict(sorted((kept | found).items())), indent=1) + "\n")

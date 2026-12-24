@@ -1,0 +1,15 @@
+line = "A soft-boiled egg in its cup, with the top knocked off. Switch the light on and the cracks in its shell appear."
+story = """
+In Gulliver’s Travels everybody in Lilliput has to break their eggs at the small end, and a war starts over it. In 1980 Danny Cohen borrowed both sides for <a href="https://www.rfc-editor.org/ien/ien137.txt">an argument about the order of bits</a>, which is where big-endian and little-endian computers come from. This egg stands on its blunt end, so it is a little-endian one.
+"""
+steps = [
+  "Stand the light in the cup, with its switch over the hole.",
+  "Lower the egg over the light until it rests in the cup. Nothing is glued and nothing locks, so you can turn it until you like the cracks you see.",
+  "You can reach the switch from below, through the hole in the foot of the cup. To change the battery, lift the egg off and take the light out.",
+]
+print = """
+Both parts print as they stand, without supports and without a bridge. The shell is two printed lines thick from top to bottom, with a seam that shows as a fine line when the light is on, so put it at the back. The cracks are ridges on the inside, one line thick at their ends and two near the broken edge. Look at them in your slicer preview. If some are missing, switch on thin wall detection.
+
+The shell leans out by 43 degrees just above the bed and in by 40 at the top, and the cup leans to 49. The chips of the broken edge are at least 1 mm wide, but the last few layers are tiny, so print them slowly.
+"""
+alt = "A white egg without its top stands in a low black egg cup. The broken edge is a line of small uneven chips. With the light on, dark branching cracks run down from it across the glowing shell."

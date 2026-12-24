@@ -1,0 +1,19 @@
+line = "Two soft ovals, one on top of the other, with a round waist in between."
+story = """
+Where the two ovals meet both are round, so the upper one turns. A quarter turn takes it from lying across the lower one to lying along it, and it should stay wherever you stop.
+"""
+steps = [
+  "Stand the upper half on the lower one and turn it slowly until it drops by almost 3 mm. It does so in one position only, with the two ovals at 45 degrees to each other. Everywhere else two tabs inside hold it, so you can pick the lamp up by either half.",
+  "Switch the light on and stand it in the ring of the foot.",
+  "Lower the lamp over the light and turn it until it drops onto the foot. Then turn the lower half by another sixth of a turn, until its oval lies exactly above the oval of the foot.",
+  "When you turn the upper half, keep a finger on the lower one, or it may turn with it.",
+  "The switch can be reached from below, through the hole in the foot. For a new battery, turn the lower half back by a sixth and lift the lamp off the light.",
+]
+print = """
+Both halves print as they stand, the upper one on its waist, and there is nothing to bridge. Their walls lean out by up to 48 degrees from vertical and in by as much. Set the seam to the back of the bed. It then runs up a flat side of each oval, and both seams are at the back when the ovals lie in one line.
+
+The joint has 0.35 mm of air all round. Print the <a href="3d-models/waist/fit-test.stl" download>fit test</a> first if you don’t know how closely your printer keeps to size. It weighs less than 3 g and is just the two rings of the joint. They should drop into each other in one position, turn without rubbing and hold when you lift them. If they stick, scrape a little plastic off the edge of the hole on the side that lay on the print bed.
+"""
+alt = "Two soft white ovals, one on top of the other, meet in a narrow round waist. They lie across each other, and the upper one is open at the top. Fine level lines run round both of them, and the lamp stands on a thin black oval that is a little smaller than it is."
+turn = 32
+pitch = 18

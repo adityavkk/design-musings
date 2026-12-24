@@ -1,0 +1,16 @@
+line = "A pear that stands a little crooked, whichever way you turn it."
+story = """
+This pear leans by 13 degrees. Its foot is round and the pear isn’t fixed to it, so you can turn it to lean the other way, towards the wall or away from its neighbour on the shelf.
+"""
+steps = [
+  "Put a drop of glue into the square hole in the cap and push the stalk in.",
+  "Run a little glue round the groove under the cap and press the cap onto the rim of the pear. Before the glue sets, turn it so that the stalk leans the same way as the pear.",
+  "Switch the light on and stand it in the ring of the foot.",
+  "Lower the pear over the light until it rests on the foot. Nothing holds it there, so you can turn it at any time.",
+  "To reach the switch, lift the pear off and take the light out.",
+]
+print = """
+Nothing here needs supports, and there is nothing to bridge. The pear prints as it stands, 79 mm tall, and takes the longest. Its walls lean out by up to 42 degrees from vertical at the bottom and in by up to 49 just under the cap. Put its seam on the side it leans towards, which ends up at the side of the lamp whether the pear leans left or right. The cap prints with its groove on the bed. The stalk and leaf are one flat piece that prints lying down.
+"""
+alt = "A white lantern in the shape of a pear, leaning a little to the right. It has a small black cap with a short stalk and one black leaf, and a black foot that is set back underneath, so it hardly shows."
+turn = 16

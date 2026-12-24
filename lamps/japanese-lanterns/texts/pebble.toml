@@ -1,0 +1,17 @@
+line = "A layered river stone on a carved black stand. With the light on you can follow a dark vein all the way round it."
+story = """
+Collectors in Japan put <a href="https://kotobank.jp/word/%E6%B0%B4%E7%9F%B3">a good stone on a stand</a> and look at it indoors. This stand is cut to its stone, so there is only one way to put the two together.
+
+In a real stone a vein is a crack that has filled up with minerals. Mine is a ridge on the inside of the shell. It lets less light through, so you can see it with the lamp on but not feel it from outside.
+"""
+steps = [
+  "Stand the light in the ring of the stand, with its switch over the hole.",
+  "Lower the stone over the light. It fits only one way round, with its flat top falling away to the back, and its rim comes to rest on a ledge just inside the edge of the stand.",
+  "You can reach the switch from below, through the hole in the stand. To change the battery, lift the stone off and take the light out.",
+]
+print = """
+The stone prints upside down on its flat top, and the stand the right way up. Neither needs supports, and nothing has to be bridged. Both lean out by up to about 50 degrees. The wall of the stone is two printed lines thick, three along the lower edge of each stone layer and about five in the vein, which is only on the inside. As the stone sits at a slant on its stand, its rim is slanted in the print too. From about 31 mm up the wall no longer closes, and the last layers are short arcs at one end. Give each of those at least ten seconds to cool. In the file the back of the stone already faces the rear of the bed, so set the seam to the rear.
+"""
+alt = "A low white stone lies in a narrow black stand with a wavy edge and five short feet. The stone is longer than it is deep and made of thin and thick layers that run at a slant. With the light on, their edges show as fine dark lines, and a broader dark vein with one thin branch crosses them and goes all the way round."
+turn = 16
+pitch = 8

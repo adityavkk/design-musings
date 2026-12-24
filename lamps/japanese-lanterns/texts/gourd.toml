@@ -1,0 +1,16 @@
+line = "A gourd bottle with a light in its belly, a cord round its waist and a stopper that comes out."
+story = """
+In Japan ripe gourds were <a href="https://kotobank.jp/word/%E7%93%A2%E7%AE%AA">emptied, dried and used as bottles</a>, for sake among other things. This one holds a tea light. Pull the stopper to throw a round patch of light on the ceiling.
+"""
+steps = [
+  "Push the open side of the cord against the waist from the front until it springs round it. One of the gourd’s ribs has been left out there to make room for it.",
+  "Put a little glue in the groove on the back of the knot. Press it onto the cord in the middle, where the cord stands off the waist, and let the tassels lie on the belly until it holds.",
+  "Switch the light on and stand it in the ring of the foot.",
+  "Lower the gourd over the light. The three notches in its floor drop over the three tabs of the foot, and a sixth of a turn either way locks it.",
+  "Put the stopper in the mouth without glue. When you take it out, a soft patch of light about 35 cm wide should land on a ceiling 2 m above the lamp, by my sums.",
+  "To reach the switch, turn the gourd another sixth of a turn, lift it off and take the light out.",
+]
+print = """
+The gourd prints as it stands, 103 mm tall, and its walls lean by up to 49 degrees from vertical: outwards at the bottom, inwards below the waist and below the neck. Run its seam up the back, where the cord is open. The cord lies flat on the bed and the knot on its back. Give the knot a brim, because one side of its groove begins as a separate strip of only 7 mm². The roof of that groove is the only bridge in the lamp, 2.6 mm wide. The cord has to open by 14 mm to go over the waist, which by my sums stretches its inner side by 1.2 per cent. PLA can take that, but do it slowly, and not in a cold room. Nothing needs supports.
+"""
+alt = "A white paper lantern in the shape of a double gourd: a wide round belly, a narrow waist and a smaller bulb on top with a short neck. A black cord is tied round the waist, its two ends hang down over the belly with a small tassel each, and a black cork closes the mouth."

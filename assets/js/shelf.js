@@ -1,5 +1,5 @@
-// Shelves of objects drawn from the side, each shelf at one scale. A button switches the light of its object, a link
-// leads to it. On a shelf with labels each object stands at the left, above its text, or hangs from the top.
+// Shelves of objects drawn from the side, each shelf at one scale. Every drawing is a link, and lights while you point at it.
+// On a shelf with labels each object stands at the left, above its text, or hangs from the top.
 import { prepare, draw } from './rings.js';
 import { inks } from './lights.js';
 
@@ -8,18 +8,17 @@ const files = new Map(), load = url => files.get(url) ?? files.set(url, fetch(ur
 let ink = inks(), frame = 0, last = 0;
 
 const shelves = await Promise.all([...document.querySelectorAll('.shelf')].map(async shelf => {
-  const list = await load(shelf.dataset.rings), labels = shelf.matches('.labels'), items = [...shelf.querySelectorAll('[data-key]')].flatMap((button, i) => {
-    const found = list.find(o => o.key === button.dataset.key), canvas = button.querySelector('canvas');
+  const list = await load(shelf.dataset.rings), labels = shelf.matches('.labels'), items = [...shelf.querySelectorAll('[data-key]')].flatMap((link, i) => {
+    const found = list.find(o => o.key === link.dataset.key), canvas = link.querySelector('canvas');
     if (!found) return [];
     // The page gives the turn of the 3D model, which goes round the other way.
-    const o = prepare(found), side = button.dataset.turn ? -button.dataset.turn : o.turn, rest = side === undefined ? 0.5 + i * 0.7 : side * Math.PI / 180;
-    const it = { o, i, button, canvas, labels, ctx: canvas.getContext('2d'), rest, turn: rest, swing: 0, on: false, light: 0, seen: false, over: false, done: false };
+    const o = prepare(found), side = link.dataset.turn ? -link.dataset.turn : o.turn, rest = side === undefined ? 0.5 + i * 0.7 : side * Math.PI / 180;
+    const it = { o, i, canvas, labels, ctx: canvas.getContext('2d'), rest, turn: rest, swing: 0, on: false, light: 0, seen: false, over: false, done: false };
     if (labels) Object.assign(it, edges(o, rest));
-    if (button.matches('button')) button.addEventListener('click', () => turnOn(it, !it.on));
     for (const [name, over] of [['pointerenter', true], ['pointerleave', false]]) {
-      button.addEventListener(name, e => { if (e.pointerType === 'mouse') { it.over = over; wake(it); } });
+      link.addEventListener(name, e => { if (e.pointerType === 'mouse') { it.over = over; wake(it); } });
     }
-    if (labels) for (const name of ['focus', 'blur']) button.addEventListener(name, () => { it.over = name === 'focus' && button.matches(':focus-visible'); wake(it); });
+    if (labels) for (const name of ['focus', 'blur']) link.addEventListener(name, () => { it.over = name === 'focus' && link.matches(':focus-visible'); wake(it); });
     return [it];
   });
   const tall = Math.max(...items.map(it => it.o.height)), broad = Math.max(...items.map(it => it.o.span));
@@ -38,11 +37,9 @@ function edges(o, turn) {
   return { left, foot };
 }
 
-// A press alone decides about a button. A link also lights while you point at it.
-const lit = it => it.on || (it.over && !it.button.matches('button'));
+const lit = it => it.on || it.over;
 function turnOn(it, on) {
   it.on = on;
-  if (it.button.matches('button')) it.button.setAttribute('aria-pressed', on);
   wake(it);
 }
 
@@ -104,7 +101,7 @@ if (matchMedia('(hover: none)').matches) {
   for (const it of items) if (it.labels) middle.observe(it.canvas);
 }
 
-// With the room lights off every lamp comes on; a press still switches one.
+// With the room lights off every lamp comes on.
 function room(dark, slow) {
   for (const it of items) {
     if (dark && it.labels && matchMedia('(hover: none)').matches) it.over = false;

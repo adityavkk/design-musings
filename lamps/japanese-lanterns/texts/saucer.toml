@@ -1,0 +1,20 @@
+line = "A flying saucer on its landing gear."
+story = """
+In June 1947 the pilot Kenneth Arnold reported <a href="https://en.wikipedia.org/wiki/Kenneth_Arnold_UFO_sighting">nine shiny things</a> in the sky, and the papers called them flying saucers. Three years later he was still explaining that <a href="http://www.project1947.com/fig/kamurrow.htm">he had only meant the way they flew</a>, “like they take a saucer and throw it across the water”.
+
+This one is shaped like a saucer all the same. It only rests on its landing gear, so it can take off whenever you like. The light stays on the ground.
+"""
+steps = [
+  "Spread a little glue in the ring-shaped groove under the lid of the antenna and press the lid onto the dome.",
+  "Switch the light on and stand it in the pot of the landing gear. The bottom of the pot is sloped, so the light settles in the middle by itself.",
+  "Lower the saucer over the light. If it comes down 3 mm off centre, it still slides into place down the sloping top of the landing gear.",
+  "For take-off, pick the saucer up by its antenna. If you want to carry the whole lamp, hold it by the landing gear, because nothing locks the two together.",
+  "To switch the light off, take the saucer off and lift the light out. A finger through the hole below helps.",
+]
+print = """
+The saucer prints as it stands. Its walls lean 50 degrees from vertical almost everywhere, outwards below the portholes and inwards above them, because a saucer should be flat and this is about as flat as it gets without supports. So run the fan at full speed. The longest bridge is 1.2 mm, at the top of each porthole. Put the seam at the back.
+
+The landing gear prints upside down, with its legs in the air. Print the black bed with full infill, because the legs are only 4.4 mm thick at their thinnest and the layers run across them. The antenna belongs on the same bed. It is almost as tall as the gear, and while the printer is busy with it, the legs can cool.
+"""
+alt = "A white flying saucer stands on three black legs with round pads. Its hull has fine level lines on top and a row of small round portholes along the rim. On top sits a smooth white dome with a black lid and a short black antenna that ends in a ball."
+full_infill = ["black"]
