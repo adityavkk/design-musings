@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Japanese lanterns, design musings</title>
-<meta name="description" content="Eight small lamps for a 3D printer, each starting with something Japanese. Turn them, light them, take them apart and print them.">
+<meta name="description" content="Thirteen small lamps for a 3D printer, each starting from something Japanese. With models you can turn and take apart, and print files.">
 <meta name="theme-color" content="#fafafa">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,8 +23,8 @@
 <main>
   <div class="frame top">
     <h1 class="title">Japanese lanterns</h1>
-    <p class="deck">Eight small lamps for a 3D printer. Each one starts with something Japanese, and does one thing you would not expect.</p>
-    <p class="aside">Inspired by old paper lanterns, by Isamu Noguchi’s Akari lamps, and by <a href="https://tangentobjects.com/">Annie Tang</a> and other makers of small lanterns.</p>
+    <p class="deck">Thirteen small lamps for a 3D printer. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves.</p>
+    <p class="aside">Inspired by Japanese paper lanterns, Isamu Noguchi’s Akari lamps, and the other makers in the <a href="#credits">credits</a>.</p>
   </div>
   <ul class="shelf row wide" data-rings="rings.json">
     <li><a data-key="ariake" href="#ariake"><canvas aria-hidden="true"></canvas><span class="name">Four Moons</span></a></li>
@@ -33,13 +33,18 @@
     <li><a data-key="usagi" href="#usagi"><canvas aria-hidden="true"></canvas><span class="name">Snow Rabbit</span></a></li>
     <li><a data-key="sudare" href="#sudare"><canvas aria-hidden="true"></canvas><span class="name">Two Blinds</span></a></li>
     <li><a data-key="teru" href="#teru"><canvas aria-hidden="true"></canvas><span class="name">Fair Weather</span></a></li>
+    <li><a data-key="yukimi" href="#yukimi"><canvas aria-hidden="true"></canvas><span class="name">Snow Viewing</span></a></li>
+    <li><a data-key="odawara" href="#odawara"><canvas aria-hidden="true"></canvas><span class="name">Pocket Lantern</span></a></li>
     <li><a data-key="fugu" href="#fugu"><canvas aria-hidden="true"></canvas><span class="name">Puffer</span></a></li>
+    <li><a data-key="hotaru" href="#hotaru"><canvas aria-hidden="true"></canvas><span class="name">Firefly Bell</span></a></li>
+    <li><a data-key="kumo" href="#kumo"><canvas aria-hidden="true"></canvas><span class="name">Evening Shower</span></a></li>
+    <li><a data-key="kingyo" href="#kingyo"><canvas aria-hidden="true"></canvas><span class="name">Goldfish</span></a></li>
     <li><a data-key="yakata" href="#yakata"><canvas aria-hidden="true"></canvas><span class="name">Evening Boat</span></a></li>
   </ul>
   <section class="piece wide" id="ariake">
     <header>
       <h2>Four Moons <span lang="ja">有明</span></h2>
-      <p class="line">A paper lamp and a black cover with four moons. A quarter turn brings the next one.</p>
+      <p class="line">A white lamp in a black sleeve with four moons cut into it, one for each side.</p>
     </header>
     <div class="bench" role="group" aria-label="Four Moons" data-key="ariake" data-src="web/ariake.json">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -54,21 +59,21 @@
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>In old Japan a lamp like this stood by the pillow and burned all night. While people were awake, the paper lamp stood on top of its box. At bedtime it went inside, and light came out only through the moons cut into the box. It is said to be named after the ariake moon, the one that is still in the sky at daybreak. The Edo-Tokyo Museum keeps <a href="https://museumcollection.tokyo/en/works/6558873">one from the 19th century</a>.</p>
-      <p>Here the box is a cover, open at both ends. In the evening the lamp stands on it. At night it goes over the lamp, and you turn the moon you want towards the bed: full, gibbous, half or crescent. Put the cover on upside down, and the moons wax instead of wane.</p>
+      <p>In the evening the lamp sits on top of its open black sleeve, and at night you drop the sleeve over it, so that light escapes only through the moons. Turn the one you want towards the bed: full, gibbous, half or crescent. Flip the sleeve upside down and the phases wax instead of waning.</p>
+      <p>The idea comes from the ariake andon, a Japanese bedside lamp that burned through the night the same way (the Edo-Tokyo Museum has <a href="https://museumcollection.tokyo/en/works/6558873">a 19th-century example</a>). Its name is said to refer to the ariake moon, still visible at daybreak.</p>
       <p class="small num">84 mm tall, 56 mm wide. 19 g of white and 28 g of black.</p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Press the two halves of the cover together so that the moons match. A drop of glue in each corner keeps them there.</li>
-          <li>Stand the light in the foot. The hole underneath is for its switch.</li>
-          <li>Hold the paper box with its corners above the four lugs, lower it over the light and turn it an eighth.</li>
-          <li>Slide the cover over the paper box, either way up, or set the lamp on top of it.</li>
+          <li>Press the two halves of the cover together so the moons line up, with a drop of glue in each corner.</li>
+          <li>Set the light in the foot, with its switch over the hole underneath.</li>
+          <li>Hold the paper box with its corners over the four lugs, lower it over the light and give it an eighth of a turn.</li>
+          <li>Slide the cover over the paper box either way up, or set the lamp on top of it.</li>
         </ol>
       </details>
       <details>
         <summary class="word">Print it yourself</summary>
-        <p>Put the seams of the paper box and of the cover in a corner, where they show least. The paper box is the tallest part and takes the longest. No slope is steeper than 45 degrees, and nothing has to be bridged. Only at the tips of the crescent does a layer reach out by half a millimetre, so they come out slightly round.</p>
+        <p>Hide the seams of the paper box and cover in a corner. The paper box is the tallest part and takes longest to print. Nothing bridges and no slope goes past 45 degrees. The only tricky spot is the tips of the crescent, where a layer steps out by 0.5 mm and comes out slightly rounded.</p>
         <p>Two files print the whole lamp: <a href="3d-models/ariake/bed-white.stl" download>the white bed</a> (0.5 MB) and <a href="3d-models/ariake/bed-black.stl" download>the black bed</a> (0.5 MB).</p>
         <p class="small">Or part by part: <a href="3d-models/ariake/foot.stl" download>foot</a>, <a href="3d-models/ariake/paper.stl" download>paper box</a>, <a href="3d-models/ariake/cover-lower.stl" download>cover, lower half</a> and <a href="3d-models/ariake/cover-upper.stl" download>cover, upper half</a>.</p>
       </details>
@@ -77,7 +82,7 @@
   <section class="piece wide" id="hozuki">
     <header>
       <h2>Ground Cherry <span lang="ja">鬼灯</span></h2>
-      <p class="line">A black husk worn down to its veins, with a glowing berry inside.</p>
+      <p class="line">A black husk reduced to its veins, with a glowing berry inside.</p>
     </header>
     <div class="bench" role="group" aria-label="Ground Cherry" data-key="hozuki" data-src="web/hozuki.json">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -91,22 +96,22 @@
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>The ground cherry wears its fruit in a red paper husk. In autumn the red fades, and sometimes a skeleton of veins stays on the plant all winter. Its name can be written with the characters for demon and light. At Bon, when the spirits of the dead are welcomed home, it is set out in gardens and on house altars.</p>
-      <p>The veins here are drawn the way a leaf divides. The largest opening is split again and again by one more vein, each thinner than the last. All of them climb, so the husk prints without supports. When the light is on, ten fine lines show on the crown of the berry: the fins that held it up during the print are still inside.</p>
+      <p>Ground cherries grow inside a red papery husk that fades in autumn, sometimes leaving only a cage of veins on the plant all winter. In Japan its name can be written with the characters for demon and light, and during Bon, when spirits of the dead are welcomed home, people set the husks out in gardens and on house altars.</p>
+      <p>The black husk comes from a small program that keeps splitting the largest gap with one more vein, each thinner than the last, the way a leaf does. Every vein slopes upwards so the cage prints without supports. Turn the light on and ten fine lines show on the crown of the berry, cast by the internal fins that held up its flat top during printing.</p>
       <p class="small num">107 mm tall, 103 by 84 mm wide. 6 g of white and 28 g of black.</p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
           <li>Stand the light in the foot, with its switch over the hole underneath.</li>
           <li>Put the berry over the low ring around the light.</li>
-          <li>Lower the husk until its five notches find the five teeth on the foot. It fits in five positions.</li>
-          <li>Nothing is glued. To lift the husk off, take its tip between two fingers.</li>
+          <li>Lower the husk until its five notches seat on the five teeth around the foot. It fits in five positions.</li>
+          <li>Nothing needs glue. To lift the husk off, hold its tip between two fingers.</li>
         </ol>
       </details>
       <details>
         <summary class="word">Print it yourself</summary>
-        <p>The husk is the slowest part. One layer can be forty separate dots, so use dry filament, and slow down for the thin tip. Its veins lean about 50 degrees from upright at most.</p>
-        <p>The flat crown of the berry rests on ten fins inside it. The gaps between them are up to 8 mm wide, and the star where they meet is 11 mm across, so cool it well. It may come out rough inside, where nobody looks. Put its seam at the back.</p>
+        <p>The husk takes longest because one layer can have up to forty separate dots, so use dry filament and slow down near the thin tip. Its veins stay within about 50 degrees of vertical.</p>
+        <p>Inside the berry, ten fins carry the flat crown across gaps up to 8 mm wide, meeting in an 11 mm star. Cool it well, as the hidden underside may come out rough. Put the berry’s seam at the back.</p>
         <p>Two files print the whole lamp: <a href="3d-models/hozuki/bed-white.stl" download>the white bed</a> (0.6 MB) and <a href="3d-models/hozuki/bed-black.stl" download>the black bed</a> (2.9 MB).</p>
         <p class="small">Or part by part: <a href="3d-models/hozuki/husk.stl" download>husk</a>, <a href="3d-models/hozuki/berry.stl" download>berry</a> and <a href="3d-models/hozuki/foot.stl" download>foot</a>.</p>
       </details>
@@ -115,7 +120,7 @@
   <section class="piece wide" id="bonbori">
     <header>
       <h2>Plum Year <span lang="ja">雪洞</span></h2>
-      <p class="line">One plum branch on six paper sides. Turn the lit shade, and a year goes by.</p>
+      <p class="line">A six-sided shade with a plum branch that changes season by season as you turn it.</p>
     </header>
     <div class="bench" role="group" aria-label="Plum Year" data-key="bonbori" data-src="web/bonbori.json">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -130,8 +135,8 @@
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>A bonbori is a lamp with a paper shade, most often six-sided and open at the top. The word is said to come from honnori, “faintly”, the way light shows through paper. By day this one is plain white. With the light on, the same plum branch appears on every side: in bud, with its first flowers, in full bloom, losing its petals, with fruit in the rain, and bare in front of the moon.</p>
-      <p>Turn the shade by one side, and the branch stands still while the year moves on. On the windy side, every petal that is missing from the flowers is still in the air. The rain belongs there: Japan writes its rainy season as “plum rain”, because the fruit ripens then.</p>
+      <p>A bonbori is a paper lamp, usually six-sided and open at the top. The name is said to come from honnori, “faintly”, for the glow through paper. With the light off the shade looks plain white, but switching it on reveals the same plum branch on all six faces across a full year: in bud, first blossom, full bloom, shedding petals in the wind, bearing fruit in the rain and bare against the moon.</p>
+      <p>Rotate the shade one face at a time and the branch stays fixed while the season shifts. On the windy face, every petal missing from the flowers drifts across the panel, and the rain is there because Japan calls its rainy season “plum rain”, after the ripening fruit.</p>
       <p class="small num">124 mm tall, 87 by 75 mm wide. 14 g of white and 26 g of black.</p>
       <details>
         <summary class="word">Put it together</summary>
@@ -144,8 +149,8 @@
       </details>
       <details>
         <summary class="word">Print it yourself</summary>
-        <p>The shade is the slowest part. Put its seam on a corner and print its outer walls slowly. The drawing is one or two printed lines thicker than the paper, so it shows as a soft watermark, softer than on this page. How clearly depends on your white filament.</p>
-        <p>The steepest slopes are about 45 degrees, at the top of the post and under the lines of the drawing. The stand has the longest bridge, 10 mm, out of sight under the foot, and its thin post needs at least ten seconds a layer to cool.</p>
+        <p>The shade takes the longest. Put its seam on a corner and slow down the outer walls. The branch drawing is one or two lines thicker than the surrounding wall, so it reads as a faint watermark, softer than in the preview here. How sharp it looks depends on your white filament.</p>
+        <p>Slopes top out around 45 degrees at the top of the post and beneath the drawing lines. The longest bridge is 10 mm, hidden under the stand’s foot, and the thin post needs at least ten seconds of cooling per layer.</p>
         <p>Two files print the whole lamp: <a href="3d-models/bonbori/bed-white.stl" download>the white bed</a> (2.0 MB) and <a href="3d-models/bonbori/bed-black.stl" download>the black bed</a> (0.1 MB).</p>
         <p class="small">Or part by part: <a href="3d-models/bonbori/stand.stl" download>stand</a>, <a href="3d-models/bonbori/tray.stl" download>tray</a>, <a href="3d-models/bonbori/shade.stl" download>shade</a> and <a href="3d-models/bonbori/rim.stl" download>rim</a>.</p>
       </details>
@@ -154,7 +159,7 @@
   <section class="piece wide" id="usagi">
     <header>
       <h2>Snow Rabbit <span lang="ja">雪うさぎ</span></h2>
-      <p class="line">An egg of snow with leaves for ears. Turn one, and the rabbit listens the other way.</p>
+      <p class="line">A snow rabbit on a black tray, with leaves for ears. One of them turns.</p>
     </header>
     <div class="bench" role="group" aria-label="Snow Rabbit" data-key="usagi" data-src="web/usagi.json">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -169,8 +174,8 @@
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>A snow rabbit sits on a tray: an egg of snow, two leaves for ears and two red berries for eyes. A haiku printed in 1774 warns that it grows thin while you stroke it. In <a href="https://www.metmuseum.org/art/collection/search/45396">a painting from about 1780</a>, a woman paints its eyes while a boy holds the tray.</p>
-      <p>This one keeps its weight. The snow is a paper lantern lying on its side, and the hoops that draw its lines also hold up its back from inside. One ear is raised, as if it had heard something. It turns on its stem.</p>
+      <p>Traditional Japanese snow rabbits sit on a tray, shaped from an egg of snow with two leaves for ears and two red berries for eyes. A haiku from 1774 warns that one grows thin while you stroke it, and in <a href="https://www.metmuseum.org/art/collection/search/45396">a painting from about 1780</a>, a woman paints its eyes while a boy holds the tray.</p>
+      <p>Here a paper-style lantern lies on its side on the tray, with internal hoops that both draw the faint lines and hold up the flat back during printing. One leaf ear sits raised and pivots on its stem.</p>
       <p class="small num">69 mm tall, 124 by 96 mm wide. 16 g of white and 26 g of black.</p>
       <details>
         <summary class="word">Put it together</summary>
@@ -183,8 +188,8 @@
       </details>
       <details>
         <summary class="word">Print it yourself</summary>
-        <p>The snow prints open side down, with its seam at the tail, and takes the longest. Its back is almost level on top, so give the last layers plenty of cooling. Arches inside carry it. They lean 52 degrees from upright, and the longest bridge is 5 mm. Expect a rough inside there.</p>
-        <p>The leaves print on their long inner edge, which keeps the stems strong. The stems hold by friction, so they may need a little sanding, or a turn of tape.</p>
+        <p>The snow body takes longest and prints open side down, seam at the tail. Give the nearly flat top plenty of cooling. Internal arches leaning 52 degrees carry it across bridges up to 5 mm, so expect a rough inside.</p>
+        <p>The leaves print on their long inner edge to keep the stems strong. They hold by friction, so they may need light sanding or a wrap of tape.</p>
         <p>Two files print the whole lamp: <a href="3d-models/usagi/bed-white.stl" download>the white bed</a> (2.0 MB) and <a href="3d-models/usagi/bed-black.stl" download>the black bed</a> (0.6 MB).</p>
         <p class="small">Or part by part: <a href="3d-models/usagi/tray.stl" download>tray</a>, <a href="3d-models/usagi/snow.stl" download>snow</a>, <a href="3d-models/usagi/leaf-left.stl" download>left leaf</a>, <a href="3d-models/usagi/leaf-right.stl" download>right leaf</a> and <a href="3d-models/usagi/berry.stl" download>berry</a> (2 times).</p>
       </details>
@@ -193,7 +198,7 @@
   <section class="piece wide" id="sudare">
     <header>
       <h2>Two Blinds <span lang="ja">簾</span></h2>
-      <p class="line">Two blinds of black reeds lean in opposite ways. Turn one by a single reed, and three pools of light climb the lamp.</p>
+      <p class="line">Two crossed reed blinds over a white tube. A slight twist sends three pools of light climbing the sides.</p>
     </header>
     <div class="bench" role="group" aria-label="Two Blinds" data-key="sudare" data-src="web/sudare.json">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -208,8 +213,8 @@
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>In summer, blinds of split bamboo or reeds hang in Japanese doors and windows. They let the wind through, and nobody can look from a bright street into a darker room. Around the year 1000, Sei Shonagon rolled one up so that her empress could see the snow.</p>
-      <p>This lamp wears two of them round a tube of white paper. Their reeds lean in opposite ways, so light gets out only where the gaps of both line up. That happens in three round pools, one above the other. They drift when you walk past, and they climb when you turn the outer blind: by the time one reed has gone by, 3 mm, each pool is where the next one was.</p>
+      <p>Two nested sleeves of black reeds lean in opposite directions around a white cylinder, so light escapes only where both sets of gaps line up, forming three stacked pools. The pools drift as you walk past and climb when you twist the outer blind. Turning it by a single reed (3 mm) shifts each pool into the next one’s spot.</p>
+      <p>The pattern borrows from sudare, summer blinds of split bamboo or reeds hung across Japanese doorways to let breezes in while blocking the view from a bright street. Around the year 1000, Sei Shonagon rolled one up so her empress could see the snow.</p>
       <p class="small num">118 mm tall, 61 mm wide. 18 g of white and 38 g of black.</p>
       <details>
         <summary class="word">Put it together</summary>
@@ -222,8 +227,8 @@
       </details>
       <details>
         <summary class="word">Print it yourself</summary>
-        <p>Every layer of the blinds is about fifty separate dots, so they print slowly. Dry filament keeps hairs out of the gaps. Line the seam of the white tube up behind a reed, and it disappears.</p>
-        <p>The steepest slope is 45 degrees, at the edge of the foot, and the longest bridge is about 2 mm, from reed to reed. The tips at the lower end of the outer blind are free for 4 mm, and those are the ones to be careful with.</p>
+        <p>Each layer of the blinds is about fifty separate dots, so they print slowly, and dry filament helps keep stringing out of the gaps. Hide the white tube’s seam behind one of the reeds.</p>
+        <p>No slope goes past 45 degrees (at the edge of the foot), and the longest bridge is about 2 mm between reeds. The bottom tips of the outer blind hang free for 4 mm, so handle them gently.</p>
         <p>Two files print the whole lamp: <a href="3d-models/sudare/bed-white.stl" download>the white bed</a> (0.1 MB) and <a href="3d-models/sudare/bed-black.stl" download>the black bed</a> (2.8 MB).</p>
         <p class="small">Or part by part: <a href="3d-models/sudare/stand.stl" download>stand with the inner blind</a>, <a href="3d-models/sudare/blind.stl" download>outer blind</a> and <a href="3d-models/sudare/paper.stl" download>paper and roof</a>.</p>
       </details>
@@ -232,7 +237,7 @@
   <section class="piece wide" id="teru">
     <header>
       <h2>Fair Weather <span lang="ja">てるてる坊主</span></h2>
-      <p class="line">A doll that asks for sunshine. It gets its eyes on the day the sun comes out.</p>
+      <p class="line">A weather doll that only gets its eyes once the sun has come out.</p>
     </header>
     <div class="bench" role="group" aria-label="Fair Weather" data-key="teru" data-src="web/teru.json">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -247,32 +252,110 @@
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>Children in Japan hang a small paper doll, a teru teru bozu, under the eaves to ask for sun. Only when the sun comes does it get its eyes, drawn in ink, or a drink of sake over its head. A song from 1921 promises it a golden bell. In the third verse it threatens to snip off its head.</p>
-      <p>This one keeps its eyes as two black beads on the ends of its cord. On the day the sun comes out, you press them into its face. Seen from above, the head and the folds of the skirt are a sun.</p>
+      <p>In Japan, children hang a small paper doll called a teru teru bozu under the eaves to wish for sunny weather. If the sky clears, you draw its eyes in ink or pour sake over its head. A 1921 song promises it a golden bell, then threatens in the third verse to snip its head off.</p>
+      <p>Here the eyes start out as two black beads parked on the ends of the neck cord, ready to press into the face once the sun shows up. Viewed from straight above, the round head and pleated skirt form a sun.</p>
       <p class="small num">92 mm tall, 73 mm wide. 15 g of white and 5 g of black.</p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Press the loop into the slot on top of the head, with a drop of glue.</li>
-          <li>Hold the cord in front of the neck, spread its ring a little and push it on until it closes at the back.</li>
-          <li>Press the two beads into the ends of the cord. That is where they wait.</li>
-          <li>Stand the light in the foot, with its switch over the hole, and lower the doll over it.</li>
-          <li>To hang the lamp up, turn the foot an eighth. It then holds on under the cloth.</li>
+          <li>Press the loop into the slot on top of the head with a drop of glue.</li>
+          <li>Hold the cord in front of the neck, flex the ring open slightly and push it on until it closes at the back.</li>
+          <li>Press the two eye beads onto the ends of the cord for storage.</li>
+          <li>Set the light in the foot, with its switch over the hole, and lower the doll over it.</li>
+          <li>To hang the lamp, twist the foot an eighth of a turn so it catches inside the cloth.</li>
         </ol>
       </details>
       <details>
         <summary class="word">Print it yourself</summary>
-        <p>The cloth stands on its hem and is the slowest part by far. Put its seam in a fold at the back. The steepest slope that shows is about 52 degrees from upright, under the chin, and the longest bridge is 11 mm, hidden inside the top of the head.</p>
-        <p>The ends of the cord are rods 2 mm thick that print at a slant, so they are the parts to be gentle with. The beads are small enough to swallow. Keep this lamp away from small children.</p>
+        <p>The cloth prints standing on its hem and takes by far the longest, so tuck its seam into a fold at the back. The steepest visible overhang is about 52 degrees under the chin, with an 11 mm bridge hidden inside the top of the head.</p>
+        <p>The cord ends are 2 mm rods printed at a slant, so handle them gently. The beads are small enough to swallow, so keep this lamp away from small children.</p>
         <p>Two files print the whole lamp: <a href="3d-models/teru/bed-white.stl" download>the white bed</a> (4.5 MB) and <a href="3d-models/teru/bed-black.stl" download>the black bed</a> (0.4 MB).</p>
         <p class="small">Or part by part: <a href="3d-models/teru/foot.stl" download>foot</a>, <a href="3d-models/teru/cloth.stl" download>cloth</a>, <a href="3d-models/teru/cord.stl" download>cord</a>, <a href="3d-models/teru/eye.stl" download>eye</a> (2 times) and <a href="3d-models/teru/loop.stl" download>loop</a>.</p>
+      </details>
+    </div>
+  </section>
+  <section class="piece wide" id="yukimi">
+    <header>
+      <h2>Snow Viewing <span lang="ja">雪見</span></h2>
+      <p class="line">A garden lantern with snow on its roof. The snow is the lampshade.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Snow Viewing" data-key="yukimi" data-src="web/yukimi.json" data-turn="15">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-seconds="1.8" data-word="Lift the snow off" aria-pressed="false">Lift the snow off</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Lift the snow off">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p>Yukimi means looking at snow, and a yukimi lantern is the low one on three or four legs that you see beside ponds in Japanese gardens. Its roof is very wide for its height, so snow settles on it. Josiah Conder wrote in his <a href="https://www.gardenvisit.com/book/landscape_gardening_in_japan_1912/chapter_3_garden_lanterns/snow_scene_lanterns">book on these gardens</a> that the Japanese “regard snow scenery as one of the floral displays of the year”.</p>
+      <p>On this one the snow stays all year, because it is printed, and the light sits under it. The thin walls that hold the snow up inside are set so that they let through six broad arms of light. By my sums they show as a snow crystal on top. The roof under the snow is another one, in black, and you only see it when you lift the snow off.</p>
+      <p class="small num">73 mm tall, 108 by 120 mm wide. 35 g of white and 28 g of black.</p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Stand the white ring of windows in the body, with its six small corners up.</li>
+          <li>Put a little glue on the feet and the inner sides of the six posts. Lower the roof over the ring until the posts stand on the corners of the body.</li>
+          <li>Switch the light on and lower it through the roof into the body. Through the hole underneath you reach its switch, and you can push the light out again.</li>
+          <li>Set the snow on the roof. It drops over the six corners of the ring and fits in six positions.</li>
+        </ol>
+      </details>
+      <details>
+        <summary class="word">Print it yourself</summary>
+        <p>The snow is the slowest part. Put its seam on a corner at the back and cool the top well, because it bridges up to 11 mm between the walls inside. The steepest slope is 49 degrees from upright.</p>
+        <p>The feet and the six posts of the roof are thin and come last, so give each of their layers time to cool. The posts are about 2 mm thick and 15 mm long. Be careful when you take the roof off the bed.</p>
+        <p>Two files print the whole lamp: <a href="3d-models/yukimi/bed-white.stl" download>the white bed</a> (4.2 MB) and <a href="3d-models/yukimi/bed-black.stl" download>the black bed</a> (0.4 MB).</p>
+        <p class="small">Or part by part: <a href="3d-models/yukimi/body.stl" download>body</a>, <a href="3d-models/yukimi/windows.stl" download>windows</a>, <a href="3d-models/yukimi/roof.stl" download>roof</a> and <a href="3d-models/yukimi/snow.stl" download>snow</a>.</p>
+      </details>
+    </div>
+  </section>
+  <section class="piece wide" id="odawara">
+    <header>
+      <h2>Pocket Lantern <span lang="ja">小田原提灯</span></h2>
+      <p class="line">A round black box, 47 mm high. Pull it apart and it is a lantern.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Pocket Lantern" data-key="odawara" data-src="web/odawara.json">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-seconds="2.4" data-word="Press it shut" aria-pressed="false">Press it shut</button>
+        <button class="word" type="button" data-pull="move 1" data-seconds="3" data-word="Screw it off its base" aria-pressed="false">Screw it off its base</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Press it shut">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p>Odawara was a stop on the Tokaido, the road between Edo and Kyoto, and it was known for a travellers’ lantern: a paper tube that folded up between its two lids until it fitted in a sleeve. The <a href="https://www.city.odawara.kanagawa.jp/encycl/wazabito/chochin.html">city</a> credits a lantern maker called Jinzaemon with it. People used them until pocket torches took over around 1920.</p>
+      <p>Printed walls don’t fold, so this one slides. It has five white rings that sit inside each other when it is closed. Pull the box apart and give it a short tug at the end, and the rings should wedge tight enough to stand by themselves on a table. Press on the lid to close it again.</p>
+      <p class="small num">125 mm tall, 62 mm wide. 22 g of white and 25 g of black.</p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Stand the middle ring on its skirt. Drop an inner ring, an outer ring and a rim over it, with the narrow ends up and the flat face of the rim up.</li>
+          <li>Add the other three the other way round, the rim first.</li>
+          <li>Lift the middle ring from inside until it stops, and glue the collar into its end.</li>
+          <li>Glue the foot and the lid onto the two rims. Keep the glue away from the rings.</li>
+          <li>Stand the light in the base and screw the lantern onto it. If you want to carry it closed, tie a loop of elastic cord through the hole in the lid, because the box has no catch.</li>
+        </ol>
+      </details>
+      <details>
+        <summary class="word">Print it yourself</summary>
+        <p>Put the seams of all the white rings in one line and file them flat, because the rings slide inside each other with very little room. The lid is the heaviest part, 11.5 g. No slope is steeper than 48 degrees from upright, and nothing has to be bridged.</p>
+        <p>Whether the rings hold depends on your printer more than for any other lamp here. If all the gaps come out 0.1 mm too small, the open lantern is 6 mm shorter. If they come out much wider than planned, it sinks shut.</p>
+        <p>Three files print the whole lamp: <a href="3d-models/odawara/bed-white-1.stl" download>white bed 1</a> (2.3 MB), <a href="3d-models/odawara/bed-white-2.stl" download>white bed 2</a> (0.6 MB) and <a href="3d-models/odawara/bed-black.stl" download>the black bed</a> (1.0 MB).</p>
+        <p class="small">Or part by part: <a href="3d-models/odawara/base.stl" download>base</a>, <a href="3d-models/odawara/foot.stl" download>foot</a>, <a href="3d-models/odawara/rim-lower.stl" download>lower rim</a>, <a href="3d-models/odawara/outer-lower.stl" download>lower outer ring</a>, <a href="3d-models/odawara/inner-lower.stl" download>lower inner ring</a>, <a href="3d-models/odawara/middle.stl" download>middle ring</a>, <a href="3d-models/odawara/collar.stl" download>collar</a>, <a href="3d-models/odawara/inner-upper.stl" download>upper inner ring</a>, <a href="3d-models/odawara/outer-upper.stl" download>upper outer ring</a>, <a href="3d-models/odawara/rim-upper.stl" download>upper rim</a> and <a href="3d-models/odawara/lid.stl" download>lid</a>.</p>
       </details>
     </div>
   </section>
   <section class="piece wide" id="fugu">
     <header>
       <h2>Puffer <span lang="ja">ふぐ提灯</span></h2>
-      <p class="line">A paper lantern that has turned into a fish. Push it, and it looks where you like.</p>
+      <p class="line">A puffer fish made from a round lantern, loose in its ring so that you can tilt it.</p>
     </header>
     <div class="bench" role="group" aria-label="Puffer" data-key="fugu" data-src="web/fugu.json" data-turn="46">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -288,8 +371,8 @@
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>In Japan, real puffer fish have been made into lanterns. In Shimonoseki the washed skin is filled with rice husks to make it round, and people there call the fish fuku, which also means luck. One hung over the sickbed of the poet Masaoka Shiki. In June 1902 he wrote that every visitor took it for a pig’s bladder.</p>
-      <p>No fish was needed here. This is an ordinary round paper lantern laid on its side: one opening has grown a tail, and the other says oh. It lies in a black ring like a ball in a dish, so you can push it until it looks up, down or at its neighbour. By my sums, friction keeps it there.</p>
+      <p>In Japan, real puffer fish have been turned into lanterns. In Shimonoseki the washed skin is stuffed with rice husks until it rounds out, and locals call the fish fuku, which also means luck. One hung above the poet Masaoka Shiki’s sickbed, and in June 1902 he noted that every visitor mistook it for a pig’s bladder.</p>
+      <p>My version skips the dried fish and lays a round paper lantern on its side, with a tail at one opening and a small round mouth at the other. Because it sits loose in a black ring like a ball in a cup, you can tilt it up, down or towards the next lamp, and by my sums friction should hold it wherever you leave it.</p>
       <p class="small num">75 mm tall, 85 by 100 mm wide. 29 g of white and 4 g of black.</p>
       <details>
         <summary class="word">Put it together</summary>
@@ -303,10 +386,124 @@
       </details>
       <details>
         <summary class="word">Print it yourself</summary>
-        <p>The fish prints standing on its tail, which is only 13 mm wide, so give it a brim and print its outer walls slowly. Put the seam on the side with the large opening, where it ends up underneath. It is the slowest part.</p>
-        <p>The steepest slope is 55 degrees from upright, on the inside near the mouth. The longest bridge is 8 mm, at the front edge of the opening, and it may sag a little.</p>
+        <p>The fish body is the slowest part and prints upright on its 13 mm tail, so use a brim and slow down the outer walls. Place the seam on the side with the large opening, which ends up underneath.</p>
+        <p>The steepest wall leans 55 degrees inside near the mouth, and an 8 mm bridge along the front edge of the opening may sag slightly.</p>
         <p>Two files print the whole lamp: <a href="3d-models/fugu/bed-white.stl" download>the white bed</a> (2.8 MB) and <a href="3d-models/fugu/bed-black.stl" download>the black bed</a> (0.9 MB).</p>
         <p class="small">Or part by part: <a href="3d-models/fugu/ring.stl" download>ring</a>, <a href="3d-models/fugu/belly.stl" download>belly</a>, <a href="3d-models/fugu/body.stl" download>fish</a>, <a href="3d-models/fugu/side-fin.stl" download>side fin</a> (2 times), <a href="3d-models/fugu/tail.stl" download>tail and back fin</a>, <a href="3d-models/fugu/mouth.stl" download>mouth</a> and <a href="3d-models/fugu/eye.stl" download>eye</a> (2 times).</p>
+      </details>
+    </div>
+  </section>
+  <section class="piece wide" id="hotaru">
+    <header>
+      <h2>Firefly Bell <span lang="ja">蛍袋</span></h2>
+      <p class="line">A white bellflower on a bent stem. Touch it and it nods.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Firefly Bell" data-key="hotaru" data-src="web/hotaru.json">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-seconds="1.1" data-word="Nudge it" aria-pressed="false">Nudge it</button>
+        <button class="word" type="button" data-pull="move 1" data-seconds="1.6" data-word="Lift the flower out" aria-pressed="false">Lift the flower out</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Nudge it">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p>The spotted bellflower is called hotarubukuro in Japanese, firefly bag. One explanation is that people put fireflies into the flowers for fun. The other is that it looks like a paper lantern, and that the name <a href="https://kotobank.jp/word/%E8%9B%8D%E8%A2%8B">sounds the same as “bag of hanging fire”</a>. Some people simply call it the paper lantern flower.</p>
+      <p>The bell hangs on a small ball hidden in its calyx, so it swings when you touch it. The real flower has its spots on the inside, and so does this one. You don’t see them until the light is on.</p>
+      <p class="small num">124 mm tall, 67 by 54 mm wide. 12 g of white and 20 g of black.</p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Glue the calyx onto the bell. Its five-sided plug goes into the hole, and its points lie between the ribs.</li>
+          <li>Slide the ball of the stem into the keyhole of the calyx and let the bell sink until it hangs. The stem must come down between two lobes. If it does not, turn the bell round.</li>
+          <li>Set the light in the dish, with its switch over the hole.</li>
+          <li>Push the foot of the stem into the slot in the lip of the dish. To reach the light later, lift the whole flower out again.</li>
+        </ol>
+      </details>
+      <details>
+        <summary class="word">Print it yourself</summary>
+        <p>The bell is the slowest part. It stands 80 mm tall on a ring only 16 mm wide, so give it a brim, and put its seam on one of the five ribs. The steepest slope is 49 degrees from upright, at the shoulder. The tips of its lobes come last and are small, so let the printer slow down there. The longest bridge is 7 mm, out of sight inside the calyx.</p>
+        <p>Two files print the whole lamp: <a href="3d-models/hotaru/bed-white.stl" download>the white bed</a> (2.2 MB) and <a href="3d-models/hotaru/bed-black.stl" download>the black bed</a> (0.8 MB).</p>
+        <p class="small">Or part by part: <a href="3d-models/hotaru/dish.stl" download>dish</a>, <a href="3d-models/hotaru/stem.stl" download>stem</a>, <a href="3d-models/hotaru/bell.stl" download>bell</a> and <a href="3d-models/hotaru/calyx.stl" download>calyx</a>.</p>
+      </details>
+    </div>
+  </section>
+  <section class="piece wide" id="kumo">
+    <header>
+      <h2>Evening Shower <span lang="ja">夕立</span></h2>
+      <p class="line">A white cloud that stands on its own rain.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Evening Shower" data-key="kumo" data-src="web/kumo.json">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-seconds="1.8" data-word="Lift the cloud off its rain" aria-pressed="false">Lift the cloud off its rain</button>
+        <button class="word" type="button" data-pull="move 1" data-seconds="2.4" data-word="Turn it until it is a drop" aria-pressed="false">Turn it until it is a drop</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Lift the cloud off its rain">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p>Yudachi is the short, heavy rain of a summer evening. Hiroshige drew one <a href="https://www.metmuseum.org/art/collection/search/55433">over a bridge in Edo</a> in 1857, as a net of thin crossing lines, and Vincent van Gogh later copied the print in oil paint.</p>
+      <p>Here the lines of rain are the legs of the lamp. Four of them reach the ground and make rings in the puddle, and the other four are still falling. Seen from the side, the whole cloud looks like one drop. It lifts off when you want to reach the light.</p>
+      <p class="small num">109 mm tall, 136 by 55 mm wide. 14 g of white and 24 g of black.</p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Glue the upper edge of the rain into the slot under the belly.</li>
+          <li>Put a little glue into the four slots of the puddle and slide the long strokes in along their slant, until they stand on the bottom of the slots. Hold the rain upright until the glue has set.</li>
+          <li>Stand the light in the ring on the belly, with its switch over one of the two openings underneath.</li>
+          <li>Set the cloud on the belly.</li>
+        </ol>
+      </details>
+      <details>
+        <summary class="word">Print it yourself</summary>
+        <p>The cloud is the slowest part. Put its seam in a fold at the back. Most of it leans less than 57 degrees from upright, but the left shoulders of the swellings reach about 60 to 65, so cool them well. The longest bridge is about 4 mm.</p>
+        <p>The rain prints lying down, on strokes only 1.3 mm wide, so give it a brim. It is also the part to be careful with. It carries the cloud easily, but a fall can break a stroke.</p>
+        <p>Two files print the whole lamp: <a href="3d-models/kumo/bed-white.stl" download>the white bed</a> (2.1 MB) and <a href="3d-models/kumo/bed-black.stl" download>the black bed</a> (1.0 MB).</p>
+        <p class="small">Or part by part: <a href="3d-models/kumo/puddle.stl" download>puddle</a>, <a href="3d-models/kumo/rain.stl" download>rain</a>, <a href="3d-models/kumo/belly.stl" download>belly</a> and <a href="3d-models/kumo/cloud.stl" download>cloud</a>.</p>
+      </details>
+    </div>
+  </section>
+  <section class="piece wide" id="kingyo">
+    <header>
+      <h2>Goldfish <span lang="ja">金魚</span></h2>
+      <p class="line">A plain white bowl. Switch the light on and goldfish swim round its wall.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Goldfish" data-key="kingyo" data-src="web/kingyo.json">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-seconds="14" data-word="Turn the rim" aria-pressed="false">Turn the rim</button>
+        <button class="word" type="button" data-pull="move 1" data-seconds="2.2" data-word="Lift the rim off" aria-pressed="false">Lift the rim off</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Turn the rim">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p>For a long time people in Japan kept goldfish in ceramic bowls and <a href="https://www.ndl.go.jp/en/imagebank/column/kingyo">looked at them from above</a>, because nobody had large glass tanks. By day this bowl is the same. It is white all round, and you have to lean over it to find the four black fish.</p>
+      <p>At night their shadows stand on the wall as if the bowl were made of glass. Fish and weed hang from the rim, so if you put a finger on the lily pad and push, they all swim round. Old revolving lanterns did this with cut paper figures and <a href="https://kotobank.jp/word/%E8%B5%B0%E9%A6%AC%E7%81%AF">the warm air of a candle</a>. Here you are the motor.</p>
+      <p class="small num">65 mm tall, 94 mm wide. 24 g of white and 14 g of black.</p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Stand the light in the ring on the floor of the bowl, with its switch over the hole.</li>
+          <li>Lower the rim onto the bowl, fish first. It needs no glue.</li>
+          <li>Hold the bowl with one hand, put a finger of the other on the lily pad and turn the rim clockwise, the way the fish are facing.</li>
+        </ol>
+      </details>
+      <details>
+        <summary class="word">Print it yourself</summary>
+        <p>The rim is the slow part. It prints upside down, 54 mm tall, and its thin leaves need at least ten seconds a layer to cool. Let the seam of the bowl run straight up one side and call that side the back. The steepest slopes are about 52 degrees from upright, and nothing has to be bridged.</p>
+        <p>Two files print the whole lamp: <a href="3d-models/kingyo/bed-white.stl" download>the white bed</a> (1.9 MB) and <a href="3d-models/kingyo/bed-black.stl" download>the black bed</a> (1.6 MB).</p>
+        <p class="small">Or part by part: <a href="3d-models/kingyo/bowl.stl" download>bowl</a> and <a href="3d-models/kingyo/rim.stl" download>rim with fish</a>.</p>
       </details>
     </div>
   </section>
@@ -327,8 +524,8 @@
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>A yakatabune is a pleasure boat with a roof like a house, made for evenings on the river. A court diary of 1017 already mentions two. In the 1650s one on the Sumida had nine rooms and a kitchen, and a comic verse says that such a boat comes like a mountain crawling out.</p>
-      <p>This one has room for a tea light. By my sums it lies 14 mm deep in the water, swings back when you push it, and can lean 17 degrees before water reaches the rail. When it is lit, level lines appear behind the bars of its windows.</p>
+      <p>Built around a tea light, this miniature yakatabune should sit 14 mm deep in a bowl of water by my sums, right itself when nudged, and heel up to 17 degrees before water reaches the rail. With the light on, horizontal lines show behind the barred cabin windows.</p>
+      <p>Real yakatabune were roofed pleasure boats for evenings on the river. A court diary mentions two as early as 1017, and by the 1650s a Sumida river boat could carry nine rooms and a kitchen. A comic verse compares such a boat to a mountain crawling out.</p>
       <p class="small num">59 mm tall, 138 by 64 mm wide. 8 g of white and 40 g of black.</p>
       <details>
         <summary class="word">Put it together</summary>
@@ -342,8 +539,8 @@
       </details>
       <details>
         <summary class="word">Print it yourself</summary>
-        <p>Print the hull the way it floats, with three walls and the seam at the stern. It is the slowest part, and the one that keeps the water out. Its steepest slope is about 50 degrees from upright, and its longest bridge is a little over 10 mm, hidden under the foredeck.</p>
-        <p>The roof stands on its long edge, 55 mm high on a footing 1.3 mm wide, so give it a brim.</p>
+        <p>Print the hull upright as it floats, using three walls to keep water out and putting the seam at the stern. It is the slowest part, with slopes up to about 50 degrees and a bridge just over 10 mm hidden under the foredeck.</p>
+        <p>The roof prints standing on its long edge, 55 mm tall on a 1.3 mm base, so give it a brim.</p>
         <p>Two files print the whole lamp: <a href="3d-models/yakata/bed-white.stl" download>the white bed</a> (0.5 MB) and <a href="3d-models/yakata/bed-black.stl" download>the black bed</a> (0.9 MB).</p>
         <p class="small">Or part by part: <a href="3d-models/yakata/hull.stl" download>hull</a>, <a href="3d-models/yakata/cabin.stl" download>paper cabin</a>, <a href="3d-models/yakata/side-windows.stl" download>side windows</a> (2 times), <a href="3d-models/yakata/end-windows.stl" download>end windows</a> (2 times) and <a href="3d-models/yakata/roof.stl" download>roof</a>.</p>
       </details>
@@ -351,30 +548,36 @@
   </section>
   <div class="frame">
     <h2>Where it began</h2>
-    <p>First came <a href="studies/">twelve studies</a> of small paper lanterns. The lamps on this page are new. They keep the small scale, the soft white walls and the black details, and they take their ideas from elsewhere: a plant, a snowfall, a boat on the river, a wish for good weather.</p>
+    <p>These started from <a href="studies/">twelve studies</a> of small paper lanterns. The lamps here keep the same small scale, thin white walls and black trim, with ideas drawn from bedside lamps, river boats and seed husks.</p>
+    <h2 id="credits">Credits</h2>
+    <p>People were folding paper over bamboo hoops and putting a light inside long before any lamp here had a designer’s name on it. These are the people I looked at most.</p>
+    <ul class="liked">
+      <li><a href="https://shop.noguchi.org/blogs/stories/history-of-akari-light-sculptures">Isamu Noguchi, Akari</a><p>He started them in 1951 after seeing the paper lanterns of Gifu. Ozeki, a family firm there, still makes them by hand.</p><p class="aside">The Noguchi Museum, New York.</p></li>
+      <li><a href="https://tangentobjects.com/">Annie Tang, Tangent Objects</a><p>Small ribbed lanterns for a tea light that you print yourself. Her December set got me started on the twelve studies.</p><p class="aside">California.</p></li>
+    </ul>
     <h2>Where the ideas come from</h2>
-    <p>Old lamps, prints and plants. These are the real things, and the makers who were there before me.</p>
+    <p>Old objects, woodblock prints and other makers’ lamps that fed into this set.</p>
     <figure class="margin"><a href="https://www.metmuseum.org/art/collection/search/41057"><img src="img/harunobu-plum-blossoms-at-night.webp" width="720" height="1109" loading="lazy" alt="A colour woodblock print. A woman on a veranda lifts a white six-sided paper lamp on a stick towards a flowering plum branch. Around her the night is flat black."></a><figcaption>Suzuki Harunobu, Woman Admiring Plum Blossoms at Night, about 1766. The Metropolitan Museum of Art, New York.</figcaption></figure>
     <ul class="liked">
       <li><a href="https://museumcollection.tokyo/en/works/6558873">Ariake andon</a><p>The bedside lamp behind Four Moons. It spent the evening on its box and the night inside it.</p><p class="aside">Japan, 19th century. Edo-Tokyo Museum.</p></li>
-      <li><a href="https://museumcollection.tokyo/en/works/6238912">Odawara lantern</a><p>A traveller’s lantern. Push its two lids together, and the paper folds away between them.</p><p class="aside">Japan. Edo-Tokyo Museum.</p></li>
-      <li><a href="https://pittrivers-object.blogspot.com/2022/06/a-toxic-fascination-pufferfish-fugu-in.html">Fugu lantern</a><p>A real puffer fish, dried, with a light inside. Such lanterns were toys, souvenirs and restaurant signs.</p><p class="aside">Collected in 1909. Pitt Rivers Museum, Oxford.</p></li>
+      <li><a href="https://museumcollection.tokyo/en/works/6238912">Odawara lantern</a><p>A folding traveller’s lantern whose paper collapses flat between its two lids.</p><p class="aside">Japan. Edo-Tokyo Museum.</p></li>
+      <li><a href="https://pittrivers-object.blogspot.com/2022/06/a-toxic-fascination-pufferfish-fugu-in.html">Fugu lantern</a><p>A dried puffer fish with a light inside, once used as a toy, souvenir or restaurant sign.</p><p class="aside">Collected in 1909. Pitt Rivers Museum, Oxford.</p></li>
       <li><a href="https://www.metmuseum.org/art/collection/search/45396">Snow rabbit on a tray</a><p>A boy holds a snow rabbit on a lacquer tray, and a woman paints its eyes.</p><p class="aside">Painting, about 1780. The Metropolitan Museum of Art, New York.</p></li>
       <li><a href="https://www.metmuseum.org/art/collection/search/55433">Sudden Shower over Shin-Ohashi Bridge and Atake</a><p>Rain drawn as a net of fine crossing lines, cut into wood.</p><p class="aside">Utagawa Hiroshige, 1857. The Metropolitan Museum of Art, New York.</p></li>
-      <li><a href="https://n-e-r-v-o-u-s.com/projects/networks/hyphae/">Hyphae</a><p>Lamps grown by a program, the way a leaf grows its veins. No two are alike.</p><p class="aside">Nervous System, 2011.</p></li>
-      <li><a href="https://re.public.polimi.it/handle/11311/1187027">A lamp after Physalis alkekengi</a><p>The same plant as Ground Cherry, five years before mine, printed and with veins drawn by a program.</p><p class="aside">Graziosi and others, Politecnico di Milano, 2021.</p></li>
-      <li><a href="https://colbase.nich.go.jp/collection_items/kyohaku/M%E7%94%B264?locale=en">Mouse lamp</a><p>The best trick of all. The mouse is hollow and full of oil. When the dish runs low, more drips from its mouth.</p><p class="aside">Japan, 18th to 19th century. Kyoto National Museum.</p></li>
+      <li><a href="https://n-e-r-v-o-u-s.com/projects/networks/hyphae/">Hyphae</a><p>Lamps generated by code the way a leaf branches its veins, so no two come out alike.</p><p class="aside">Nervous System, 2011.</p></li>
+      <li><a href="https://re.public.polimi.it/handle/11311/1187027">A lamp after Physalis alkekengi</a><p>Based on the same plant as Ground Cherry, printed five years earlier with veins drawn by code.</p><p class="aside">Graziosi and others, Politecnico di Milano, 2021.</p></li>
+      <li><a href="https://colbase.nich.go.jp/collection_items/kyohaku/M%E7%94%B264?locale=en">Mouse lamp</a><p>A hollow oil-filled mouse that drips more oil from its mouth whenever the dish runs low.</p><p class="aside">Japan, 18th to 19th century. Kyoto National Museum.</p></li>
     </ul>
     <h2>How to print them</h2>
-    <p>White and black PLA, 0.2 mm layers, a 0.4 mm nozzle, no supports. White and black parts lie on separate beds, so a printer with a single nozzle can make every lamp. Each bed fits a plate of 220 by 140 mm.</p>
-    <p>The walls that glow are two printed lines thick, 0.84 mm. Set the line width to 0.42 mm, and check in the slicer that those walls come out as two lines with nothing between them. Slow, even outer walls glow best.</p>
+    <p>Print in white and black PLA with a 0.4 mm nozzle, 0.2 mm layers and no supports. White and black parts go on separate beds, so a single-nozzle printer can make every lamp, and each bed fits on a 220 by 140 mm plate.</p>
+    <p>The glowing walls are 0.84 mm thick, two printed lines. Set your line width to 0.42 mm and check in the slicer preview that those walls slice as two clean lines with nothing between them. Slower, even outer walls give the most uniform glow.</p>
     <h2>Which light</h2>
-    <p>A battery tea light, up to 39 mm wide. Never a candle: PLA goes soft at about 55 degrees and can burn.</p>
-    <p>Take one whose battery door closes with a screw, and keep it away from small children. A button battery is dangerous when it is swallowed.</p>
+    <p>Use a battery tea light, up to 39 mm wide. Never use a real candle, since PLA softens around 55 degrees and can burn.</p>
+    <p>Pick a tea light with a screw-down battery door and keep it away from small children, as swallowed button batteries are dangerous.</p>
     <h2>Has anyone printed one yet?</h2>
-    <p>Not yet. The program that draws the lamps also checks them, layer by layer: nothing hangs in the air, no wall is thinner than two lines, moving parts run free, the light goes in, and every lamp stays on its feet when it leans by 14 degrees. A real printer may still have its own opinion, so start with one lamp.</p>
+    <p>Not yet. The generator script checks every lamp layer by layer for overhangs, walls thinner than two lines, parts that would rub, room for the tea light, and whether it stays up when it leans by 14 degrees. A real print can still go wrong in ways the script misses, so start with one lamp.</p>
     <h2>Change them</h2>
-    <p>Each lamp is one short <a href="https://github.com/adityavkk/design-musings/tree/main/lamps/japanese-lanterns/designs">Python file</a> with its sizes at the top. Change a number, run <code>build.py</code>, and it checks the lamp and writes new print files.</p>
+    <p>Each lamp is a short <a href="https://github.com/adityavkk/design-musings/tree/main/lamps/japanese-lanterns/designs">Python file</a> with its dimensions at the top. Edit a number and run <code>build.py</code> to re-check the geometry and write fresh print files.</p>
   </div>
 </main>
 <footer class="colophon">

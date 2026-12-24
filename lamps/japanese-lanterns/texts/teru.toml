@@ -1,20 +1,20 @@
-line = "A doll that asks for sunshine. It gets its eyes on the day the sun comes out."
+line = "A weather doll that only gets its eyes once the sun has come out."
 story = """
-Children in Japan hang a small paper doll, a teru teru bozu, under the eaves to ask for sun. Only when the sun comes does it get its eyes, drawn in ink, or a drink of sake over its head. A song from 1921 promises it a golden bell. In the third verse it threatens to snip off its head.
+In Japan, children hang a small paper doll called a teru teru bozu under the eaves to wish for sunny weather. If the sky clears, you draw its eyes in ink or pour sake over its head. A 1921 song promises it a golden bell, then threatens in the third verse to snip its head off.
 
-This one keeps its eyes as two black beads on the ends of its cord. On the day the sun comes out, you press them into its face. Seen from above, the head and the folds of the skirt are a sun.
+Here the eyes start out as two black beads parked on the ends of the neck cord, ready to press into the face once the sun shows up. Viewed from straight above, the round head and pleated skirt form a sun.
 """
 steps = [
-  "Press the loop into the slot on top of the head, with a drop of glue.",
-  "Hold the cord in front of the neck, spread its ring a little and push it on until it closes at the back.",
-  "Press the two beads into the ends of the cord. That is where they wait.",
-  "Stand the light in the foot, with its switch over the hole, and lower the doll over it.",
-  "To hang the lamp up, turn the foot an eighth. It then holds on under the cloth.",
+  "Press the loop into the slot on top of the head with a drop of glue.",
+  "Hold the cord in front of the neck, flex the ring open slightly and push it on until it closes at the back.",
+  "Press the two eye beads onto the ends of the cord for storage.",
+  "Set the light in the foot, with its switch over the hole, and lower the doll over it.",
+  "To hang the lamp, twist the foot an eighth of a turn so it catches inside the cloth.",
 ]
 print = """
-The cloth stands on its hem and is the slowest part by far. Put its seam in a fold at the back. The steepest slope that shows is about 52 degrees from upright, under the chin, and the longest bridge is 11 mm, hidden inside the top of the head.
+The cloth prints standing on its hem and takes by far the longest, so tuck its seam into a fold at the back. The steepest visible overhang is about 52 degrees under the chin, with an 11 mm bridge hidden inside the top of the head.
 
-The ends of the cord are rods 2 mm thick that print at a slant, so they are the parts to be gentle with. The beads are small enough to swallow. Keep this lamp away from small children.
+The cord ends are 2 mm rods printed at a slant, so handle them gently. The beads are small enough to swallow, so keep this lamp away from small children.
 """
 alt = "A small white doll with a round, empty face, a black cord with two beads tied round its neck, a skirt of deep folds and a black loop on its head."
 seconds = [2.6, 1.6]

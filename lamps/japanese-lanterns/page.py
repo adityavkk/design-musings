@@ -110,7 +110,8 @@ def section(lamp):
 
 def part(s):
     """A chapter below the lamps: text, perhaps a picture in the margin, perhaps an index of links."""
-    out = [f'    <h2>{s["title"]}</h2>', paragraphs(s["text"])]
+    name = f' id="{s["id"]}"' if "id" in s else ""
+    out = [f'    <h2{name}>{s["title"]}</h2>', paragraphs(s["text"])]
     if f := s.get("figure"):
         out.append(f'    <figure class="margin"><a href="{f["url"]}"><img src="{f["src"]}" width="{f["width"]}" height="{f["height"]}" loading="lazy" alt="{escape(f["alt"])}"></a><figcaption>{f["caption"]}</figcaption></figure>')
     if rows := s.get("list"):

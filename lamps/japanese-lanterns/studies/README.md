@@ -1,9 +1,9 @@
 # Twelve studies
 
-Twelve small printed lanterns, each for one LED tea light. See them at [adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/).
+Twelve small 3D-printable lantern studies, each sized for an LED tea light. See them at [adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/).
 
-They are inspired by old Japanese paper lanterns, by Isamu Noguchi's Akari lamps, and by [Annie Tang](https://tangentobjects.com/) and other makers of small lanterns. The [Japanese lanterns](..) one folder up began here.
+Inspired by old Japanese paper lanterns, Isamu Noguchi's Akari lamps, Annie Tang and the other makers in the [credits](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#credits). The [Japanese lanterns](..) in the parent folder grew out of these.
 
-They are exercises after other people's lanterns, so their print files are not in this repository. Annie Tang [sells print files](https://tangentobjects.com/collections/all) for lanterns of this kind.
+Since these are practice studies based on other people's lanterns, their print files aren't in this repository. Several of the makers in the credits sell or share their own.
 
-`rings.json` holds the outlines the page draws: for each lantern 32 heights, and at each height x and y in tenths of a millimetre.
+`rings.json` holds the outlines the page draws, sliced at 32 heights per lantern, with x and y coordinates in tenths of a millimetre.

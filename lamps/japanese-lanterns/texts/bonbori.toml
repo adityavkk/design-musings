@@ -1,8 +1,8 @@
-line = "One plum branch on six paper sides. Turn the lit shade, and a year goes by."
+line = "A six-sided shade with a plum branch that changes season by season as you turn it."
 story = """
-A bonbori is a lamp with a paper shade, most often six-sided and open at the top. The word is said to come from honnori, “faintly”, the way light shows through paper. By day this one is plain white. With the light on, the same plum branch appears on every side: in bud, with its first flowers, in full bloom, losing its petals, with fruit in the rain, and bare in front of the moon.
+A bonbori is a paper lamp, usually six-sided and open at the top. The name is said to come from honnori, “faintly”, for the glow through paper. With the light off the shade looks plain white, but switching it on reveals the same plum branch on all six faces across a full year: in bud, first blossom, full bloom, shedding petals in the wind, bearing fruit in the rain and bare against the moon.
 
-Turn the shade by one side, and the branch stands still while the year moves on. On the windy side, every petal that is missing from the flowers is still in the air. The rain belongs there: Japan writes its rainy season as “plum rain”, because the fruit ripens then.
+Rotate the shade one face at a time and the branch stays fixed while the season shifts. On the windy face, every petal missing from the flowers drifts across the panel, and the rain is there because Japan calls its rainy season “plum rain”, after the ripening fruit.
 """
 steps = [
   "Push the tray onto the six-sided pin of the stand, with a drop of glue.",
@@ -11,9 +11,9 @@ steps = [
   "Lower the shade over the light and turn it until it settles in line with the foot.",
 ]
 print = """
-The shade is the slowest part. Put its seam on a corner and print its outer walls slowly. The drawing is one or two printed lines thicker than the paper, so it shows as a soft watermark, softer than on this page. How clearly depends on your white filament.
+The shade takes the longest. Put its seam on a corner and slow down the outer walls. The branch drawing is one or two lines thicker than the surrounding wall, so it reads as a faint watermark, softer than in the preview here. How sharp it looks depends on your white filament.
 
-The steepest slopes are about 45 degrees, at the top of the post and under the lines of the drawing. The stand has the longest bridge, 10 mm, out of sight under the foot, and its thin post needs at least ten seconds a layer to cool.
+Slopes top out around 45 degrees at the top of the post and beneath the drawing lines. The longest bridge is 10 mm, hidden under the stand’s foot, and the thin post needs at least ten seconds of cooling per layer.
 """
 alt = "A small white lamp with six sides, wider at the top, on a slim black stand. A plum branch in flower shows in its lit sides."
 seconds = [1.8, 1.6]

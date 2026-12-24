@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design musings, Aditya</title>
-<meta name="description" content="Small objects, and the ideas they start from. Lamps first.">
+<meta name="description" content="Small objects I design for a 3D printer, plus lamps I like.">
 <meta name="theme-color" content="#fafafa">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,21 +19,21 @@
   <button class="lights word" type="button" hidden>Lights off</button>
 </header>
 <main>
-  <section class="plate scene wide" aria-label="Lamps standing together on a table" data-rings="lamps/japanese-lanterns/rings.json" data-wide="bonbori 5 250 10, sudare -160 215 0, hozuki 165 220 20, teru -40 95 25, ariake -245 95 -30, usagi 100 80 -28, yakata 235 20 18, fugu -140 -10 46" data-narrow="bonbori 0 340 10, sudare -85 260 0, hozuki 85 240 20, teru 78 90 25, usagi -50 70 -28, yakata 55 -110 18, fugu -80 -110 46">
+  <section class="plate scene wide" aria-label="Lamps standing together on a table" data-rings="lamps/japanese-lanterns/rings.json" data-wide="odawara -330 225 0, sudare -215 255 0, kumo -45 330 -14, bonbori 105 270 10, hozuki 230 245 20, hotaru 340 205 -30, ariake -335 70 -30, fugu -240 0 46, teru -150 110 25, kingyo -55 -45 0, usagi 62 40 -28, yukimi 190 75 14, yakata 325 -10 18" data-narrow="kumo 0 345 -14, bonbori -95 215 10, hozuki 88 215 20, teru -8 105 25, usagi -85 0 -28, kingyo 85 20 0, yakata 0 -150 18">
     <canvas aria-hidden="true"></canvas>
     <nav class="cells" aria-label="Lamps"></nav>
   </section>
   <div class="frame musing" id="musings">
     <h2 class="big"><a href="lamps/">Lamps</a></h2>
-    <p class="deck">Lamps I like, and lamps I design. The newest are <a href="lamps/japanese-lanterns/">small paper lanterns</a> for a 3D printer.</p>
+    <p class="deck">Lamps I like and small ones I design for a 3D printer, including <a href="lamps/japanese-lanterns/">Japanese lanterns</a>.</p>
     <p class="aside">
-      <span class="for-mouse">Point at a lamp to light it. The lines on the table join the spots that get the same light.</span>
-      <span class="for-touch">Tap a lamp to light it, and again to open it. The lines on the table join the spots that get the same light.</span>
+      <span class="for-mouse">Hover over a lamp to light it. The lines on the table connect points of equal brightness.</span>
+      <span class="for-touch">Tap a lamp to light it, and tap again to open it. The lines on the table connect points of equal brightness.</span>
     </p>
   </div>
 </main>
 <footer class="colophon">
-  <p>Everything here is drawn by small programs.</p>
+  <p>Every drawing here comes from code.</p>
   <a href="https://github.com/adityavkk/design-musings">Source and print files</a>
 </footer>
 <script type="module" src="assets/js/lights.js"></script>

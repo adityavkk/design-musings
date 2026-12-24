@@ -1,8 +1,8 @@
 line = "A pleasure boat with lit windows. It floats level in a bowl of water."
 story = """
-A yakatabune is a pleasure boat with a roof like a house, made for evenings on the river. A court diary of 1017 already mentions two. In the 1650s one on the Sumida had nine rooms and a kitchen, and a comic verse says that such a boat comes like a mountain crawling out.
+Built around a tea light, this miniature yakatabune should sit 14 mm deep in a bowl of water by my sums, right itself when nudged, and heel up to 17 degrees before water reaches the rail. With the light on, horizontal lines show behind the barred cabin windows.
 
-This one has room for a tea light. By my sums it lies 14 mm deep in the water, swings back when you push it, and can lean 17 degrees before water reaches the rail. When it is lit, level lines appear behind the bars of its windows.
+Real yakatabune were roofed pleasure boats for evenings on the river. A court diary mentions two as early as 1017, and by the 1650s a Sumida river boat could carry nine rooms and a kitchen. A comic verse compares such a boat to a mountain crawling out.
 """
 steps = [
   "Float the empty hull in a bowl for an hour. If it lets water in, brush the inside with clear varnish and let it dry.",
@@ -12,9 +12,9 @@ steps = [
   "Lay the roof on with its longer overhang towards the bow. Its four tabs drop into the corners of the cabin.",
 ]
 print = """
-Print the hull the way it floats, with three walls and the seam at the stern. It is the slowest part, and the one that keeps the water out. Its steepest slope is about 50 degrees from upright, and its longest bridge is a little over 10 mm, hidden under the foredeck.
+Print the hull upright as it floats, using three walls to keep water out and putting the seam at the stern. It is the slowest part, with slopes up to about 50 degrees and a bridge just over 10 mm hidden under the foredeck.
 
-The roof stands on its long edge, 55 mm high on a footing 1.3 mm wide, so give it a brim.
+The roof prints standing on its long edge, 55 mm tall on a 1.3 mm base, so give it a brim.
 """
 alt = "A small black boat with a high bow and a long curved roof. White windows between thin black bars run all round its cabin."
 seconds = [1.4]

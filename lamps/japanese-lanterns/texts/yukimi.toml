@@ -1,0 +1,20 @@
+line = "A garden lantern with snow on its roof. The snow is the lampshade."
+turn = 15
+story = """
+Yukimi means looking at snow, and a yukimi lantern is the low one on three or four legs that you see beside ponds in Japanese gardens. Its roof is very wide for its height, so snow settles on it. Josiah Conder wrote in his <a href="https://www.gardenvisit.com/book/landscape_gardening_in_japan_1912/chapter_3_garden_lanterns/snow_scene_lanterns">book on these gardens</a> that the Japanese “regard snow scenery as one of the floral displays of the year”.
+
+On this one the snow stays all year, because it is printed, and the light sits under it. The thin walls that hold the snow up inside are set so that they let through six broad arms of light. By my sums they show as a snow crystal on top. The roof under the snow is another one, in black, and you only see it when you lift the snow off.
+"""
+steps = [
+  "Stand the white ring of windows in the body, with its six small corners up.",
+  "Put a little glue on the feet and the inner sides of the six posts. Lower the roof over the ring until the posts stand on the corners of the body.",
+  "Switch the light on and lower it through the roof into the body. Through the hole underneath you reach its switch, and you can push the light out again.",
+  "Set the snow on the roof. It drops over the six corners of the ring and fits in six positions.",
+]
+print = """
+The snow is the slowest part. Put its seam on a corner at the back and cool the top well, because it bridges up to 11 mm between the walls inside. The steepest slope is 49 degrees from upright.
+
+The feet and the six posts of the roof are thin and come last, so give each of their layers time to cool. The posts are about 2 mm thick and 15 mm long. Be careful when you take the roof off the bed.
+"""
+alt = "A low black lantern on three curved legs, with white windows and a wide, thin, six-sided roof that carries a thick, smooth pillow of snow."
+seconds = [1.8]

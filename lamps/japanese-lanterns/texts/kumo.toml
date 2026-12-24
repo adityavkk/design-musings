@@ -1,0 +1,19 @@
+line = "A white cloud that stands on its own rain."
+story = """
+Yudachi is the short, heavy rain of a summer evening. Hiroshige drew one <a href="https://www.metmuseum.org/art/collection/search/55433">over a bridge in Edo</a> in 1857, as a net of thin crossing lines, and Vincent van Gogh later copied the print in oil paint.
+
+Here the lines of rain are the legs of the lamp. Four of them reach the ground and make rings in the puddle, and the other four are still falling. Seen from the side, the whole cloud looks like one drop. It lifts off when you want to reach the light.
+"""
+steps = [
+  "Glue the upper edge of the rain into the slot under the belly.",
+  "Put a little glue into the four slots of the puddle and slide the long strokes in along their slant, until they stand on the bottom of the slots. Hold the rain upright until the glue has set.",
+  "Stand the light in the ring on the belly, with its switch over one of the two openings underneath.",
+  "Set the cloud on the belly.",
+]
+print = """
+The cloud is the slowest part. Put its seam in a fold at the back. Most of it leans less than 57 degrees from upright, but the left shoulders of the swellings reach about 60 to 65, so cool them well. The longest bridge is about 4 mm.
+
+The rain prints lying down, on strokes only 1.3 mm wide, so give it a brim. It is also the part to be careful with. It carries the cloud easily, but a fall can break a stroke.
+"""
+alt = "A small white lamp in the shape of a cloud with fine level lines, carried by thin black strokes of rain that all lean the same way and end in a flat black puddle with rings."
+seconds = [1.8, 2.4]

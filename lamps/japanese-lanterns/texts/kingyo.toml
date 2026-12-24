@@ -1,0 +1,16 @@
+line = "A plain white bowl. Switch the light on and goldfish swim round its wall."
+story = """
+For a long time people in Japan kept goldfish in ceramic bowls and <a href="https://www.ndl.go.jp/en/imagebank/column/kingyo">looked at them from above</a>, because nobody had large glass tanks. By day this bowl is the same. It is white all round, and you have to lean over it to find the four black fish.
+
+At night their shadows stand on the wall as if the bowl were made of glass. Fish and weed hang from the rim, so if you put a finger on the lily pad and push, they all swim round. Old revolving lanterns did this with cut paper figures and <a href="https://kotobank.jp/word/%E8%B5%B0%E9%A6%AC%E7%81%AF">the warm air of a candle</a>. Here you are the motor.
+"""
+steps = [
+  "Stand the light in the ring on the floor of the bowl, with its switch over the hole.",
+  "Lower the rim onto the bowl, fish first. It needs no glue.",
+  "Hold the bowl with one hand, put a finger of the other on the lily pad and turn the rim clockwise, the way the fish are facing.",
+]
+print = """
+The rim is the slow part. It prints upside down, 54 mm tall, and its thin leaves need at least ten seconds a layer to cool. Let the seam of the bowl run straight up one side and call that side the back. The steepest slopes are about 52 degrees from upright, and nothing has to be bridged.
+"""
+alt = "A full white bowl with a thin black rim and three fine lines near its foot. Black goldfish and water weed hang inside it, and a flat black lily pad sits at its edge."
+seconds = [14, 2.2]

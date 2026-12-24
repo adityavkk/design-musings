@@ -1,8 +1,8 @@
-line = "A paper lantern that has turned into a fish. Push it, and it looks where you like."
+line = "A puffer fish made from a round lantern, loose in its ring so that you can tilt it."
 story = """
-In Japan, real puffer fish have been made into lanterns. In Shimonoseki the washed skin is filled with rice husks to make it round, and people there call the fish fuku, which also means luck. One hung over the sickbed of the poet Masaoka Shiki. In June 1902 he wrote that every visitor took it for a pig’s bladder.
+In Japan, real puffer fish have been turned into lanterns. In Shimonoseki the washed skin is stuffed with rice husks until it rounds out, and locals call the fish fuku, which also means luck. One hung above the poet Masaoka Shiki’s sickbed, and in June 1902 he noted that every visitor mistook it for a pig’s bladder.
 
-No fish was needed here. This is an ordinary round paper lantern laid on its side: one opening has grown a tail, and the other says oh. It lies in a black ring like a ball in a dish, so you can push it until it looks up, down or at its neighbour. By my sums, friction keeps it there.
+My version skips the dried fish and lays a round paper lantern on its side, with a tail at one opening and a small round mouth at the other. Because it sits loose in a black ring like a ball in a cup, you can tilt it up, down or towards the next lamp, and by my sums friction should hold it wherever you leave it.
 """
 steps = [
   "Glue the mouth into its hole and the eyes into their rims, each with its small hole at the upper left. When the light is on, that hole is the spark in the eye.",
@@ -12,9 +12,9 @@ steps = [
   "Lower the fish over the light until it settles.",
 ]
 print = """
-The fish prints standing on its tail, which is only 13 mm wide, so give it a brim and print its outer walls slowly. Put the seam on the side with the large opening, where it ends up underneath. It is the slowest part.
+The fish body is the slowest part and prints upright on its 13 mm tail, so use a brim and slow down the outer walls. Place the seam on the side with the large opening, which ends up underneath.
 
-The steepest slope is 55 degrees from upright, on the inside near the mouth. The longest bridge is 8 mm, at the front edge of the opening, and it may sag a little.
+The steepest wall leans 55 degrees inside near the mouth, and an 8 mm bridge along the front edge of the opening may sag slightly.
 """
 alt = "A round white paper lantern shaped like a puffer fish, with black eyes, a round black mouth and a small black tail, resting in a black ring."
 seconds = [1.4, 1.6, 1.8]

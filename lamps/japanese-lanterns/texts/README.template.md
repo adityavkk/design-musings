@@ -1,8 +1,8 @@
 # Japanese lanterns
 
-{count} small lamps for a 3D printer. Each one starts with something Japanese, and does one thing you would not expect. Turn them, light them, take them apart and watch them print at [adityavkk.github.io/design-musings/lamps/japanese-lanterns]({site}).
+{count} small lamps for a 3D printer, lit by a battery tea light. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves. You can turn them, take them apart and look at their layers at [adityavkk.github.io/design-musings/lamps/japanese-lanterns]({site}).
 
-They are inspired by old Japanese paper lanterns, by Isamu Noguchi's Akari lamps, and by [Annie Tang](https://tangentobjects.com/) and other makers of small lanterns. They began with [twelve studies](studies).
+Inspired by Japanese paper lanterns, Isamu Noguchi's Akari lamps, and the other makers in the [credits]({site}#credits). They grew out of [twelve studies](studies).
 
 | Lamp | What it does | Height | White | Black |
 | --- | --- | --- | --- | --- |
@@ -10,11 +10,11 @@ They are inspired by old Japanese paper lanterns, by Isamu Noguchi's Akari lamps
 
 ## Print them
 
-- White and black PLA, 0.4 mm nozzle, 0.2 mm layers, line width 0.42 mm. No supports, no brim unless your bed needs one.
-- The files are in [`3d-models/`](3d-models), one folder per lamp. `bed-white.stl` and `bed-black.stl` hold everything for one lamp. Every part is also there on its own, lying the right way up. Units are millimetres.
-- The walls that glow are 0.84 mm, two printed lines. Check in your slicer that they come out as two lines with nothing between them. Slow outer walls, about 30 mm/s, glow more evenly.
-- The light is a battery tea light, up to 39 mm wide. Never use a candle: PLA goes soft at about 55 °C and can burn. Take one whose battery door closes with a screw, and keep it away from small children, because a button battery is dangerous when it is swallowed.
-- Nobody has printed them yet. The program checks every layer for overhangs, thin walls, clearances and balance, but a real printer may still disagree. Start with one lamp.
+- White and black PLA, 0.4 mm nozzle, 0.2 mm layers, 0.42 mm line width. No supports, no brim unless your bed needs one.
+- The STL files are in [`3d-models/`](3d-models), one folder per lamp. The files that start with `bed` pack all parts of a lamp onto as few beds as possible, white and black apart, and each part is also saved on its own, the right way up for printing. Units are millimetres.
+- Glowing walls are 0.84 mm (two lines). Check in your slicer that they slice as two lines with nothing between them. Slow outer walls, about 30 mm/s, glow more evenly.
+- Use a battery tea light up to 39 mm wide. Never use a candle, as PLA softens around 55 °C and can burn. Pick one with a screw-down battery door and keep it away from small children, since swallowed button batteries are dangerous.
+- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, though real printers can still catch issues software misses, so start with one lamp.
 
 ## Lamp by lamp
 
@@ -22,7 +22,7 @@ They are inspired by old Japanese paper lanterns, by Isamu Noguchi's Akari lamps
 
 ## Change them
 
-Each lamp is one short Python file in [`designs/`](designs) with its sizes at the top, and one text file in [`texts/`](texts). You need [uv](https://docs.astral.sh/uv/).
+Each lamp is a short Python file in [`designs/`](designs) with its dimensions at the top, paired with a text file in [`texts/`](texts). You will need [uv](https://docs.astral.sh/uv/).
 
 ```
 uv run build.py                 draw all lamps, check them and write their files

@@ -1,51 +1,56 @@
 # Japanese lanterns
 
-Eight small lamps for a 3D printer. Each one starts with something Japanese, and does one thing you would not expect. Turn them, light them, take them apart and watch them print at [adityavkk.github.io/design-musings/lamps/japanese-lanterns](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/).
+Thirteen small lamps for a 3D printer, lit by a battery tea light. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves. You can turn them, take them apart and look at their layers at [adityavkk.github.io/design-musings/lamps/japanese-lanterns](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/).
 
-They are inspired by old Japanese paper lanterns, by Isamu Noguchi's Akari lamps, and by [Annie Tang](https://tangentobjects.com/) and other makers of small lanterns. They began with [twelve studies](studies).
+Inspired by Japanese paper lanterns, Isamu Noguchi's Akari lamps, and the other makers in the [credits](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#credits). They grew out of [twelve studies](studies).
 
 | Lamp | What it does | Height | White | Black |
 | --- | --- | --- | --- | --- |
-| [Four Moons](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#ariake) 有明 | A paper lamp and a black cover with four moons. A quarter turn brings the next one. | 84 mm | 19 g | 28 g |
-| [Ground Cherry](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hozuki) 鬼灯 | A black husk worn down to its veins, with a glowing berry inside. | 107 mm | 6 g | 28 g |
-| [Plum Year](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#bonbori) 雪洞 | One plum branch on six paper sides. Turn the lit shade, and a year goes by. | 124 mm | 14 g | 26 g |
-| [Snow Rabbit](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#usagi) 雪うさぎ | An egg of snow with leaves for ears. Turn one, and the rabbit listens the other way. | 69 mm | 16 g | 26 g |
-| [Two Blinds](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#sudare) 簾 | Two blinds of black reeds lean in opposite ways. Turn one by a single reed, and three pools of light climb the lamp. | 118 mm | 18 g | 38 g |
-| [Fair Weather](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#teru) てるてる坊主 | A doll that asks for sunshine. It gets its eyes on the day the sun comes out. | 92 mm | 15 g | 5 g |
-| [Puffer](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#fugu) ふぐ提灯 | A paper lantern that has turned into a fish. Push it, and it looks where you like. | 75 mm | 29 g | 4 g |
+| [Four Moons](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#ariake) 有明 | A white lamp in a black sleeve with four moons cut into it, one for each side. | 84 mm | 19 g | 28 g |
+| [Ground Cherry](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hozuki) 鬼灯 | A black husk reduced to its veins, with a glowing berry inside. | 107 mm | 6 g | 28 g |
+| [Plum Year](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#bonbori) 雪洞 | A six-sided shade with a plum branch that changes season by season as you turn it. | 124 mm | 14 g | 26 g |
+| [Snow Rabbit](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#usagi) 雪うさぎ | A snow rabbit on a black tray, with leaves for ears. One of them turns. | 69 mm | 16 g | 26 g |
+| [Two Blinds](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#sudare) 簾 | Two crossed reed blinds over a white tube. A slight twist sends three pools of light climbing the sides. | 118 mm | 18 g | 38 g |
+| [Fair Weather](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#teru) てるてる坊主 | A weather doll that only gets its eyes once the sun has come out. | 92 mm | 15 g | 5 g |
+| [Snow Viewing](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yukimi) 雪見 | A garden lantern with snow on its roof. The snow is the lampshade. | 73 mm | 35 g | 28 g |
+| [Pocket Lantern](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#odawara) 小田原提灯 | A round black box, 47 mm high. Pull it apart and it is a lantern. | 125 mm | 22 g | 25 g |
+| [Puffer](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#fugu) ふぐ提灯 | A puffer fish made from a round lantern, loose in its ring so that you can tilt it. | 75 mm | 29 g | 4 g |
+| [Firefly Bell](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hotaru) 蛍袋 | A white bellflower on a bent stem. Touch it and it nods. | 124 mm | 12 g | 20 g |
+| [Evening Shower](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kumo) 夕立 | A white cloud that stands on its own rain. | 109 mm | 14 g | 24 g |
+| [Goldfish](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kingyo) 金魚 | A plain white bowl. Switch the light on and goldfish swim round its wall. | 65 mm | 24 g | 14 g |
 | [Evening Boat](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yakata) 屋形船 | A pleasure boat with lit windows. It floats level in a bowl of water. | 59 mm | 8 g | 40 g |
 
 ## Print them
 
-- White and black PLA, 0.4 mm nozzle, 0.2 mm layers, line width 0.42 mm. No supports, no brim unless your bed needs one.
-- The files are in [`3d-models/`](3d-models), one folder per lamp. `bed-white.stl` and `bed-black.stl` hold everything for one lamp. Every part is also there on its own, lying the right way up. Units are millimetres.
-- The walls that glow are 0.84 mm, two printed lines. Check in your slicer that they come out as two lines with nothing between them. Slow outer walls, about 30 mm/s, glow more evenly.
-- The light is a battery tea light, up to 39 mm wide. Never use a candle: PLA goes soft at about 55 °C and can burn. Take one whose battery door closes with a screw, and keep it away from small children, because a button battery is dangerous when it is swallowed.
-- Nobody has printed them yet. The program checks every layer for overhangs, thin walls, clearances and balance, but a real printer may still disagree. Start with one lamp.
+- White and black PLA, 0.4 mm nozzle, 0.2 mm layers, 0.42 mm line width. No supports, no brim unless your bed needs one.
+- The STL files are in [`3d-models/`](3d-models), one folder per lamp. The files that start with `bed` pack all parts of a lamp onto as few beds as possible, white and black apart, and each part is also saved on its own, the right way up for printing. Units are millimetres.
+- Glowing walls are 0.84 mm (two lines). Check in your slicer that they slice as two lines with nothing between them. Slow outer walls, about 30 mm/s, glow more evenly.
+- Use a battery tea light up to 39 mm wide. Never use a candle, as PLA softens around 55 °C and can burn. Pick one with a screw-down battery door and keep it away from small children, since swallowed button batteries are dangerous.
+- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, though real printers can still catch issues software misses, so start with one lamp.
 
 ## Lamp by lamp
 
 ### Four Moons
 
-Files: [`3d-models/ariake`](3d-models/ariake). Put the seams of the paper box and of the cover in a corner, where they show least. The paper box is the tallest part and takes the longest. No slope is steeper than 45 degrees, and nothing has to be bridged. Only at the tips of the crescent does a layer reach out by half a millimetre, so they come out slightly round.
+Files: [`3d-models/ariake`](3d-models/ariake). Hide the seams of the paper box and cover in a corner. The paper box is the tallest part and takes longest to print. Nothing bridges and no slope goes past 45 degrees. The only tricky spot is the tips of the crescent, where a layer steps out by 0.5 mm and comes out slightly rounded.
 
-1. Press the two halves of the cover together so that the moons match. A drop of glue in each corner keeps them there.
-2. Stand the light in the foot. The hole underneath is for its switch.
-3. Hold the paper box with its corners above the four lugs, lower it over the light and turn it an eighth.
-4. Slide the cover over the paper box, either way up, or set the lamp on top of it.
+1. Press the two halves of the cover together so the moons line up, with a drop of glue in each corner.
+2. Set the light in the foot, with its switch over the hole underneath.
+3. Hold the paper box with its corners over the four lugs, lower it over the light and give it an eighth of a turn.
+4. Slide the cover over the paper box either way up, or set the lamp on top of it.
 
 ### Ground Cherry
 
-Files: [`3d-models/hozuki`](3d-models/hozuki). The husk is the slowest part. One layer can be forty separate dots, so use dry filament, and slow down for the thin tip. Its veins lean about 50 degrees from upright at most. The flat crown of the berry rests on ten fins inside it. The gaps between them are up to 8 mm wide, and the star where they meet is 11 mm across, so cool it well. It may come out rough inside, where nobody looks. Put its seam at the back.
+Files: [`3d-models/hozuki`](3d-models/hozuki). The husk takes longest because one layer can have up to forty separate dots, so use dry filament and slow down near the thin tip. Its veins stay within about 50 degrees of vertical. Inside the berry, ten fins carry the flat crown across gaps up to 8 mm wide, meeting in an 11 mm star. Cool it well, as the hidden underside may come out rough. Put the berry’s seam at the back.
 
 1. Stand the light in the foot, with its switch over the hole underneath.
 2. Put the berry over the low ring around the light.
-3. Lower the husk until its five notches find the five teeth on the foot. It fits in five positions.
-4. Nothing is glued. To lift the husk off, take its tip between two fingers.
+3. Lower the husk until its five notches seat on the five teeth around the foot. It fits in five positions.
+4. Nothing needs glue. To lift the husk off, hold its tip between two fingers.
 
 ### Plum Year
 
-Files: [`3d-models/bonbori`](3d-models/bonbori). The shade is the slowest part. Put its seam on a corner and print its outer walls slowly. The drawing is one or two printed lines thicker than the paper, so it shows as a soft watermark, softer than on this page. How clearly depends on your white filament. The steepest slopes are about 45 degrees, at the top of the post and under the lines of the drawing. The stand has the longest bridge, 10 mm, out of sight under the foot, and its thin post needs at least ten seconds a layer to cool.
+Files: [`3d-models/bonbori`](3d-models/bonbori). The shade takes the longest. Put its seam on a corner and slow down the outer walls. The branch drawing is one or two lines thicker than the surrounding wall, so it reads as a faint watermark, softer than in the preview here. How sharp it looks depends on your white filament. Slopes top out around 45 degrees at the top of the post and beneath the drawing lines. The longest bridge is 10 mm, hidden under the stand’s foot, and the thin post needs at least ten seconds of cooling per layer.
 
 1. Push the tray onto the six-sided pin of the stand, with a drop of glue.
 2. Put a little glue in the groove of the rim and press it onto the wide edge of the shade.
@@ -54,7 +59,7 @@ Files: [`3d-models/bonbori`](3d-models/bonbori). The shade is the slowest part. 
 
 ### Snow Rabbit
 
-Files: [`3d-models/usagi`](3d-models/usagi). The snow prints open side down, with its seam at the tail, and takes the longest. Its back is almost level on top, so give the last layers plenty of cooling. Arches inside carry it. They lean 52 degrees from upright, and the longest bridge is 5 mm. Expect a rough inside there. The leaves print on their long inner edge, which keeps the stems strong. The stems hold by friction, so they may need a little sanding, or a turn of tape.
+Files: [`3d-models/usagi`](3d-models/usagi). The snow body takes longest and prints open side down, seam at the tail. Give the nearly flat top plenty of cooling. Internal arches leaning 52 degrees carry it across bridges up to 5 mm, so expect a rough inside. The leaves print on their long inner edge to keep the stems strong. They hold by friction, so they may need light sanding or a wrap of tape.
 
 1. Press the two berries into the round holes in the face, plug first.
 2. Push the leaves into the two holes on top, without glue. The raised one goes on the rabbit’s left.
@@ -63,7 +68,7 @@ Files: [`3d-models/usagi`](3d-models/usagi). The snow prints open side down, wit
 
 ### Two Blinds
 
-Files: [`3d-models/sudare`](3d-models/sudare). Every layer of the blinds is about fifty separate dots, so they print slowly. Dry filament keeps hairs out of the gaps. Line the seam of the white tube up behind a reed, and it disappears. The steepest slope is 45 degrees, at the edge of the foot, and the longest bridge is about 2 mm, from reed to reed. The tips at the lower end of the outer blind are free for 4 mm, and those are the ones to be careful with.
+Files: [`3d-models/sudare`](3d-models/sudare). Each layer of the blinds is about fifty separate dots, so they print slowly, and dry filament helps keep stringing out of the gaps. Hide the white tube’s seam behind one of the reeds. No slope goes past 45 degrees (at the edge of the foot), and the longest bridge is about 2 mm between reeds. The bottom tips of the outer blind hang free for 4 mm, so handle them gently.
 
 1. Lower the tea light into the stand, with its switch over the hole in the foot.
 2. Put the outer blind over the inner one. Its ring rests on top.
@@ -72,17 +77,36 @@ Files: [`3d-models/sudare`](3d-models/sudare). Every layer of the blinds is abou
 
 ### Fair Weather
 
-Files: [`3d-models/teru`](3d-models/teru). The cloth stands on its hem and is the slowest part by far. Put its seam in a fold at the back. The steepest slope that shows is about 52 degrees from upright, under the chin, and the longest bridge is 11 mm, hidden inside the top of the head. The ends of the cord are rods 2 mm thick that print at a slant, so they are the parts to be gentle with. The beads are small enough to swallow. Keep this lamp away from small children.
+Files: [`3d-models/teru`](3d-models/teru). The cloth prints standing on its hem and takes by far the longest, so tuck its seam into a fold at the back. The steepest visible overhang is about 52 degrees under the chin, with an 11 mm bridge hidden inside the top of the head. The cord ends are 2 mm rods printed at a slant, so handle them gently. The beads are small enough to swallow, so keep this lamp away from small children.
 
-1. Press the loop into the slot on top of the head, with a drop of glue.
-2. Hold the cord in front of the neck, spread its ring a little and push it on until it closes at the back.
-3. Press the two beads into the ends of the cord. That is where they wait.
-4. Stand the light in the foot, with its switch over the hole, and lower the doll over it.
-5. To hang the lamp up, turn the foot an eighth. It then holds on under the cloth.
+1. Press the loop into the slot on top of the head with a drop of glue.
+2. Hold the cord in front of the neck, flex the ring open slightly and push it on until it closes at the back.
+3. Press the two eye beads onto the ends of the cord for storage.
+4. Set the light in the foot, with its switch over the hole, and lower the doll over it.
+5. To hang the lamp, twist the foot an eighth of a turn so it catches inside the cloth.
+
+### Snow Viewing
+
+Files: [`3d-models/yukimi`](3d-models/yukimi). The snow is the slowest part. Put its seam on a corner at the back and cool the top well, because it bridges up to 11 mm between the walls inside. The steepest slope is 49 degrees from upright. The feet and the six posts of the roof are thin and come last, so give each of their layers time to cool. The posts are about 2 mm thick and 15 mm long. Be careful when you take the roof off the bed.
+
+1. Stand the white ring of windows in the body, with its six small corners up.
+2. Put a little glue on the feet and the inner sides of the six posts. Lower the roof over the ring until the posts stand on the corners of the body.
+3. Switch the light on and lower it through the roof into the body. Through the hole underneath you reach its switch, and you can push the light out again.
+4. Set the snow on the roof. It drops over the six corners of the ring and fits in six positions.
+
+### Pocket Lantern
+
+Files: [`3d-models/odawara`](3d-models/odawara). Put the seams of all the white rings in one line and file them flat, because the rings slide inside each other with very little room. The lid is the heaviest part, 11.5 g. No slope is steeper than 48 degrees from upright, and nothing has to be bridged. Whether the rings hold depends on your printer more than for any other lamp here. If all the gaps come out 0.1 mm too small, the open lantern is 6 mm shorter. If they come out much wider than planned, it sinks shut.
+
+1. Stand the middle ring on its skirt. Drop an inner ring, an outer ring and a rim over it, with the narrow ends up and the flat face of the rim up.
+2. Add the other three the other way round, the rim first.
+3. Lift the middle ring from inside until it stops, and glue the collar into its end.
+4. Glue the foot and the lid onto the two rims. Keep the glue away from the rings.
+5. Stand the light in the base and screw the lantern onto it. If you want to carry it closed, tie a loop of elastic cord through the hole in the lid, because the box has no catch.
 
 ### Puffer
 
-Files: [`3d-models/fugu`](3d-models/fugu). The fish prints standing on its tail, which is only 13 mm wide, so give it a brim and print its outer walls slowly. Put the seam on the side with the large opening, where it ends up underneath. It is the slowest part. The steepest slope is 55 degrees from upright, on the inside near the mouth. The longest bridge is 8 mm, at the front edge of the opening, and it may sag a little.
+Files: [`3d-models/fugu`](3d-models/fugu). The fish body is the slowest part and prints upright on its 13 mm tail, so use a brim and slow down the outer walls. Place the seam on the side with the large opening, which ends up underneath. The steepest wall leans 55 degrees inside near the mouth, and an 8 mm bridge along the front edge of the opening may sag slightly.
 
 1. Glue the mouth into its hole and the eyes into their rims, each with its small hole at the upper left. When the light is on, that hole is the spark in the eye.
 2. Slide the black back piece into its groove, straight from behind, until its front tip goes under the paper.
@@ -90,9 +114,35 @@ Files: [`3d-models/fugu`](3d-models/fugu). The fish prints standing on its tail,
 4. Lay the belly in the ring, flat side up and with its short straight edge to the front, and stand the light on it.
 5. Lower the fish over the light until it settles.
 
+### Firefly Bell
+
+Files: [`3d-models/hotaru`](3d-models/hotaru). The bell is the slowest part. It stands 80 mm tall on a ring only 16 mm wide, so give it a brim, and put its seam on one of the five ribs. The steepest slope is 49 degrees from upright, at the shoulder. The tips of its lobes come last and are small, so let the printer slow down there. The longest bridge is 7 mm, out of sight inside the calyx.
+
+1. Glue the calyx onto the bell. Its five-sided plug goes into the hole, and its points lie between the ribs.
+2. Slide the ball of the stem into the keyhole of the calyx and let the bell sink until it hangs. The stem must come down between two lobes. If it does not, turn the bell round.
+3. Set the light in the dish, with its switch over the hole.
+4. Push the foot of the stem into the slot in the lip of the dish. To reach the light later, lift the whole flower out again.
+
+### Evening Shower
+
+Files: [`3d-models/kumo`](3d-models/kumo). The cloud is the slowest part. Put its seam in a fold at the back. Most of it leans less than 57 degrees from upright, but the left shoulders of the swellings reach about 60 to 65, so cool them well. The longest bridge is about 4 mm. The rain prints lying down, on strokes only 1.3 mm wide, so give it a brim. It is also the part to be careful with. It carries the cloud easily, but a fall can break a stroke.
+
+1. Glue the upper edge of the rain into the slot under the belly.
+2. Put a little glue into the four slots of the puddle and slide the long strokes in along their slant, until they stand on the bottom of the slots. Hold the rain upright until the glue has set.
+3. Stand the light in the ring on the belly, with its switch over one of the two openings underneath.
+4. Set the cloud on the belly.
+
+### Goldfish
+
+Files: [`3d-models/kingyo`](3d-models/kingyo). The rim is the slow part. It prints upside down, 54 mm tall, and its thin leaves need at least ten seconds a layer to cool. Let the seam of the bowl run straight up one side and call that side the back. The steepest slopes are about 52 degrees from upright, and nothing has to be bridged.
+
+1. Stand the light in the ring on the floor of the bowl, with its switch over the hole.
+2. Lower the rim onto the bowl, fish first. It needs no glue.
+3. Hold the bowl with one hand, put a finger of the other on the lily pad and turn the rim clockwise, the way the fish are facing.
+
 ### Evening Boat
 
-Files: [`3d-models/yakata`](3d-models/yakata). Print the hull the way it floats, with three walls and the seam at the stern. It is the slowest part, and the one that keeps the water out. Its steepest slope is about 50 degrees from upright, and its longest bridge is a little over 10 mm, hidden under the foredeck. The roof stands on its long edge, 55 mm high on a footing 1.3 mm wide, so give it a brim.
+Files: [`3d-models/yakata`](3d-models/yakata). Print the hull upright as it floats, using three walls to keep water out and putting the seam at the stern. It is the slowest part, with slopes up to about 50 degrees and a bridge just over 10 mm hidden under the foredeck. The roof prints standing on its long edge, 55 mm tall on a 1.3 mm base, so give it a brim.
 
 1. Float the empty hull in a bowl for an hour. If it lets water in, brush the inside with clear varnish and let it dry.
 2. Stand the paper box and the four window walls on a table, wide band down. Glue the walls to the box, end walls first, with the side that lay on the print bed against the paper.
@@ -102,7 +152,7 @@ Files: [`3d-models/yakata`](3d-models/yakata). Print the hull the way it floats,
 
 ## Change them
 
-Each lamp is one short Python file in [`designs/`](designs) with its sizes at the top, and one text file in [`texts/`](texts). You need [uv](https://docs.astral.sh/uv/).
+Each lamp is a short Python file in [`designs/`](designs) with its dimensions at the top, paired with a text file in [`texts/`](texts). You will need [uv](https://docs.astral.sh/uv/).
 
 ```
 uv run build.py                 draw all lamps, check them and write their files

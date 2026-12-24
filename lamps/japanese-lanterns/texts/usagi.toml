@@ -1,8 +1,8 @@
-line = "An egg of snow with leaves for ears. Turn one, and the rabbit listens the other way."
+line = "A snow rabbit on a black tray, with leaves for ears. One of them turns."
 story = """
-A snow rabbit sits on a tray: an egg of snow, two leaves for ears and two red berries for eyes. A haiku printed in 1774 warns that it grows thin while you stroke it. In <a href="https://www.metmuseum.org/art/collection/search/45396">a painting from about 1780</a>, a woman paints its eyes while a boy holds the tray.
+Traditional Japanese snow rabbits sit on a tray, shaped from an egg of snow with two leaves for ears and two red berries for eyes. A haiku from 1774 warns that one grows thin while you stroke it, and in <a href="https://www.metmuseum.org/art/collection/search/45396">a painting from about 1780</a>, a woman paints its eyes while a boy holds the tray.
 
-This one keeps its weight. The snow is a paper lantern lying on its side, and the hoops that draw its lines also hold up its back from inside. One ear is raised, as if it had heard something. It turns on its stem.
+Here a paper-style lantern lies on its side on the tray, with internal hoops that both draw the faint lines and hold up the flat back during printing. One leaf ear sits raised and pivots on its stem.
 """
 steps = [
   "Press the two berries into the round holes in the face, plug first.",
@@ -11,9 +11,9 @@ steps = [
   "Lower the rabbit over the light until it sits around the low line on the tray. Lift it by its body later, because the ears come off.",
 ]
 print = """
-The snow prints open side down, with its seam at the tail, and takes the longest. Its back is almost level on top, so give the last layers plenty of cooling. Arches inside carry it. They lean 52 degrees from upright, and the longest bridge is 5 mm. Expect a rough inside there.
+The snow body takes longest and prints open side down, seam at the tail. Give the nearly flat top plenty of cooling. Internal arches leaning 52 degrees carry it across bridges up to 5 mm, so expect a rough inside.
 
-The leaves print on their long inner edge, which keeps the stems strong. The stems hold by friction, so they may need a little sanding, or a turn of tape.
+The leaves print on their long inner edge to keep the stems strong. They hold by friction, so they may need light sanding or a wrap of tape.
 """
 alt = "A white half egg with fine lines around it, two black leaves for ears, one of them raised, and two black berries for eyes, on a black tray with cut corners."
 seconds = [1.6, 1.8]

@@ -12,11 +12,11 @@ document.documentElement.classList.toggle('flat', flat);
 const SECONDS = { apart: 1.6, print: 9 };
 let here = null, ink = inks();
 
-const benches = [...document.querySelectorAll('.bench')].map(el => {
+const benches = [...document.querySelectorAll('.bench[data-src]')].map(el => {
   const b = {
     el, slot: el.querySelector('.slot'), sketch: el.querySelector('canvas'), thread: el.querySelector('.thread'),
     say: el.querySelector('.caption'), light: el.querySelector('[data-do="light"]'), words: [...el.querySelectorAll('[data-pull]')],
-    lit: false, at: 0, goal: 0, info: null, over: null, area: 0, eye: { turn: Number(el.dataset.turn ?? 24), pitch: 15, zoom: 1 },
+    lit: false, at: 0, goal: 0, info: null, over: null, area: 0, eye: { turn: Number(el.dataset.turn ?? 24), pitch: Number(el.dataset.pitch ?? 15), zoom: 1 },
   };
   b.word = b.words[0];
   b.light?.addEventListener('click', () => { b.lit = !b.lit; show(b); if (flat) sketch(b); });
@@ -145,7 +145,7 @@ for (const b of benches) sketch(b);
 // ---- the lights of the room ----
 
 function room(dark) {
-  for (const b of benches) { b.lit = dark; show(b); if (b !== here) sketch(b); }
+  for (const b of benches) { b.lit = dark && !!b.light; show(b); if (b !== here) sketch(b); }
 }
 addEventListener('lights', () => {
   const was = ink.dark;
@@ -156,7 +156,7 @@ addEventListener('lights', () => {
 room(ink.dark);
 function arrive() {
   const b = benches.find(b => b.el.dataset.key === decodeURIComponent(location.hash.slice(1)));
-  if (b) { b.lit = true; show(b); }
+  if (b?.light) { b.lit = true; show(b); }
 }
 addEventListener('hashchange', arrive);
 arrive();
