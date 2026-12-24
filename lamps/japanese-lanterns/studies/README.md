@@ -6,4 +6,4 @@ Inspired by Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang'
 
 These follow other people's lanterns, so their print files aren't in this repository. Several of the makers in the credits sell or share their own.
 
-`img/` holds a computer picture of each lantern by day and lit, and the pictures of all twelve are in [`../img`](../img). `rings.json` holds the outlines the page draws, sliced at 32 heights per lantern, with x and y coordinates in tenths of a millimetre.
+The computer pictures of all twelve are in [`../img`](../img). `rings.json` holds the outlines the page draws, sliced at 32 heights per lantern, with x and y coordinates in tenths of a millimetre.
