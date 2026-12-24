@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve little lanterns, design musings</title>
+<meta name="description" content="A dozen small printed lanterns for one LED tea light each, drawn closely after Annie Tang’s December Advent set.">
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t } catch {}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#lanterns">Skip to the lanterns</a>
+<header class="masthead">
+  <a class="name" href="https://adityavkk.github.io/">Aditya</a>
+  <a class="here" href="../../">Design musings</a>
+  <button class="lights word" type="button" hidden>Lights off</button>
+</header>
+<main>
+  <div class="frame top">
+    <h1 class="title">Twelve little lanterns</h1>
+    <p class="deck">A dozen small printed lanterns, each for one LED tea light. The shades are two printed lines thick, so they glow like paper.</p>
+    <p class="aside">Drawn closely after Annie Tang’s <a href="https://tangentobjects.com/products/3d-print-files-december-advent">December Advent lanterns</a>, and inspired by Japanese paper lamps and other makers of small lanterns.</p>
+  </div>
+  <ul class="shelf wide" id="lanterns" data-rings="rings.json">
+    <li id="01-drum">
+      <button type="button" aria-pressed="false" data-key="01-drum">
+        <canvas aria-hidden="true"></canvas>
+        <span class="name">Drum <span class="num">105 mm</span></span>
+      </button>
+    </li>
+    <li id="02-leaning-pear">
+      <button type="button" aria-pressed="false" data-key="02-leaning-pear">
+        <canvas aria-hidden="true"></canvas>
+        <span class="name">Leaning Pear <span class="num">80 mm</span></span>
+      </button>
+    </li>
+    <li id="03-double-gourd">
+      <button type="button" aria-pressed="false" data-key="03-double-gourd">
+        <canvas aria-hidden="true"></canvas>
+        <span class="name">Double Gourd <span class="num">113 mm</span></span>
+      </button>
+    </li>
+    <li id="04-flying-saucer">
+      <button type="button" aria-pressed="false" data-key="04-flying-saucer">
+        <canvas aria-hidden="true"></canvas>
+        <span class="name">Flying Saucer <span class="num">92 mm</span></span>
+      </button>
+    </li>
+    <li id="05-pebble">
+      <button type="button" aria-pressed="false" data-key="05-pebble">
+        <canvas aria-hidden="true"></canvas>
+        <span class="name">Pebble <span class="num">98 mm</span></span>
+      </button>
+    </li>
+    <li id="06-triple-stack">
+      <button type="button" aria-pressed="false" data-key="06-triple-stack">
+        <canvas aria-hidden="true"></canvas>
+        <span class="name">Triple Stack <span class="num">111 mm</span></span>
+      </button>
+    </li>
+    <li id="07-tall-egg">
+      <button type="button" aria-pressed="false" data-key="07-tall-egg">
+        <canvas aria-hidden="true"></canvas>
+        <span class="name">Tall Egg <span class="num">97 mm</span></span>
+      </button>
+    </li>
+    <li id="08-pleated-dome">
+      <button type="button" aria-pressed="false" data-key="08-pleated-dome">
+        <canvas aria-hidden="true"></canvas>
+        <span class="name">Pleated Dome <span class="num">95 mm</span></span>
+      </button>
+    </li>
+    <li id="09-orchard">
+      <button type="button" aria-pressed="false" data-key="09-orchard">
+        <canvas aria-hidden="true"></canvas>
+        <span class="name">Orchard <span class="num">117 mm</span></span>
+      </button>
+    </li>
+    <li id="10-handbell">
+      <button type="button" aria-pressed="false" data-key="10-handbell">
+        <canvas aria-hidden="true"></canvas>
+        <span class="name">Handbell <span class="num">114 mm</span></span>
+      </button>
+    </li>
+    <li id="11-square-lantern">
+      <button type="button" aria-pressed="false" data-key="11-square-lantern">
+        <canvas aria-hidden="true"></canvas>
+        <span class="name">Square Lantern <span class="num">126 mm</span></span>
+      </button>
+    </li>
+    <li id="12-soft-waist">
+      <button type="button" aria-pressed="false" data-key="12-soft-waist">
+        <canvas aria-hidden="true"></canvas>
+        <span class="name">Soft Waist <span class="num">91 mm</span></span>
+      </button>
+    </li>
+  </ul>
+  <div class="frame">
+    <h2>How they are drawn</h2>
+    <p>Each line is the outline of one print layer. The program that draws a lantern cuts it at 32 heights, from its feet to its handle, and the page stacks the outlines up again. Press a lantern to switch its light.</p>
+    <h2>How they are made</h2>
+    <p>The white walls are 0.85 mm thick, which is two lines from a 0.4 mm nozzle. Each rib adds a third line, so it stays a little darker when the light is on. No wall leans out by more than 48 degrees and no roof closes in by more than 53, so nothing needs supports. The black parts print on a bed of their own.</p>
+    <h2>Print files</h2>
+    <p>These lanterns follow someone else’s designs, so their print files are not here. If you would like to print a set, Annie Tang sells the originals.</p>
+  </div>
+</main>
+<footer class="colophon">
+  <p><a href="../../">All musings</a></p>
+  <a href="https://github.com/adityavkk/design-musings/tree/main/3d-models/december-lanterns">This folder on GitHub</a>
+</footer>
+<script type="module" src="../../assets/js/lights.js"></script>
+<script type="module" src="../../assets/js/shelf.js"></script>
+</body>
+</html>

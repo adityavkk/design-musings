@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design musings, Aditya</title>
+<meta name="description" content="Small objects, drawn by programs, printed and lit. Turn them, light them and take them apart.">
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t } catch {}</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#musings">Skip the drawing</a>
+<header class="masthead">
+  <a class="name" href="https://adityavkk.github.io/">Aditya</a>
+  <h1 class="here">Design musings</h1>
+  <button class="lights word" type="button" hidden>Lights off</button>
+</header>
+<main>
+  <section class="plate wide" aria-label="The objects on this site, drawn as cells on a thread" data-rings="3d-models/december-lanterns/rings.json@1">
+    <canvas aria-hidden="true"></canvas>
+    <nav class="cells" aria-label="Objects"></nav>
+  </section>
+  <p class="wide small hint">
+    <span class="for-mouse">Each cell is a lamp seen from above, drawn from its real print layers. Point at one to stand it up.</span>
+    <span class="for-touch">Each cell is a lamp seen from above, drawn from its real print layers. Tap one to stand it up, and again to open it.</span>
+  </p>
+  <ul class="titles wide" id="musings">
+    <li>
+      <h2><a href="3d-models/december-lanterns/">Twelve little lanterns</a></h2>
+      <p>A dozen small lanterns for one tea light each, drawn closely after Annie Tang’s December Advent set.</p>
+    </li>
+    <li>
+      <h2>Paper lamps</h2>
+      <p>Six new ones that start from old Japanese lamp types. Each does one thing you would not expect. They are being drawn now, and their print files will be here.</p>
+    </li>
+  </ul>
+</main>
+<footer class="colophon">
+  <p>Everything here is drawn by small programs.</p>
+  <a href="https://github.com/adityavkk/design-musings">Source and print files</a>
+</footer>
+<script type="module" src="assets/js/lights.js"></script>
+<script type="module" src="assets/js/cover.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    :root { --paper: #fafafa; --ink: #14201a; --lamp: #ffcd54 }
+    @media (prefers-color-scheme: dark) { :root { --paper: #121b18; --ink: #edf3ef; --lamp: #ffbe54 } }
+  </style>
+  <g fill="none" stroke="var(--ink)">
+    <circle cx="16" cy="16" r="14" fill="var(--lamp)" stroke-width="2"/>
+    <circle cx="16" cy="16" r="9.6" stroke-width="1.3"/>
+  </g>
+  <path d="M16 10.4l4.9 2.8v5.6L16 21.6l-4.9-2.8v-5.6z" fill="var(--ink)"/>
+  <circle cx="16" cy="16" r="2" fill="var(--paper)"/>
+</svg>
