@@ -134,13 +134,18 @@ export function draw(ctx, o, view, ink) {
   const side = smooth(0.02, 0.3, up);
   ctx.save();
   ctx.lineJoin = ctx.lineCap = 'round';
-  if (side < 1) fromAbove(ctx, o, v, ink, (1 - side) * v.alpha);
+  if (side < 1) fromAbove(ctx, o, v, ink, (1 - side) * v.alpha, 1 - side);
   if (side > 0) blend(ctx, o, v, ink, side * v.alpha);
   ctx.restore();
 }
 
-function fromAbove(ctx, o, v, ink, a) {
+function fromAbove(ctx, o, v, ink, a, solid) {
   const { light, s } = v, outer = o.cells[0], R = outer.reach * s;
+  // A cell hides what lies under it, also when its ink is pale.
+  trace(ctx, outer.points, v, 0);
+  ctx.globalAlpha = solid;
+  ctx.fillStyle = css(ink.paper);
+  ctx.fill();
   // One flat print of lamplight, a hair out of register, the way a second ink lands on paper.
   if (light > 0.01) {
     const off = ink.dark ? 0 : R * 0.05, w = { ...v, x: v.x + off, y: v.y + off * 0.8 };

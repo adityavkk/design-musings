@@ -1,4 +1,5 @@
-// A shelf of objects drawn from the side, all at one scale. Each one is a switch for its own light.
+// A shelf of objects drawn from the side, all at one scale. A button switches the light of its object,
+// a link leads to it.
 import { prepare, draw } from './rings.js';
 import { inks } from './lights.js';
 
@@ -9,17 +10,19 @@ let ink = inks(), frame = 0, last = 0;
 
 const items = list.map((o, i) => {
   const button = shelf.querySelector(`[data-key="${o.key}"]`), canvas = button.querySelector('canvas');
-  const it = { o, button, canvas, ctx: canvas.getContext('2d'), turn: 0.5 + i * 0.7, light: 0, seen: false, over: false, done: false };
-  button.addEventListener('click', () => {
-    button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
-    wake(it);
-  });
+  const it = { o, button, canvas, ctx: canvas.getContext('2d'), turn: 0.5 + i * 0.7, on: false, light: 0, seen: false, over: false, done: false };
+  if (button.matches('button')) button.addEventListener('click', () => turnOn(it, !it.on));
   for (const [name, over] of [['pointerenter', true], ['pointerleave', false]]) {
     button.addEventListener(name, e => { if (e.pointerType === 'mouse') { it.over = over; wake(it); } });
   }
   return it;
 });
-const lit = it => (it.button.getAttribute('aria-pressed') === 'true') !== it.over;
+const lit = it => it.on !== it.over;
+function turnOn(it, on) {
+  it.on = on;
+  if (it.button.matches('button')) it.button.setAttribute('aria-pressed', on);
+  wake(it);
+}
 
 function wake(it) {
   if (it) it.done = false; else for (const q of items) q.done = false;
@@ -63,8 +66,7 @@ for (const it of items) { size.observe(it.canvas); eye.observe(it.canvas); }
 
 // With the room lights off every lamp comes on; a press still switches one.
 function room(dark, slow) {
-  const set = it => { it.button.setAttribute('aria-pressed', dark); wake(it); };
-  items.forEach((it, i) => (slow && !still.matches ? setTimeout(set, 120 + i * 90, it) : set(it)));
+  items.forEach((it, i) => (slow && !still.matches ? setTimeout(turnOn, 120 + i * 90, it, dark) : turnOn(it, dark)));
 }
 room(ink.dark, false);
 addEventListener('lights', e => {
@@ -76,7 +78,7 @@ addEventListener('lights', e => {
 // The address can name one lamp: arriving from the cover, it is lit.
 function arrive() {
   const it = items.find(i => i.o.key === decodeURIComponent(location.hash.slice(1)));
-  if (it) { it.button.setAttribute('aria-pressed', 'true'); wake(it); }
+  if (it) turnOn(it, true);
 }
 addEventListener('hashchange', arrive);
 arrive();

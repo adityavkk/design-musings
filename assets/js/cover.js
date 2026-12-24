@@ -1,9 +1,15 @@
 // The cover: every object is a cell on a thread. Point at one and it stands up and lights;
 // the light then walks along the threads to its neighbours.
-import { prepare, draw, wall, random, smooth, css, mix } from './rings.js';
+import { prepare, draw, wall, random, smooth, css } from './rings.js';
 import { inks } from './lights.js';
+import { pools } from './pools.js';
 
 const plate = document.querySelector('.plate'), canvas = plate.querySelector('canvas'), nav = plate.querySelector('.cells');
+const table = document.createElement('canvas');
+table.className = 'table';
+table.setAttribute('aria-hidden', 'true');
+canvas.before(table);
+const pour = pools(table);
 const ctx = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
 const cells = [], sparks = [];
 let threads = [], ink, W = 0, H = 0, time = 0, last = 0, frame = 0, seen = false, raised = null, walker = null, next = 2;
@@ -145,6 +151,20 @@ const on = (p, t) => {
   return [at(0), at(1)];
 };
 
+// The light that falls on the table: from every lit lamp, and a little from every light on its way.
+function shed() {
+  const box = table.getBoundingClientRect(), at = canvas.getBoundingClientRect(), left = at.left - box.left;
+  const lamps = cells.map(c => {
+    const high = (c.o.flame + c.o.height / 2) * c.s * 0.9, foot = (c.foot ?? c.py) - c.o.reach * 0.26 * c.s;
+    return [left + c.px, c.py + (foot - c.py) * c.up, high, c.light * c.fade, 1 + 2.8 * c.up];
+  });
+  for (const k of sparks) if (k.at > 0) lamps.push([left + k.x, k.y, 16, 0.3 * Math.min(1, 4 * k.at, 4 * (k.takes - k.at))]);
+  pour(lamps, {
+    width: box.width, height: H, px: Math.min(devicePixelRatio || 1, 2), ink: ink.dark ? ink.lamp : ink.ink,
+    weight: ink.dark ? [0.7, 1.7] : [0.5, 0.9], strength: ink.dark ? 0.75 : 0.5,
+  });
+}
+
 function paint() {
   ctx.clearRect(0, 0, W, H);
   ctx.lineCap = ctx.lineJoin = 'round';
@@ -172,7 +192,7 @@ function paint() {
   for (const c of cells) if (c.up < 0.02) one(c);
   for (const k of sparks) {
     if (k.at < 0) continue;
-    const t = smooth(0, 1, k.at / k.takes), [x, y] = on(k.t.path, k.back ? 1 - t : t), r = 5 * Math.min(1, 6 * k.at, 6 * (k.takes - k.at) + 0.2);
+    const t = smooth(0, 1, k.at / k.takes), [x, y] = [k.x, k.y] = on(k.t.path, k.back ? 1 - t : t), r = 5 * Math.min(1, 6 * k.at, 6 * (k.takes - k.at) + 0.2);
     ctx.globalAlpha = 1;
     ctx.beginPath();
     for (let i = 0; i < 6; i++) ctx.lineTo(x + r * Math.cos(i * 1.0472 + time), y + r * Math.sin(i * 1.0472 + time));
@@ -185,6 +205,7 @@ function paint() {
   }
   for (const c of cells) if (c.up >= 0.02) one(c);
   ctx.globalAlpha = 1;
+  shed();
 }
 function one(c) {
   const s = c.s * (1 + 0.22 * c.up), up = standing(c), y = c.py + (up.y - c.py) * smooth(0, 1, c.up);
