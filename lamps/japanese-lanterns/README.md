@@ -2,7 +2,7 @@
 
 Eight small lamps for a 3D printer. Each one starts with something Japanese, and does one thing you would not expect. Turn them, light them, take them apart and watch them print at [adityavkk.github.io/design-musings/lamps/japanese-lanterns](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/).
 
-They are inspired by Japanese paper lamps, by Annie Tang's [December Advent lanterns](https://tangentobjects.com/products/3d-print-files-december-advent) and by other makers of small lanterns. They began with [twelve studies](studies) drawn closely after Annie Tang's set.
+They are inspired by old Japanese paper lanterns, by Isamu Noguchi's Akari lamps, and by [Annie Tang](https://tangentobjects.com/) and other makers of small lanterns. They began with [twelve studies](studies).
 
 | Lamp | What it does | Height | White | Black |
 | --- | --- | --- | --- | --- |

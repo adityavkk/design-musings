@@ -3,12 +3,12 @@
 
 description = "{count} small lamps for a 3D printer, each starting with something Japanese. Turn them, light them, take them apart and print them."
 deck = "{count} small lamps for a 3D printer. Each one starts with something Japanese, and does one thing you would not expect."
-aside = "Inspired by Japanese paper lamps, by Annie Tang’s <a href=\"https://tangentobjects.com/products/3d-print-files-december-advent\">December Advent lanterns</a> and by other makers of small lanterns."
+aside = "Inspired by old paper lanterns, by Isamu Noguchi’s Akari lamps, and by <a href=\"https://tangentobjects.com/\">Annie Tang</a> and other makers of small lanterns."
 
 [[parts]]
 title = "Where it began"
 text = """
-First came <a href="studies/">twelve studies</a>, drawn closely after Annie Tang’s December Advent lanterns. The lamps on this page are new. They keep the small scale, the soft white walls and the black details, and they take their ideas from elsewhere: a plant, a snowfall, a boat on the river, a wish for good weather.
+First came <a href="studies/">twelve studies</a> of small paper lanterns. The lamps on this page are new. They keep the small scale, the soft white walls and the black details, and they take their ideas from elsewhere: a plant, a snowfall, a boat on the river, a wish for good weather.
 """
 
 [[parts]]
