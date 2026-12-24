@@ -138,9 +138,11 @@ class ObjectView extends HTMLElement {
     this.#spin = [0, 0];
     this.#wake();
   }
-  #home() {
-    this.#aim(Object.fromEntries(Object.keys(HOME).map(k => [k, Number(this.getAttribute(k) ?? HOME[k])])));
-  }
+  // The view the attributes ask for.
+  #asked() { return Object.fromEntries(Object.keys(HOME).map(k => [k, Number(this.getAttribute(k) ?? HOME[k])])); }
+  // A double tap goes back to `home`, for a page that has kept the last view in the attributes, or else to the attributes.
+  home = null;
+  #home() { this.#aim(this.home ?? this.#asked()); }
 
   async #load() {
     if (!this.src) return;
@@ -154,7 +156,7 @@ class ObjectView extends HTMLElement {
       this.#object = read(info, bytes);
       this.#held = this.#engraver?.hold(this.#object);
       this.#name(null);
-      this.#home();
+      this.#aim(this.#asked());
       for (const v of [...Object.values(g), ...this.#moves]) v.jump(v.goal);
       g.turn.now -= 40; // it comes in with a small turn, so that you see it can be turned
       this.#canvas.setAttribute('aria-label', this.getAttribute('aria-label') ?? info.name);
@@ -242,7 +244,7 @@ class ObjectView extends HTMLElement {
       this.#tell();
     });
 
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.#engraver = this.#held = null; });
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.#engraver = this.#held = this.#finger = null; });
     canvas.addEventListener('webglcontextrestored', () => this.#begin());
   }
 
@@ -274,9 +276,10 @@ class ObjectView extends HTMLElement {
     this.#wake();
   }
   async #point(e) {
+    if (!this.#object || !this.#engraver?.size) return;
     const asking = this.#finger;
     this.#finger = e;
-    if (asking || !this.#object || !this.#engraver?.size) return;
+    if (asking) return;
     for (let at; this.#finger && at !== this.#finger;) {
       at = this.#finger;
       const { left, bottom } = this.getBoundingClientRect(), id = await this.#engraver.pick(at.clientX - left, bottom - at.clientY);

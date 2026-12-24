@@ -2,7 +2,7 @@ line = "A snow rabbit on a black tray, with leaves for ears. One of them turns."
 story = """
 Traditional Japanese snow rabbits sit on a tray, shaped from an egg of snow with two leaves for ears and two red berries for eyes. A haiku from 1774 warns that one grows thin while you stroke it, and in <a href="https://www.metmuseum.org/art/collection/search/45396">a painting from about 1780</a>, a woman paints its eyes while a boy holds the tray.
 
-Here a paper-style lantern lies on its side on the tray, with internal hoops that both draw the faint lines and hold up the flat back during printing. One leaf ear sits raised and pivots on its stem.
+Mine is a paper-style lantern lying on its side on the tray. The hoops inside draw the faint lines, and they hold up the flat back while it prints. One of the leaves stands up and turns on its stem.
 """
 steps = [
   "Press the two berries into the round holes in the face, plug first.",

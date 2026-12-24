@@ -1,15 +1,16 @@
 # The words of the page and of the README. Each lamp has its own file next to this one.
-# {count} is the number of lamps on the page, {easy} names the ones that slice without a warning. Sizes, weights, hours and
+# {count} is the number of lamps on the page, {number} the same in the middle of a sentence, {easy} names the ones that slice without a warning. Sizes, weights, hours and
 # part names come from the print files.
 
 description = "{count} small lamps for a 3D printer, each starting from something Japanese. With models you can turn and take apart, and print files."
 deck = "{count} small lamps for a 3D printer. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves."
 aside = "Inspired by Japanese paper lanterns, Isamu Noguchi’s Akari lamps and Annie Tang’s printed lanterns. The <a href=\"#credits\">credits</a> name many more."
+photo = "A computer picture of all {number}, made from the print files."
 
 [[parts]]
 title = "Where it began"
 text = """
-These started from <a href="studies/">twelve studies</a> of small paper lanterns. The lamps here keep the same small scale, thin white walls and black trim, with ideas drawn from bedside lamps, river boats and seed husks.
+These started from <a href="studies/">twelve studies</a> of small paper lanterns. The lamps here are just as small, with the same thin white walls and black parts. The ideas come from elsewhere.
 """
 
 [[parts]]
@@ -26,7 +27,7 @@ text = "Chochin are the paper lanterns that fold, andon the paper lamps that sta
 aside = "Ten old types, drawn by the lantern maker Ozeki."
 
 [[parts.list]]
-name = "Isamu Noguchi, Akari"
+name = "Isamu\u00a0Noguchi, Akari"
 url = "https://shop.noguchi.org/blogs/stories/history-of-akari-light-sculptures"
 text = "In 1951 he stopped in Gifu, watched cormorant fishing by lantern light, and was asked by the mayor to help the lantern trade. Ozeki, a family firm there, has made his Akari lamps ever since."
 aside = "The Noguchi Museum, New York."
@@ -135,7 +136,7 @@ names = [
 [[parts]]
 title = "Where the ideas come from"
 text = """
-Old objects, woodblock prints and other makers’ lamps that fed into this set.
+Old objects, woodblock prints and other makers’ lamps behind this set.
 """
 
 [parts.figure]
@@ -205,7 +206,7 @@ The glowing walls are 0.84 mm thick (two printed lines). Set your line width to 
 [[parts]]
 title = "Which light"
 text = """
-Use a battery tea light, up to 39 mm wide. Never use a real candle, since PLA softens around 55 degrees and can burn.
+Use a battery tea light, up to 39 mm wide and 42 mm tall including its plastic flame. In some lamps a taller one would hold the shade up. Never use a real candle, since PLA softens around 55 degrees and can burn.
 
 Pick a tea light with a screw-down battery door and keep it away from small children, as swallowed button batteries are dangerous.
 """
@@ -215,7 +216,7 @@ title = "Has anyone printed one yet?"
 text = """
 Not yet. The generator script checks every lamp layer by layer for overhangs, walls thinner than two lines, parts that would rub, room for the tea light, and whether it stays up when it leans by 14 degrees. PrusaSlicer also slices every bed without repairs, and the grams and hours above are its estimates at 15% infill.
 
-The slicer does warn about weak spots in some lamps, mostly roofs and tops that close in mid-air. It raises no warnings on {easy}, so start with one of those.
+The slicer raises no warnings on {easy}, so start with one of those. It does warn about the rest: some have parts that barely hold on to the bed, others have roofs and tops that close in mid-air.
 """
 
 [[parts]]

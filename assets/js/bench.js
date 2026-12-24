@@ -16,8 +16,9 @@ const benches = [...document.querySelectorAll('.bench[data-src]')].map(el => {
   const b = {
     el, slot: el.querySelector('.slot'), sketch: el.querySelector('canvas'), thread: el.querySelector('.thread'),
     say: el.querySelector('.caption'), light: el.querySelector('[data-do="light"]'), words: [...el.querySelectorAll('[data-pull]')],
-    lit: false, at: 0, goal: 0, info: null, over: null, area: 0, eye: { turn: Number(el.dataset.turn ?? 24), pitch: Number(el.dataset.pitch ?? 15), zoom: 1 },
+    lit: false, at: 0, goal: 0, info: null, over: null, area: 0, home: { turn: Number(el.dataset.turn ?? 24), pitch: Number(el.dataset.pitch ?? 15), zoom: 1 },
   };
+  b.eye = b.home;
   b.word = b.words[0];
   b.light?.addEventListener('click', () => { b.lit = !b.lit; show(b); if (flat) sketch(b); });
   for (const word of b.words) word.addEventListener('click', () => press(b, word));
@@ -73,7 +74,7 @@ function show(b) {
   let text;
   if (b.over) {
     const p = b.info.parts.find(p => p.name === b.over), many = p.places.length;
-    text = `${p.title}${many > 1 ? `, ${COUNT[many]?.toLowerCase() ?? many} of them` : ''}. ${p.colour === 'black' ? 'Black' : 'White'}, ${Math.max(1, Math.round(p.grams * many))} g.`;
+    text = `${p.title}${many > 1 ? `, ${COUNT[many]?.toLowerCase() ?? many} of them` : ''}. ${p.colour === 'black' ? 'Black' : 'White'}.`;
   } else if (what === 'print' && active && b.info) {
     const n = Math.max(1, Math.round(b.at * layers(b)));
     text = `Layer ${n} of ${layers(b)}, ${(n * b.info.layer).toFixed(1)} mm up.`;
@@ -105,7 +106,7 @@ function host(b) {
   here = b;
   view.setAttribute('aria-label', b.el.getAttribute('aria-label'));
   b.slot.append(view);
-  Object.assign(view, b.eye, { src: b.el.dataset.src });
+  Object.assign(view, b.eye, { home: b.home, src: b.el.dataset.src });
   pose(b);
 }
 view.addEventListener('ready', e => {
@@ -115,7 +116,7 @@ view.addEventListener('ready', e => {
   show(here);
 });
 view.addEventListener('view', e => { here.eye = e.detail; });
-view.addEventListener('part', e => { if (here?.info) { here.over = e.detail ?? null; show(here); } });
+view.addEventListener('part', e => { if (here?.slot.classList.contains('live')) { here.over = e.detail ?? null; show(here); } });
 
 const eye = new IntersectionObserver(list => {
   for (const e of list) benches.find(b => b.slot === e.target).area = e.intersectionRect.height * e.intersectionRect.width;

@@ -1,0 +1,20 @@
+{
+  "key": "family", "size": [2400, 920], "pitch": 18, "margin": 0.03,
+  "objects": [
+    {"web": "../web/odawara.json", "x": -345, "y": 280, "turn": 0},
+    {"web": "../web/sudare.json", "x": -225, "y": 280, "turn": 0},
+    {"web": "../web/kumo.json", "x": -80, "y": 285, "turn": -14},
+    {"web": "../web/bonbori.json", "x": 70, "y": 280, "turn": 10},
+    {"web": "../web/hotaru.json", "x": 200, "y": 280, "turn": -30},
+    {"web": "../web/hozuki.json", "x": 335, "y": 280, "turn": 20},
+    {"web": "../web/ariake.json", "x": -285, "y": 120, "turn": -30},
+    {"web": "../web/teru.json", "x": -150, "y": 120, "turn": 25},
+    {"web": "../web/yukimi.json", "x": 2, "y": 125, "turn": 14},
+    {"web": "../web/koma.json", "x": 140, "y": 115, "turn": 0},
+    {"web": "../web/fugu.json", "x": 262, "y": 120, "turn": -40},
+    {"web": "../web/kotatsu.json", "x": -215, "y": -50, "turn": 10},
+    {"web": "../web/kingyo.json", "x": -62, "y": -45, "turn": 0},
+    {"web": "../web/usagi.json", "x": 78, "y": -45, "turn": -28},
+    {"web": "../web/yakata.json", "x": 232, "y": -55, "turn": 18}
+  ]
+}

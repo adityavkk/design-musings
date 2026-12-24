@@ -10,7 +10,7 @@ const table = document.createElement('canvas');
 table.className = 'table';
 table.setAttribute('aria-hidden', 'true');
 canvas.before(table);
-const pour = pools(table), ctx = canvas.getContext('2d'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const pour = pools(table, () => wake()), ctx = canvas.getContext('2d'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const home = new URL('.', new URL(scene.dataset.rings, location));
 const objects = new Map((await (await fetch(scene.dataset.rings)).json()).map(o => [o.key, prepare(o)]));
 

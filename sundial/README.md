@@ -6,7 +6,7 @@ The page at [adityavkk.github.io/design-musings/sundial](https://adityavkk.githu
 
 ## Print files
 
-`3d-models/` holds folders for Oslo, London, New York, Kyoto, Mumbai, Singapore, São Paulo and Sydney. Only latitude matters, so any town within about two degrees of yours will work. For other latitudes, generate the files on the page.
+`3d-models/` holds folders for Oslo, London, New York, Kyoto, Mumbai, Singapore, São Paulo and Sydney. Only latitude matters, so a town within about two degrees of yours will do, although two degrees cost about 5 minutes at the broad ring and 10 to 30 at the first one. For other latitudes, get the files from the page or from `node build.mjs`, see below.
 
 | File | Colour | What it is |
 | --- | --- | --- |
@@ -15,13 +15,13 @@ The page at [adityavkk.github.io/design-musings/sundial](https://adityavkk.githu
 | `pin.stl` | black | The pin, 5 to 9 mm tall. Use a brim, as its foot is only 2.4 mm wide. |
 | `one-colour.stl` | both | Plate and lines in one piece for a single-nozzle printer. Swap to black after layer 20, at 4.0 mm. |
 
-Print in PLA with a 0.4 mm nozzle, no supports, and every layer at 0.2 mm including the first. Units are millimetres. Nobody has printed one yet.
+Print in PLA with a 0.4 mm nozzle, no supports, and every layer at 0.2 mm including the first. Units are millimetres. PrusaSlicer slices every file without a warning and estimates an hour and a half for a dial, but nobody has printed one yet.
 
 ## How it works
 
-The angle around the pin marks the date, and the distance from the pin is the length of the shadow. Because the sun's height in the sky depends on date, hour and latitude, each hour traces a closed ring around the pin specific to one latitude.
+The angle around the pin marks the date, and the distance from the pin is the length of the shadow. Because the sun's height in the sky depends on date, hour and latitude, each hour traces a ring around the pin that fits only one latitude. Far from the equator the outer rings stay open in winter, when the sun is too low.
 
-The dial uses old Japanese seasonal hours, splitting dawn to dusk into six equal parts that stretch in summer and shrink in winter. The first ring is one hour from noon, the broad ring is two, and the thin rings mark halves and quarters. For about an hour around noon the shadow's tip falls inside the black centre. Letters on the rim mark the months, and 72 ticks mark the five-day seasons of the old almanacs.
+The dial uses old Japanese seasonal hours, splitting dawn to dusk into six equal parts that stretch in summer and shrink in winter. The first ring is one hour from noon, the broad ring is two, and the thin rings mark halves and quarters. For about an hour on either side of noon the shadow's tip falls inside the black centre. Letters on the rim mark the months, and 72 ticks mark the five-day seasons of the old almanacs.
 
 ## The code
 
@@ -37,6 +37,7 @@ The dial uses old Japanese seasonal hours, splitting dawn to dusk into six equal
 
 ```
 node build.mjs             write all files again
+node build.mjs 20.7        write the print files for 20.7 degrees north into 3d-models/20.7; south is negative
 node build.mjs --check     try every half degree of latitude, write nothing
 uv run --script check.py   measure the files
 ```

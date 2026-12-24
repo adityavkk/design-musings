@@ -14,7 +14,7 @@ steps = [
 print = """
 Align the seams of all the white rings and file them flat, since the rings slide inside one another with tight clearance. The lid is the heaviest part at 11.5 g. Nothing bridges, and slopes stay under 48 degrees.
 
-How well the rings grip depends heavily on printer tolerances. If the gaps come out 0.1 mm too tight, the extended lantern ends up 6 mm shorter. If they come out much looser than planned, it will sink shut.
+How well the rings grip depends on how accurate your printer is. If the gaps come out 0.1 mm too tight, the extended lantern ends up 6 mm shorter. If they come out much looser than planned, it will sink shut.
 """
 alt = "A white lantern with fine raised hoop lines and a slight waist stands between the two halves of a round black box."
 seconds = [2.4, 3]

@@ -6,6 +6,7 @@ Sizes, weights, hours, part names and file sizes come from the files, so the pag
 """
 import json
 import pathlib
+import re
 import tomllib
 from html import escape
 
@@ -16,7 +17,7 @@ SITE = "https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/"
 REPO = "https://github.com/adityavkk/design-musings/tree/main/lamps/japanese-lanterns"
 SLICED = json.loads((HERE / "3d-models" / "sliced.json").read_text())  # from lampkit/slicer.py
 COUNT = ("No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen "
-         "Seventeen Eighteen Nineteen Twenty").split()
+         "Seventeen Eighteen Nineteen Twenty Twenty-one Twenty-two Twenty-three Twenty-four").split()
 
 
 def lamps():
@@ -64,12 +65,23 @@ def words(lamp):
     return "\n        ".join(out)
 
 
-def photo(lamp):
-    if not (HERE / "img" / f"{lamp['key']}-day.webp").exists():
-        return ""
-    return "\n      <div class=\"photo\">" + "".join(
-        f'<img class="{when}" src="img/{lamp["key"]}-{when}.webp" width="960" height="1200" loading="lazy" alt="{escape(lamp["alt"])}{also}">'
-        for when, also in (("day", ""), ("lit", " Its light is on."))) + "</div>"
+def family(all_, caption):
+    """All lamps on one table, by day on a light page and lit on a dark one. The pictures are made by tools/picture.py."""
+    names, group = {x["key"]: x["name"] for x in all_}, json.loads((HERE / "img" / "family.json").read_text())["objects"]
+    there = [pathlib.Path(x["web"]).stem for x in group]
+    if sorted(there) != sorted(names):
+        raise SystemExit("img/family.json has other lamps on its table than the page: change it and take the pictures again")
+    shots = "".join(
+        f'''
+      <picture class="{when}">
+        <source media="(width < 40em)" srcset="img/family-tall-{when}.webp" width="1000" height="1100">
+        <img src="img/family-{when}.webp" width="2400" height="920" loading="lazy" alt="">
+      </picture>''' for when in ("day", "lit"))
+    return f"""  <figure class="photo wide">
+    <div role="img" aria-label="On one table: {escape(listed([names[k] for k in there]))}.">{shots}
+    </div>
+    <figcaption>{caption} <button class="lights word" type="button" hidden>Lights off</button></figcaption>
+  </figure>"""
 
 
 def files(lamp):
@@ -100,7 +112,7 @@ def section(lamp):
       <p class="caption small"></p>
     </div>
     <div class="about">
-{paragraphs(lamp['story'], 6)}{photo(lamp)}
+{paragraphs(lamp['story'], 6)}
       <p class="small num">{h} mm tall, {w if abs(w - d) < 3 else f'{w} by {d}'} mm wide. {white} of white, {black} of black and about {hours} of printing.</p>
       <details>
         <summary class="word">Put it together</summary>
@@ -127,6 +139,11 @@ def part(s):
     for x in s.get("more", ()):
         out += [f'    <h3>{x["title"]}</h3>', paragraphs(x["text"]), *index(x)]
     return "\n".join(out)
+
+
+def together(html):
+    """Keep a number and its unit on one line."""
+    return re.sub(r"(?<=\d) (?=(?:mm|cm|g|MB)\b)", "&nbsp;", html)
 
 
 def index(s):
@@ -157,6 +174,13 @@ def page(all_, t):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Japanese lanterns, design musings</title>
 <meta name="description" content="{escape(t['description'])}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Japanese lanterns">
+<meta property="og:description" content="{escape(t['description'])}">
+<meta property="og:url" content="{SITE}">
+<meta property="og:image" content="{SITE}img/share-lit.jpg">
+<meta property="og:image:alt" content="Small printed lamps standing together in the dark, all of them lit.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fafafa">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
@@ -181,6 +205,7 @@ def page(all_, t):
   <ul class="shelf row wide" data-rings="rings.json" style="{rows}">
 {shelf}
   </ul>
+{family(all_, t['photo'])}
 {chr(10).join(section(x) for x in all_)}
   <div class="frame">
 {parts}
@@ -211,7 +236,7 @@ def readme(all_):
 
 if __name__ == "__main__":
     made = list(lamps())
-    text = (HERE / "texts" / "page.toml").read_text().replace("{count}", COUNT[len(made)]).replace("{easy}", easy(made))
-    (HERE / "index.html").write_text(page(made, tomllib.loads(text)))
+    text = (HERE / "texts" / "page.toml").read_text().replace("{count}", COUNT[len(made)]).replace("{number}", COUNT[len(made)].lower()).replace("{easy}", easy(made))
+    (HERE / "index.html").write_text(together(page(made, tomllib.loads(text))))
     (HERE / "README.md").write_text(readme(made))
     print(f"index.html and README.md: {', '.join(x['name'] for x in made)}")

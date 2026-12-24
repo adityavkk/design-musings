@@ -21,6 +21,7 @@ LOOKS = {
         "absorb": (0.75, 0.70, 0.64), "density": 1.0, "flame": 0,
         "sky": (0.93, 0.97, 1.0), "zenith": 0.75, "horizon": 0.30,
         "key": ((-0.50, -0.35, 1.0), 2.6, 30, (1.0, 0.97, 0.93)), "rims": [], "kelvin": 0,
+        "ink": 0.006, "rough": 0.5, "shine": 0.28,
     },
     "lit": {
         "floor": 0.10,
@@ -176,7 +177,7 @@ def main(job_file, raw_file):
     use_gpu()
     c = scene.cycles
     c.device, c.samples, c.adaptive_threshold = "GPU", job["samples"], 0.01
-    c.denoising_use_gpu = True
+    c.denoising_use_gpu = False  # it has hung on pictures more than 2000 pixels wide
     c.max_bounces, c.diffuse_bounces, c.transmission_bounces = 16, 10, 12
     c.caustics_reflective = c.caustics_refractive = False
     c.sample_clamp_indirect = 12

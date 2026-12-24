@@ -10,7 +10,7 @@ steps = [
   "Hold the bowl with one hand, put a finger of the other on the lily pad and turn the rim clockwise, the way the fish are facing.",
 ]
 print = """
-The rim prints upside down, 54 mm tall, and is the slow part. Give its thin leaves at least ten seconds of cooling per layer. Run the bowl’s seam straight up one side as the back. Slopes stay around 52 degrees at most, with no bridges.
+The bowl takes longest. The rim prints upside down, 54 mm tall. Give its thin leaves at least ten seconds of cooling per layer. Run the bowl’s seam straight up one side as the back. Slopes stay around 52 degrees at most, with no bridges.
 """
 alt = "A full white bowl with a thin black rim and three fine lines near its foot. Black goldfish and water weed hang inside it, and a flat black lily pad sits at its edge."
 seconds = [14, 2.2]

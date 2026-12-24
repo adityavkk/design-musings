@@ -18,8 +18,12 @@ Any object in the format of docs/object-files.md will do. It needs uv, and Blend
 
 For a group, write a small file and pass that instead. Paths start at the file, x and y are mm:
 
-    {"objects": [{"web": "web/ariake.json", "x": -60, "y": 0, "turn": 20},
+    {"key": "pair", "size": [1600, 900], "pitch": 18, "margin": 0.05,
+     "objects": [{"web": "web/ariake.json", "x": -60, "y": 0, "turn": 20},
                  {"web": "web/hozuki.json", "x": 60, "y": 40, "turn": -15, "apart": 0, "move": ["0:1"]}]}
+
+Size, pitch and margin may also come from the command line, which wins. "flame": false leaves the tea light out of an
+object, and "look" changes the light of the whole picture, by the names in studio.py.
 
 Only one picture is taken at a time on this machine; a second caller waits for its turn.
 """
@@ -68,8 +72,8 @@ def turned(degrees, axis=(0, 0, 1), pivot=(0, 0, 0)):
     return m
 
 
-def placed(web, turn=0.0, apart=0.0, move=(), x=0.0, y=0.0):
-    """(parts, flame) of one object: every printed copy with its file, colour and place."""
+def placed(web, turn=0.0, apart=0.0, move=(), x=0.0, y=0.0, flame=True):
+    """(parts, flames) of one object: every printed copy with its file, colour and place."""
     info = json.loads(web.read_text())
     stand = shift(x, y) @ turned(turn)
     moves = [(info["moves"][int(i)], float(amount)) for i, amount in (m.split(":") for m in move)]
@@ -83,7 +87,7 @@ def placed(web, turn=0.0, apart=0.0, move=(), x=0.0, y=0.0):
                     far = amount * step["share"][step["parts"].index(part["name"])]
                     m = shift(*(far * v for v in step["shift"])) @ turned(far * step["turn"], step["axis"], step["pivot"]) @ m
             parts.append({"stl": str(file.resolve()), "colour": part["colour"], "matrix": stand @ shift(*(apart * v for v in away)) @ m})
-    return parts, stand @ [*info["flame"], 1]
+    return parts, [stand @ [*info["flame"], 1]] if flame else []
 
 
 def corners(part):
@@ -197,25 +201,30 @@ def main():
     p.add_argument("file", type=pathlib.Path, help="web/<object>.json, or a file that describes a group")
     p.add_argument("--mode", choices=("day", "lit", "both"), default="both")
     p.add_argument("--turn", type=float, help="degrees; 25 for one object, 0 for a group")
-    p.add_argument("--pitch", type=float, default=12, help="degrees we look down")
+    p.add_argument("--pitch", type=float, help="degrees we look down, 12 if nothing is said")
     p.add_argument("--apart", type=float, default=0, help="0 is whole, 1 is taken apart")
     p.add_argument("--move", action="append", default=[], metavar="INDEX:AMOUNT")
     p.add_argument("--room", type=pair, metavar="WxH")
-    p.add_argument("--margin", type=float, default=0.16, help="free space on every side, as a share of the picture")
-    p.add_argument("--size", type=pair, default="960x1200", metavar="WxH")
+    p.add_argument("--margin", type=float, help="free space on every side, as a share of the picture; 0.16 if nothing is said")
+    p.add_argument("--size", type=pair, metavar="WxH", help="960x1200 if nothing is said")
     p.add_argument("--samples", type=int, default=256)
     p.add_argument("--name", help="file name without -day.webp")
+    p.add_argument("--type", choices=("webp", "jpg"), default="webp")
     p.add_argument("--out", type=pathlib.Path, default=".")
     a = p.parse_args()
 
     described = json.loads(a.file.read_text())
-    if group := described.get("objects"):
+    group = described.get("objects")
+    for key, usual in (("pitch", 12), ("margin", 0.16), ("size", (960, 1200))):
+        if getattr(a, key) is None:
+            setattr(a, key, described.get(key, usual) if group else usual)
+    if group:
         things = [placed(a.file.parent / o.pop("web"), **o) for o in group]
         whole = turned(a.turn or 0)
     else:
         things = [placed(a.file, apart=a.apart, move=a.move)]
         whole = turned(25 if a.turn is None else a.turn)
-    parts, flames = [part for t in things for part in t[0]], [t[1] for t in things]
+    parts, flames = ([one for t in things for one in t[i]] for i in (0, 1))
     for part in parts:
         part["matrix"] = whole @ part["matrix"]
     points = np.concatenate([corners(part) for part in parts])
@@ -234,8 +243,8 @@ def main():
         start = time.time()
         with tempfile.TemporaryDirectory() as folder:
             raw = shoot({"mode": mode, "parts": parts, "flames": [(sunk @ whole @ f)[:3].tolist() for f in flames],
-                         "camera": camera, "size": size, "samples": a.samples}, pathlib.Path(folder))
-        path = a.out / f"{a.name or described.get('key') or a.file.stem}-{mode}.webp"
+                         "camera": camera, "size": size, "samples": a.samples, "look": described.get("look", {}) if group else {}}, pathlib.Path(folder))
+        path = a.out / f"{a.name or described.get('key') or a.file.stem}-{mode}.{a.type}"
         quality = save(develop(raw, mode, max(size) * LENS / 36 / camera["distance"]), path)
         print(f"{path.name}: {path.stat().st_size / 1000:.0f} kB at quality {quality}, {time.time() - start:.0f} s")
 

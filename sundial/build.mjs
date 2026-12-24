@@ -1,5 +1,6 @@
 // Writes the print files for eight places, the files for the 3D viewer and the outlines for the cover drawing.
 //     node build.mjs
+//     node build.mjs 20.7       only the print files for this latitude, into 3d-models/20.7; south is negative
 //     node build.mjs --check    writes nothing, but makes the parts for every half degree and looks for holes
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { PLATE, design, parts, stl } from './dial.js';
@@ -37,12 +38,21 @@ if (process.argv.includes('--check')) {
 
 // ---- print files ----
 
-for (const [place, latitude] of Object.entries(PLACES)) {
+function print(place, latitude) {
   const { whole, ...rest } = parts(design(latitude, LAYER));
   for (const [name, mesh] of Object.entries({ ...rest, 'one-colour': whole })) {
     write(`3d-models/${place}/${name}.stl`, new Uint8Array(stl([mesh], `sundial ${place} ${name}, millimetres`)));
   }
 }
+
+if (process.argv.length > 2) {
+  const latitude = Number(process.argv[2]);
+  if (!(Math.abs(latitude) <= 60)) { console.log('Give a latitude between -60 and 60, such as 20.7 or -33.9.'); process.exit(1); }
+  print(latitude, latitude);
+  console.log(`3d-models/${latitude}: plate, lines, pin and one-colour`);
+  process.exit();
+}
+for (const [place, latitude] of Object.entries(PLACES)) print(place, latitude);
 
 // ---- the 3D viewer, see docs/object-files.md ----
 

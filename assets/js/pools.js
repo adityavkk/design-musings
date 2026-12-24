@@ -31,22 +31,31 @@ void main() {
   colour = vec4(ink * a, a);
 }`;
 
-export function pools(canvas) {
+// `again` is called when the browser has taken the graphics card away and given it back.
+export function pools(canvas, again) {
   const gl = canvas.getContext('webgl2', { antialias: false });
   if (!gl) return () => {};
-  const program = gl.createProgram(), data = new Float32Array(4 * LAMPS), tilts = new Float32Array(LAMPS);
-  for (const [kind, text] of [[gl.VERTEX_SHADER, page], [gl.FRAGMENT_SHADER, light]]) {
-    const shader = gl.createShader(kind);
-    gl.shaderSource(shader, text);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
+  const data = new Float32Array(4 * LAMPS), tilts = new Float32Array(LAMPS);
+  let program;
+  function begin() {
+    program = gl.createProgram();
+    for (const [kind, text] of [[gl.VERTEX_SHADER, page], [gl.FRAGMENT_SHADER, light]]) {
+      const shader = gl.createShader(kind);
+      gl.shaderSource(shader, text);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    gl.useProgram(program);
+    gl.bindVertexArray(gl.createVertexArray());
   }
-  gl.linkProgram(program);
-  gl.useProgram(program);
-  gl.bindVertexArray(gl.createVertexArray());
+  begin();
+  canvas.addEventListener('webglcontextlost', e => e.preventDefault());
+  canvas.addEventListener('webglcontextrestored', () => { begin(); again(); });
   const spot = name => gl.getUniformLocation(program, name);
   // lamps: [x, y, height, brightness, tilt] in css pixels; ink as [r, g, b] from 0 to 255
   return (lamps, { width, height, px, ink, weight, strength }) => {
+    if (gl.isContextLost()) return;
     const lit = lamps.filter(l => l[3] > 0.01).slice(0, LAMPS), w = Math.round(width * px), h = Math.round(height * px);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h);

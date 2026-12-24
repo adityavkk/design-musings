@@ -4,6 +4,10 @@ Fifteen small lamps for a 3D printer, lit by a battery tea light. Each starts fr
 
 They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang's printed lanterns. The [credits](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#credits) name many more makers. The set grew out of [twelve studies](studies).
 
+![All the lamps on one table in the dark, lit](img/family-lit.webp)
+
+This is a computer picture. It is made from the print files by [`tools/picture.py`](../../tools/picture.py), which needs Blender.
+
 | Lamp | What it does | Height | White | Black | Time |
 | --- | --- | --- | --- | --- | --- |
 | [Four Moons](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#ariake) 有明 | A white lamp in a black sleeve with four moons cut into it, one for each side. | 84 mm | 18 g | 27 g | 5 hours |
@@ -27,8 +31,8 @@ They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang
 - White and black PLA, 0.4 mm nozzle, 0.2 mm layers, 0.42 mm line width, a 2 mm brim and no supports.
 - The STL files are in [`3d-models/`](3d-models), one folder per lamp. Files starting with `bed` pack a lamp's parts onto as few plates as possible, white and black separately, and each part is also saved on its own, the right way up for printing. Units are millimetres.
 - Glowing walls are 0.84 mm (two lines). Use the Arachne wall generator, which widens the two lines slightly on leaning walls, whereas Classic fills the gap with a thin extra line that would probably show when lit. Slow outer walls, around 30 mm/s, glow more evenly.
-- Use a battery tea light up to 39 mm wide. Never use a candle, as PLA softens around 55 °C and can burn. Pick one with a screw-down battery door and keep it away from small children, since swallowed button batteries are dangerous.
-- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, and PrusaSlicer slices every bed without repairs. Grams and hours in the table are its estimates at 15% infill. It warns about weak spots in some lamps, mostly roofs and tops that close in mid-air, but raises no warnings on Four Moons, Plum Year, Two Blinds, Pocket Lantern, Evening Shower, Warm Table and Spinning Top, so start with one of those.
+- Use a battery tea light up to 39 mm wide and 42 mm tall, flame included. Never use a candle, as PLA softens around 55 °C and can burn. Pick one with a screw-down battery door and keep it away from small children, since swallowed button batteries are dangerous.
+- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, and PrusaSlicer slices every bed without repairs. Grams and hours in the table are its estimates at 15% infill. It raises no warnings on Four Moons, Plum Year, Two Blinds, Pocket Lantern, Evening Shower, Warm Table and Spinning Top, so start with one of those. It does warn about the rest: some have parts that barely hold on to the bed, others have roofs and tops that close in mid-air.
 
 ## Lamp by lamp
 
@@ -98,7 +102,7 @@ Files: [`3d-models/yukimi`](3d-models/yukimi). The snow is the slowest part and 
 
 ### Pocket Lantern
 
-Files: [`3d-models/odawara`](3d-models/odawara). Align the seams of all the white rings and file them flat, since the rings slide inside one another with tight clearance. The lid is the heaviest part at 11.5 g. Nothing bridges, and slopes stay under 48 degrees. How well the rings grip depends heavily on printer tolerances. If the gaps come out 0.1 mm too tight, the extended lantern ends up 6 mm shorter. If they come out much looser than planned, it will sink shut.
+Files: [`3d-models/odawara`](3d-models/odawara). Align the seams of all the white rings and file them flat, since the rings slide inside one another with tight clearance. The lid is the heaviest part at 11.5 g. Nothing bridges, and slopes stay under 48 degrees. How well the rings grip depends on how accurate your printer is. If the gaps come out 0.1 mm too tight, the extended lantern ends up 6 mm shorter. If they come out much looser than planned, it will sink shut.
 
 1. Stand the middle ring on its skirt. Drop an inner ring, an outer ring and a rim over it, with the narrow ends up and the flat face of the rim up.
 2. Add the other three the other way round, the rim first.
@@ -145,7 +149,7 @@ Files: [`3d-models/kotatsu`](3d-models/kotatsu). The quilt prints upright on its
 
 ### Goldfish
 
-Files: [`3d-models/kingyo`](3d-models/kingyo). The rim prints upside down, 54 mm tall, and is the slow part. Give its thin leaves at least ten seconds of cooling per layer. Run the bowl’s seam straight up one side as the back. Slopes stay around 52 degrees at most, with no bridges.
+Files: [`3d-models/kingyo`](3d-models/kingyo). The bowl takes longest. The rim prints upside down, 54 mm tall. Give its thin leaves at least ten seconds of cooling per layer. Run the bowl’s seam straight up one side as the back. Slopes stay around 52 degrees at most, with no bridges.
 
 1. Stand the light in the ring on the floor of the bowl, with its switch over the hole.
 2. Lower the rim onto the bowl, fish first. It needs no glue.
@@ -153,7 +157,7 @@ Files: [`3d-models/kingyo`](3d-models/kingyo). The rim prints upside down, 54 mm
 
 ### Spinning Top
 
-Files: [`3d-models/koma`](3d-models/koma). Print the white body with a brim and full infill. It is the slowest part, and its heavy rim provides the inertia to keep the top spinning. Align the seams of both the body and the lid in straight lines so you can glue them on opposite sides. The underside of the body leans to 55 degrees, and no bridge exceeds 1.5 mm.
+Files: [`3d-models/koma`](3d-models/koma). Print the white body with a brim and full infill. It is the slowest part, and its heavy rim is what keeps the top spinning. Run the seam straight up one side of the body, and do the same on the lid, so you can glue the two together with their seams on opposite sides. The underside of the body leans to 55 degrees, and no bridge exceeds 1.5 mm.
 
 1. Rub the tip of the black point smooth with fine sandpaper. Glue the lid onto the white body, with its seam opposite the seam of the body.
 2. Switch the light on and stand it on the flat side of the point. If it is narrower than 39 mm, wrap a strip of paper round it so it sits centred, otherwise the top will wobble.
@@ -182,6 +186,7 @@ uv run build.py --check         look for problems, write nothing
 uv run python -m lampkit.preview ariake ariake.png    a quick picture from six sides
 uv run pytest -n auto           all checks
 uv run python -m lampkit.slicer    slice every bed with PrusaSlicer, for the hours, grams and warnings
+uv run python ../../tools/rings.py .    write the line drawings again
 uv run page.py                  write index.html and this README again
 ```
 

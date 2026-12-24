@@ -9,7 +9,7 @@ const table = document.createElement('canvas');
 table.className = 'table';
 table.setAttribute('aria-hidden', 'true');
 canvas.before(table);
-const pour = pools(table);
+const pour = pools(table, () => wake());
 const ctx = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
 const cells = [], sparks = [];
 let threads = [], ink, W = 0, H = 0, time = 0, last = 0, frame = 0, seen = false, raised = null, walker = null, next = 2;

@@ -12,7 +12,7 @@ steps = [
   "To reach the switch again, hold the black point and turn the body back.",
 ]
 print = """
-Print the white body with a brim and full infill. It is the slowest part, and its heavy rim provides the inertia to keep the top spinning. Align the seams of both the body and the lid in straight lines so you can glue them on opposite sides. The underside of the body leans to 55 degrees, and no bridge exceeds 1.5 mm.
+Print the white body with a brim and full infill. It is the slowest part, and its heavy rim is what keeps the top spinning. Run the seam straight up one side of the body, and do the same on the lid, so you can glue the two together with their seams on opposite sides. The underside of the body leans to 55 degrees, and no bridge exceeds 1.5 mm.
 """
 alt = "A white lantern shaped like a spinning top, with a black pointed lid full of small round holes in spirals, a thin fluted stem, and a black tip that stands in a small round foot."
 pitch = 34

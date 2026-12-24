@@ -4,6 +4,10 @@ Small objects I design for a 3D printer, plus lamps I like. Mostly lamps so far.
 
 The live site is at [adityavkk.github.io/design-musings](https://adityavkk.github.io/design-musings/). You can light the lamps, inspect the 3D models, take them apart, step through their print layers, or switch off the lights for the whole site.
 
+![Small printed lamps standing together in the dark, all of them lit](lamps/japanese-lanterns/img/family-lit.webp)
+
+This is a computer picture made from the print files. Nobody has printed the lamps yet.
+
 ## What is here
 
 | Folder | What it holds |
@@ -12,7 +16,7 @@ The live site is at [adityavkk.github.io/design-musings](https://adityavkk.githu
 | [`lamps/japanese-lanterns/`](lamps/japanese-lanterns) | Small 3D-printable lanterns in the style of paper lamps. The print files live in [`3d-models/`](lamps/japanese-lanterns/3d-models), alongside the script that generates them. |
 | [`sundial/`](sundial) | A pocket sundial calculated for one latitude, with print files for eight cities and the script that makes one for yours. |
 | [`assets/`](assets) | Styles, fonts and drawing code for the site. |
-| [`tools/`](tools) | Small scripts that prepare the drawings. |
+| [`tools/`](tools) | Small scripts that prepare the drawings and take the computer pictures. |
 | [`docs/`](docs) | [How the object files are structured](docs/object-files.md). |
 
 ## How the site works

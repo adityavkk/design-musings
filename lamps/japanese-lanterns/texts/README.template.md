@@ -4,6 +4,10 @@
 
 They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang's printed lanterns. The [credits]({site}#credits) name many more makers. The set grew out of [twelve studies](studies).
 
+![All the lamps on one table in the dark, lit](img/family-lit.webp)
+
+This is a computer picture. It is made from the print files by [`tools/picture.py`](../../tools/picture.py), which needs Blender.
+
 | Lamp | What it does | Height | White | Black | Time |
 | --- | --- | --- | --- | --- | --- |
 {rows}
@@ -13,8 +17,8 @@ They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang
 - White and black PLA, 0.4 mm nozzle, 0.2 mm layers, 0.42 mm line width, a 2 mm brim and no supports.
 - The STL files are in [`3d-models/`](3d-models), one folder per lamp. Files starting with `bed` pack a lamp's parts onto as few plates as possible, white and black separately, and each part is also saved on its own, the right way up for printing. Units are millimetres.
 - Glowing walls are 0.84 mm (two lines). Use the Arachne wall generator, which widens the two lines slightly on leaning walls, whereas Classic fills the gap with a thin extra line that would probably show when lit. Slow outer walls, around 30 mm/s, glow more evenly.
-- Use a battery tea light up to 39 mm wide. Never use a candle, as PLA softens around 55 °C and can burn. Pick one with a screw-down battery door and keep it away from small children, since swallowed button batteries are dangerous.
-- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, and PrusaSlicer slices every bed without repairs. Grams and hours in the table are its estimates at 15% infill. It warns about weak spots in some lamps, mostly roofs and tops that close in mid-air, but raises no warnings on {easy}, so start with one of those.
+- Use a battery tea light up to 39 mm wide and 42 mm tall, flame included. Never use a candle, as PLA softens around 55 °C and can burn. Pick one with a screw-down battery door and keep it away from small children, since swallowed button batteries are dangerous.
+- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, and PrusaSlicer slices every bed without repairs. Grams and hours in the table are its estimates at 15% infill. It raises no warnings on {easy}, so start with one of those. It does warn about the rest: some have parts that barely hold on to the bed, others have roofs and tops that close in mid-air.
 
 ## Lamp by lamp
 
@@ -31,6 +35,7 @@ uv run build.py --check         look for problems, write nothing
 uv run python -m lampkit.preview ariake ariake.png    a quick picture from six sides
 uv run pytest -n auto           all checks
 uv run python -m lampkit.slicer    slice every bed with PrusaSlicer, for the hours, grams and warnings
+uv run python ../../tools/rings.py .    write the line drawings again
 uv run page.py                  write index.html and this README again
 ```
 
