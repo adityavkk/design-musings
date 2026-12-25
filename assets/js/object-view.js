@@ -12,7 +12,7 @@
 // Events
 //   ready      detail: the description
 //   view       detail: { turn, pitch, zoom }, while a reader moves the object
-//   part       detail: the name of the part under the pointer or chosen with Enter, or null
+//   part       detail: the name of the part under the pointer or chosen with Enter, or null; clear() lets go of it
 import { read, pose, eye, fit, joints, rails, clamp, mix } from './view/scene.js';
 import { Engraver } from './view/engraver.js';
 
@@ -217,7 +217,7 @@ class ObjectView extends HTMLElement {
     };
     canvas.addEventListener('pointerup', release);
     canvas.addEventListener('pointercancel', release);
-    canvas.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !hands.size) { this.#finger = null; this.#name(null); } });
+    canvas.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !hands.size) this.clear(); });
 
     // A wheel scrolls the page. Only a pinch, or the wheel with ctrl held, comes closer.
     canvas.addEventListener('wheel', e => {
@@ -277,6 +277,11 @@ class ObjectView extends HTMLElement {
     this.#named = part;
     this.dispatchEvent(new CustomEvent('part', { detail: part }));
     this.#wake();
+  }
+  // Forgets the part that was chosen last.
+  clear() {
+    this.#finger = null;
+    this.#name(null);
   }
   async #point(e) {
     if (!this.#object || !this.#engraver?.size) return;

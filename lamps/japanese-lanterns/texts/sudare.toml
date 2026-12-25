@@ -1,9 +1,14 @@
-line = "Two crossed reed blinds over a white tube. A slight twist sends three pools of light climbing the sides."
+line = "Two crossed reed blinds. Twist one and three pools of light climb."
 story = """
 Two sleeves of black reeds, one inside the other, lean in opposite directions round a white tube. Light gets out only where the gaps line up, which makes three pools, one above the other. The pools drift as you walk past and climb when you twist the outer blind. Turn it by a single reed (3 mm) and each pool sits where the next one was.
 
 The pattern borrows from sudare, summer blinds of split bamboo or reeds hung across Japanese doorways to let breezes in while blocking the view from a bright street. Around the year 1000, Sei Shonagon rolled one up so her empress could see the snow.
 """
+brief = [
+  "Stand the light in the stand, with its switch over the hole.",
+  "Put the outer blind over the inner one.",
+  "Slide the white tube down the middle and press it in.",
+]
 steps = [
   "Lower the tea light into the stand, with its switch over the hole in the foot.",
   "Put the outer blind over the inner one. Its ring rests on top.",

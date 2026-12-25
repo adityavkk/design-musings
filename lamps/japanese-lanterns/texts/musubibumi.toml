@@ -1,9 +1,15 @@
-line = "A letter tied in a knot. Push its loose end in and the star on its front is complete."
+line = "A knotted letter. Push its loose end in to finish the star."
 story = """
 Some Japanese letters used to be folded into a narrow strip and tied in a knot, with a line of ink drawn over the fastening. At first <a href="https://kotobank.jp/word/%E7%B5%90%E7%8A%B6">only love letters</a> were sent like that, and later formal ones were too.
 
 If you knot a strip of paper and press it flat, you get a regular pentagon. Fold the end over once more and hold it up to the light, and <a href="https://makezine.com/article/science/math-monday-paper-knot-pentagons">a five-pointed star</a> shows where the layers overlap. The inside of this lamp’s front has the same overlapping layers, except for the last one. By day it is a plain white knot. With the light on, the last line of the star stops a good third of the way across, and pushing the loose end in takes it to the other corner.
 """
+brief = [
+  "Glue the letter onto the holder, open back first, with the gap of the holder at the top.",
+  "Glue the ink stroke onto the loose end, on the side with the tail.",
+  "Slide the loose end in from the left, behind the front, with its tail pointing back.",
+  "Switch the light on and lay it in the holder, with the flame to the front.",
+]
 steps = [
   "Lay the black holder on the table with its trough facing up, put a little glue along the edge of its flat plate and lower the letter over it, open back first, so that the two end up flush. The gap in the holder belongs at the top of the letter.",
   "Put a drop of glue in the pocket of the ink stroke and press it onto the loose end, on the side with the tail.",

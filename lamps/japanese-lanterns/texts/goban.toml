@@ -1,9 +1,16 @@
-line = "A go board with 81 stars. A white stone turns one into a small moon, and a black one puts it out."
+line = "A go board with 81 stars. A black stone puts one out."
 story = """
 A traditional go board is a thick block of wood with feet. The feet are <a href="https://ja.wikipedia.org/wiki/%E7%A2%81%E7%9B%A4">carved like the fruit of the gardenia</a>, whose Japanese name sounds like “no mouth”, as a hint to onlookers to keep quiet. There is also a hollow on the underside, and the story goes that it was for the heads of those who didn’t. Here it holds the tea light.
 
 This is the size with nine lines each way, which people use for <a href="https://en.wikipedia.org/wiki/Go_(game)">quick games</a>. There is a hole in the black top wherever two lines cross, so with the light on, the empty board is a sky of 81 stars. A black stone puts its star out and a white one glows all over, like a small moon. For that to work, the holes under the six white stones are wider than the others and go right through to the light. The stones on this board are in the middle of a fight. Five white ones have a single star left beside them, and if Black takes that too, they come off the board.
 """
+brief = [
+  "Glue the black plate onto the block, with the wide holes on top of each other.",
+  "Switch the light on and stand it in the base.",
+  "Lower the block over the base.",
+  "Lay the white stones on the wide holes.",
+  "The stones are small enough to swallow. Keep them away from small children.",
+]
 steps = [
   "Glue the black plate onto the block with a few drops along the edge, setting its six wide holes over the ones in the block. Push both against a book so that their sides line up.",
   "Switch the light on and set it in the bowl between the feet.",

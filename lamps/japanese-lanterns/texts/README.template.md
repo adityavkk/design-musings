@@ -2,7 +2,7 @@
 
 {count} small lamps for a 3D printer, lit by a battery tea light. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll, and each has a part that moves. You can turn them, take them apart and look at their layers at [adityavkk.github.io/design-musings/lamps/japanese-lanterns]({site}).
 
-They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang's printed lanterns. The [credits]({site}#credits) name many more makers. The set grew out of [twelve paper lanterns](studies).
+They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang's printed lanterns. The [credits](credits) name many more makers. The set grew out of [twelve paper lanterns](studies).
 
 ![All the lamps on one table in the dark, lit](img/family-lit.webp)
 
@@ -26,7 +26,7 @@ This is a computer picture. It is made from the print files by [`tools/picture.p
 
 ## Change them
 
-Each lamp is a short Python file in [`designs/`](designs) with its dimensions at the top, paired with a text file in [`texts/`](texts). You will need [uv](https://docs.astral.sh/uv/).
+Each lamp is a short Python file in [`designs/`](designs) with its dimensions at the top, paired with a text file in [`texts/`](texts). The pages show the short steps (`brief`), and the long ones (`steps`) are here. You will need [uv](https://docs.astral.sh/uv/).
 
 ```
 uv run build.py                 draw all lamps, check them and write their files
@@ -36,7 +36,7 @@ uv run python -m lampkit.preview ariake ariake.png    a quick picture from six s
 uv run pytest -n auto           all checks
 uv run python -m lampkit.slicer    slice every bed with PrusaSlicer, for the hours, grams and warnings
 uv run python ../../tools/rings.py .    write the line drawings again
-uv run page.py                  write index.html and this README again
+uv run page.py                  write the pages and their README files again
 ```
 
 `lampkit/` holds what the lamps share: shapes, the room a tea light needs, the checks and the file formats. The files in `web/` are described in [docs/object-files.md](../../docs/object-files.md).

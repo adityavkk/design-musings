@@ -2,6 +2,11 @@ line = "A school bell with a light where the clapper would be."
 story = """
 Its Japanese name, shinrei, is also the word for <a href="https://kotobank.jp/word/%E6%8C%AF%E9%88%B4">ringing a bell by hand</a> at the start and end of a lesson. This one makes no sound. Pick it up by the handle and the light stays behind on the table.
 """
+brief = [
+  "Glue the handle onto the bell and let it dry for an hour.",
+  "Switch the light on and stand it in the dish.",
+  "Lower the bell over the light.",
+]
 steps = [
   "Spread a little glue in the ring-shaped groove under the handle and push the upper edge of the bell into it until it sits level all round. Let it dry for an hour, because from then on you pick the lamp up by this joint.",
   "Switch the light on and stand it in the ring of the black dish.",

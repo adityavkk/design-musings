@@ -1,9 +1,15 @@
-line = "A low table with a quilt, and a cat underneath that shows up when the light is on."
+line = "A low table with a quilt. The light shows the cat underneath."
 story = """
 A kotatsu is a low table with a heater underneath and a quilt draped between frame and table top. In winter families sit round it eating mandarins and watching television, and anyone who refuses to leave is <a href="https://www.nippon.com/en/articles/-/19454">compared to a snail</a>. A well-known children’s song puts a cat curled up inside one.
 
 So there is a cat under this quilt too. With the light off you only see the end of its tail, poking out from under the hem. Switch it on and the rest of the cat shows up on the quilt as a shadow that stops where the real tail begins. The table top lifts off by its mandarin. Under the quilt you find the cat itself, curled round the tea light.
 """
+brief = [
+  "Glue the mandarin onto the table top.",
+  "Switch the light on and stand it in the ring of the cat.",
+  "Lower the quilt over both, with the tail through the small arch.",
+  "Lay the table top on the quilt.",
+]
 steps = [
   "Glue the mandarin into its seat in the table top, with the star facing up.",
   "Switch the light on and stand it in the ring of the cat’s body.",
@@ -18,3 +24,4 @@ Nothing fastens the parts together, so don’t lift the lamp by its quilt or the
 alt = "A small lamp in the shape of a low black table with a white quilt that spreads over the floor. A white mandarin lies on top, and the end of a black cat’s tail comes out from under the hem."
 turn = 10
 seconds = [1.6, 2.4]
+trick = 1

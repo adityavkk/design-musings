@@ -4,6 +4,11 @@ Yasunari Kawabata’s novel Snow Country opens with a train coming out of a long
 
 The tunnel in the book <a href="https://ja.wikipedia.org/wiki/%E9%9B%AA%E5%9B%BD_(%E5%B0%8F%E8%AA%AC)">is a real one</a>. It opened in 1931 under Mount Tanigawa and was still new when the story came out.
 """
+brief = [
+  "Glue the two halves of the mountain together and let them dry on a flat table.",
+  "Switch the light on and set it in the train.",
+  "Slide the train in until it stops.",
+]
 steps = [
   "Put a little glue round the neck of the black half and under the lip of its floor. Slide the white half over it until the two floors meet, and let it dry standing on a flat table.",
   "Switch the light on and set it in the ring between the two ends of the train.",

@@ -1,9 +1,17 @@
-line = "A weather doll that only gets its eyes once the sun has come out."
+line = "A weather doll. It gets its eyes when the sun comes out."
 story = """
 In Japan, children hang a small paper doll called a teru teru bozu under the eaves to wish for sunny weather. If the sky clears, you draw its eyes in ink or pour sake over its head. A 1921 song promises it a golden bell, then threatens in the third verse to snip its head off.
 
 Here the eyes start out as two black beads parked on the ends of the neck cord, ready to press into the face once the sun shows up. Viewed from straight above, the round head and pleated skirt form a sun.
 """
+brief = [
+  "Glue the loop into the top of the head.",
+  "Push the cord round the neck from the front.",
+  "Press the two eyes onto the ends of the cord.",
+  "Stand the light in the foot, with its switch over the hole.",
+  "Lower the doll over the light.",
+  "The eyes are small enough to swallow. Keep them away from small children.",
+]
 steps = [
   "Press the loop into the slot on top of the head with a drop of glue.",
   "Hold the cord in front of the neck, flex the ring open slightly and push it on until it closes at the back.",

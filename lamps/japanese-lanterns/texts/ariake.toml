@@ -1,9 +1,15 @@
-line = "A white lamp in a black sleeve with four moons cut into it, one for each side."
+line = "A white lamp in a black sleeve with four moons cut into it."
 story = """
 In the evening the lamp sits on top of its open black sleeve, and at night you drop the sleeve over it, so that light escapes only through the moons. Turn the one you want towards the bed: full, gibbous, half or crescent. Flip the sleeve upside down and the phases wax instead of waning.
 
 The idea comes from the ariake andon, a Japanese bedside lamp that burned through the night the same way (the Edo-Tokyo Museum has <a href="https://museumcollection.tokyo/en/works/6558873">a 19th-century example</a>). Its name is said to refer to the ariake moon, still visible at daybreak.
 """
+brief = [
+  "Glue the two halves of the cover together so that the moons line up.",
+  "Stand the light in the foot, with its switch over the hole.",
+  "Lower the paper box over the light and give it an eighth of a turn.",
+  "Slide the cover over the box, or set the lamp on top of it.",
+]
 steps = [
   "Press the two halves of the cover together so the moons line up, with a drop of glue in each corner.",
   "Set the light in the foot, with its switch over the hole underneath.",

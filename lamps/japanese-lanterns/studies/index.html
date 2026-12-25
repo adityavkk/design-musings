@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twelve paper lanterns, design musings</title>
-<meta name="description" content="Twelve small paper lanterns for a 3D printer, from a drum to a flying saucer, with 3D models you can turn and take apart, plus print files.">
+<title>Twelve lanterns, design musings</title>
+<meta name="description" content="Twelve lanterns to print, with 3D models and print files.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Twelve paper lanterns">
-<meta property="og:description" content="Twelve small paper lanterns for a 3D printer, from a drum to a flying saucer, with 3D models you can turn and take apart, plus print files.">
+<meta property="og:title" content="Twelve lanterns">
+<meta property="og:description" content="Twelve lanterns to print, with 3D models and print files.">
 <meta property="og:url" content="https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/">
 <meta property="og:image" content="https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/img/twelve-share-lit.jpg">
 <meta property="og:image:alt" content="Small printed lamps standing together in the dark, all of them lit.">
@@ -17,164 +17,133 @@
 <link rel="preload" href="../../../assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
 <script>try { const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t } catch {}</script>
 <link rel="stylesheet" href="../../../assets/site.css">
-<noscript><style>.bench, .shelf canvas, .needs-script { display: none }</style></noscript>
+<noscript><style>.bench, .shelf canvas { display: none }</style></noscript>
 </head>
 <body>
-<a class="skip" href="#drum">Skip to the lamps</a>
 <header class="masthead">
   <a class="name" href="https://adityavkk.github.io/">Aditya</a>
   <a class="here" href="../../../">Design musings</a>
-  <a class="here" href="../../">Lamps</a>
-  <a class="here" href="../">Japanese lanterns</a>
+  <a class="here" href="../../../lamps/">Lamps</a>
+  <a class="here back" href="#all">Twelve lanterns</a>
   <button class="lights word" type="button" hidden>Lights off</button>
 </header>
-<main>
-  <div class="frame top">
-    <h1 class="title">Twelve paper lanterns</h1>
-    <p class="deck">This is the set I started with, and these are the plainest lamps here, thin white shades over one tea light each. One takes off, one turns at the waist, and three hide something until the light goes on.</p>
-    <p class="aside">Inspired by Japanese paper lanterns, Isamu Noguchi’s Akari lamps and Annie Tang’s printed lanterns. The <a href="../#credits">credits</a> name many more.</p>
-  </div>
-  <ul class="shelf row wide" data-rings="rings.json" style="--wide: 6; --middling: 6">
-    <li><a data-key="drum" data-turn="24" href="#drum"><canvas aria-hidden="true"></canvas><span class="name">Drum</span></a></li>
-    <li><a data-key="pear" data-turn="16" href="#pear"><canvas aria-hidden="true"></canvas><span class="name">Leaning Pear</span></a></li>
-    <li><a data-key="gourd" data-turn="24" href="#gourd"><canvas aria-hidden="true"></canvas><span class="name">Double Gourd</span></a></li>
-    <li><a data-key="saucer" data-turn="24" href="#saucer"><canvas aria-hidden="true"></canvas><span class="name">Flying Saucer</span></a></li>
-    <li><a data-key="pebble" data-turn="16" href="#pebble"><canvas aria-hidden="true"></canvas><span class="name">Pebble</span></a></li>
-    <li><a data-key="stack" data-turn="24" href="#stack"><canvas aria-hidden="true"></canvas><span class="name">Triple Stack</span></a></li>
-    <li><a data-key="egg" data-turn="24" href="#egg"><canvas aria-hidden="true"></canvas><span class="name">Tall Egg</span></a></li>
-    <li><a data-key="dome" data-turn="24" href="#dome"><canvas aria-hidden="true"></canvas><span class="name">Pleated Dome</span></a></li>
-    <li><a data-key="orchard" data-turn="26" href="#orchard"><canvas aria-hidden="true"></canvas><span class="name">Orchard</span></a></li>
-    <li><a data-key="handbell" data-turn="24" href="#handbell"><canvas aria-hidden="true"></canvas><span class="name">Handbell</span></a></li>
-    <li><a data-key="square" data-turn="24" href="#square"><canvas aria-hidden="true"></canvas><span class="name">Square Lantern</span></a></li>
-    <li><a data-key="waist" data-turn="75" href="#waist"><canvas aria-hidden="true"></canvas><span class="name">Soft Waist</span></a></li>
-  </ul>
-  <figure class="photo wide">
-    <div role="img" aria-label="On one table: Leaning Pear, Drum, Triple Stack, Pleated Dome, Square Lantern, Double Gourd, Handbell, Flying Saucer, Tall Egg, Pebble, Orchard and Soft Waist.">
-      <picture class="day">
-        <source media="(width < 40em)" srcset="../img/twelve-tall-day.webp" width="1000" height="1100">
-        <img src="../img/twelve-day.webp" width="2400" height="920" loading="lazy" alt="">
-      </picture>
-      <picture class="lit">
-        <source media="(width < 40em)" srcset="../img/twelve-tall-lit.webp" width="1000" height="1100">
-        <img src="../img/twelve-lit.webp" width="2400" height="920" loading="lazy" alt="">
-      </picture>
+<main class="lanterns">
+  <section class="gallery" id="all">
+    <h1 class="title wide">Twelve lanterns</h1>
+    <ul class="shelf row wide" data-rings="rings.json" style="--wide: 6; --middling: 6">
+      <li><a data-key="drum" data-turn="24" href="#drum"><canvas aria-hidden="true"></canvas><span class="name">Drum</span></a></li>
+      <li><a data-key="pear" data-turn="16" href="#pear"><canvas aria-hidden="true"></canvas><span class="name">Leaning Pear</span></a></li>
+      <li><a data-key="gourd" data-turn="24" href="#gourd"><canvas aria-hidden="true"></canvas><span class="name">Double Gourd</span></a></li>
+      <li><a data-key="saucer" data-turn="24" href="#saucer"><canvas aria-hidden="true"></canvas><span class="name">Flying Saucer</span></a></li>
+      <li><a data-key="pebble" data-turn="16" href="#pebble"><canvas aria-hidden="true"></canvas><span class="name">Pebble</span></a></li>
+      <li><a data-key="stack" data-turn="24" href="#stack"><canvas aria-hidden="true"></canvas><span class="name">Triple Stack</span></a></li>
+      <li><a data-key="egg" data-turn="24" href="#egg"><canvas aria-hidden="true"></canvas><span class="name">Tall Egg</span></a></li>
+      <li><a data-key="dome" data-turn="24" href="#dome"><canvas aria-hidden="true"></canvas><span class="name">Pleated Dome</span></a></li>
+      <li><a data-key="orchard" data-turn="26" href="#orchard"><canvas aria-hidden="true"></canvas><span class="name">Orchard</span></a></li>
+      <li><a data-key="handbell" data-turn="24" href="#handbell"><canvas aria-hidden="true"></canvas><span class="name">Handbell</span></a></li>
+      <li><a data-key="square" data-turn="24" href="#square"><canvas aria-hidden="true"></canvas><span class="name">Square Lantern</span></a></li>
+      <li><a data-key="waist" data-turn="75" href="#waist"><canvas aria-hidden="true"></canvas><span class="name">Soft Waist</span></a></li>
+    </ul>
+    <div class="frame">
+      <p id="print">Print in white and black PLA with 0.2&nbsp;mm layers, a 2&nbsp;mm brim and no supports. White and black parts are on separate beds. Light them with a battery tea light up to 39&nbsp;mm wide and 42&nbsp;mm tall, never a candle. Nobody has printed these yet.</p>
+      <p class="aside" id="credits">Inspired by Japanese paper lanterns, Isamu Noguchi’s Akari lamps and Annie Tang’s printed lanterns. <a href="../credits/">Credits</a></p>
     </div>
-    <figcaption>A computer picture of all twelve, made from the print files. <button class="lights word" type="button" hidden>Lights off</button></figcaption>
-  </figure>
+  </section>
   <section class="piece wide" id="drum">
     <header>
       <h2>Drum <span lang="ja">箱提灯</span></h2>
-      <p class="line">A paper drum between two flat black caps, with a hoop to carry it by.</p>
+      <p class="line">A paper drum with a hoop to carry it by.</p>
     </header>
     <div class="bench" role="group" aria-label="Drum" data-key="drum" data-src="web/drum.json" data-pitch="18">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
       <div class="words">
         <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
         <button class="word" type="button" data-pull="move 0" data-word="Fold the hoop down" aria-pressed="false">Fold the hoop down</button>
-        <button class="word" type="button" data-pull="move 1" data-word="Twist it loose" aria-pressed="false">Twist it loose</button>
         <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
         <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
       </div>
-      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Fold the hoop down">
+      <input class="thread" type="range" min="0" max="1000" value="0">
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>The old <a href="https://kotobank.jp/word/%E7%AE%B1%E6%8F%90%E7%81%AF">box lantern</a> is a paper cylinder between two flat round caps. Fold it and all the paper disappears into the caps, so you are left holding a box.</p>
-      <p>My paper is plastic and doesn’t fold, but the handle does. The hoop is half of the upper rim, so when you lay it down the rim is whole again.</p>
-      <p class="small num">108&nbsp;mm tall, 68&nbsp;mm wide. 17&nbsp;g of white, 23&nbsp;g of black and about 4 hours of printing.</p>
+      <p class="num">108&nbsp;mm tall, 4 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/drum/bed-white.stl" download="drum-white.stl">white</a>, <a href="3d-models/drum/bed-black.stl" download="drum-black.stl">black</a>&nbsp;(100%&nbsp;infill)</p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Put a thin line of glue into the round groove under the cap and press the upper edge of the paper into it. Turn the seam of the paper to the side where the rim is whole.</li>
-          <li>Pull the ends of the hoop about 2&nbsp;mm outwards and let its two pins click into the holes in the rim. The small flat for your fingernail, in the middle of the hoop, faces the side where the rim is missing. This joint gets no glue.</li>
-          <li>Switch the light on and stand it in the foot, with its switch over the hole.</li>
-          <li>Lower the paper over the light and turn it until it drops. A sixth of a turn more locks it, and then you can carry the lamp by its hoop.</li>
-          <li>The switch can be reached through the hole in the foot. For a new battery, turn the paper back by a sixth and lift it off.</li>
+          <li>Glue the paper into the groove under the cap.</li>
+          <li>Click the hoop into the holes in the rim, without glue.</li>
+          <li>Stand the light in the foot, with its switch over the hole.</li>
+          <li>Lower the paper over the light and turn it until it locks.</li>
         </ol>
       </details>
-      <details>
-        <summary class="word">Print it yourself</summary>
-        <p>The paper takes the longest. It is 69&nbsp;mm tall, two printed lines thick and close to upright all the way. Let its seam run up one of the eight faint lines on the inside. The cap and the foot print as they stand in the lamp, and the steepest slopes are 45 degrees, under the three tabs of the foot. The longest bridge is 1&nbsp;mm, at the top of the two holes for the hoop. The hoop lies flat and is only 2.4&nbsp;mm wide, so print the black bed with a brim and full infill.</p>
-        <p>Two files print the whole lamp: <a href="3d-models/drum/bed-white.stl" download>the white bed</a> (5.1&nbsp;MB) and <a href="3d-models/drum/bed-black.stl" download>the black bed</a> (0.8&nbsp;MB).</p>
-        <p class="small">Or part by part: <a href="3d-models/drum/shade.stl" download>paper drum</a>, <a href="3d-models/drum/foot.stl" download>foot</a>, <a href="3d-models/drum/cap.stl" download>cap</a> and <a href="3d-models/drum/hoop.stl" download>hoop</a>.</p>
-      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md#drum">Print notes</a></p>
+      <p class="next"><a href="#pear">Next: Leaning Pear</a></p>
     </div>
   </section>
   <section class="piece wide" id="pear">
     <header>
       <h2>Leaning Pear <span lang="ja">洋梨</span></h2>
-      <p class="line">A pear that stands a little crooked, whichever way you turn it.</p>
+      <p class="line">A crooked pear. Turn it and it leans the other way.</p>
     </header>
     <div class="bench" role="group" aria-label="Leaning Pear" data-key="pear" data-src="web/pear.json" data-turn="16">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
       <div class="words">
         <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
         <button class="word" type="button" data-pull="move 0" data-word="Turn it round" aria-pressed="false">Turn it round</button>
-        <button class="word" type="button" data-pull="move 1" data-word="Lift it off its light" aria-pressed="false">Lift it off its light</button>
         <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
         <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
       </div>
-      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Turn it round">
+      <input class="thread" type="range" min="0" max="1000" value="0">
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>This pear leans by 13 degrees. Its foot is round and the pear isn’t fixed to it, so you can turn it to lean the other way, towards the wall or away from its neighbour on the shelf.</p>
-      <p class="small num">111&nbsp;mm tall, 70&nbsp;mm wide. 14&nbsp;g of white, 6&nbsp;g of black and about 3 hours of printing.</p>
+      <p class="num">111&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/pear/bed-white.stl" download="pear-white.stl">white</a>, <a href="3d-models/pear/bed-black.stl" download="pear-black.stl">black</a></p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Put a drop of glue into the square hole in the cap and push the stalk in.</li>
-          <li>Run a little glue round the groove under the cap and press the cap onto the rim of the pear. Before the glue sets, turn it so that the stalk leans the same way as the pear.</li>
-          <li>Switch the light on and stand it in the ring of the foot, with its switch over the hole.</li>
-          <li>Lower the pear over the light until it rests on the foot. Nothing holds it there, so you can turn it at any time.</li>
-          <li>Lift the pear off, and you can reach the switch from below, through the hole in the foot. For a new battery, take the light out.</li>
+          <li>Glue the stalk into the cap.</li>
+          <li>Glue the cap onto the pear, with the stalk leaning the same way.</li>
+          <li>Stand the light in the foot, with its switch over the hole.</li>
+          <li>Lower the pear over the light, without glue.</li>
         </ol>
       </details>
-      <details>
-        <summary class="word">Print it yourself</summary>
-        <p>Nothing here needs supports, and there is nothing to bridge. The pear prints as it stands, 79&nbsp;mm tall, and takes the longest. Its walls lean out by up to 42 degrees from vertical at the bottom and in by up to 49 just under the cap. Put its seam on the side it leans towards, which ends up at the side of the lamp whether the pear leans left or right. The cap prints with its groove on the bed. The stalk and leaf are one flat piece that prints lying down.</p>
-        <p>Two files print the whole lamp: <a href="3d-models/pear/bed-white.stl" download>the white bed</a> (6.7&nbsp;MB) and <a href="3d-models/pear/bed-black.stl" download>the black bed</a> (1.0&nbsp;MB).</p>
-        <p class="small">Or part by part: <a href="3d-models/pear/shade.stl" download>pear</a>, <a href="3d-models/pear/foot.stl" download>foot</a>, <a href="3d-models/pear/cap.stl" download>cap</a> and <a href="3d-models/pear/stalk.stl" download>stalk and leaf</a>.</p>
-      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md#leaning-pear">Print notes</a></p>
+      <p class="next"><a href="#gourd">Next: Double Gourd</a></p>
     </div>
   </section>
   <section class="piece wide" id="gourd">
     <header>
       <h2>Double Gourd <span lang="ja">瓢箪</span></h2>
-      <p class="line">A gourd bottle with a light in its belly, a cord round its waist and a stopper that comes out.</p>
+      <p class="line">A gourd bottle. Pull the stopper and it lights the ceiling.</p>
     </header>
     <div class="bench" role="group" aria-label="Double Gourd" data-key="gourd" data-src="web/gourd.json">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
       <div class="words">
         <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
         <button class="word" type="button" data-pull="move 0" data-word="Pull the stopper" aria-pressed="false">Pull the stopper</button>
-        <button class="word" type="button" data-pull="move 1" data-word="Twist it loose" aria-pressed="false">Twist it loose</button>
         <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
         <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
       </div>
-      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Pull the stopper">
+      <input class="thread" type="range" min="0" max="1000" value="0">
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>In Japan ripe gourds were <a href="https://kotobank.jp/word/%E7%93%A2%E7%AE%AA">emptied, dried and used as bottles</a>, for sake among other things. This one holds a tea light. Pull the stopper to throw a round patch of light on the ceiling.</p>
-      <p class="small num">116&nbsp;mm tall, 79&nbsp;mm wide. 19&nbsp;g of white, 7&nbsp;g of black and about 3 hours of printing.</p>
+      <p class="num">116&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/gourd/bed-white.stl" download="gourd-white.stl">white</a>, <a href="3d-models/gourd/bed-black.stl" download="gourd-black.stl">black</a></p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Push the open side of the cord against the waist from the front until it springs round it. One of the gourd’s ribs has been left out there to make room for it.</li>
-          <li>Put a little glue in the groove on the back of the knot. Press it onto the cord in the middle, where the cord stands off the waist, and let the tassels lie on the belly until it holds.</li>
-          <li>Switch the light on and stand it in the ring of the foot, with its switch over the hole.</li>
-          <li>Lower the gourd over the light. The three notches in its floor drop over the three tabs of the foot, and a sixth of a turn either way locks it.</li>
-          <li>Put the stopper in the mouth without glue. When you take it out, a soft patch of light about 35&nbsp;cm wide should land on a ceiling 2 m above the lamp, by my sums.</li>
-          <li>You can reach the switch from below, through the hole in the foot. For a new battery, turn the gourd another sixth of a turn, lift it off and take the light out.</li>
+          <li>Push the cord onto the waist until it snaps on.</li>
+          <li>Glue the knot onto the front of the cord.</li>
+          <li>Stand the light in the foot, with its switch over the hole.</li>
+          <li>Lower the gourd over the light and turn it until it locks.</li>
+          <li>Put the stopper in, without glue.</li>
         </ol>
       </details>
-      <details>
-        <summary class="word">Print it yourself</summary>
-        <p>The gourd prints as it stands, 103&nbsp;mm tall, and its walls lean by up to 49 degrees from vertical: outwards at the bottom, inwards below the waist and below the neck. Run its seam up the back, where the cord is open. The cord lies flat on the bed and the knot on its back. Give the knot a brim, because one side of its groove begins as a separate strip of only 7 mm². The roof of that groove is the only bridge in the lamp, 2.6&nbsp;mm wide. The cord has to open by 14&nbsp;mm to go over the waist, which by my sums stretches its inner side by 1.2 per cent. PLA can take that, but do it slowly, and not in a cold room. Nothing needs supports.</p>
-        <p>Two files print the whole lamp: <a href="3d-models/gourd/bed-white.stl" download>the white bed</a> (6.3&nbsp;MB) and <a href="3d-models/gourd/bed-black.stl" download>the black bed</a> (1.3&nbsp;MB).</p>
-        <p class="small">Or part by part: <a href="3d-models/gourd/shade.stl" download>gourd</a>, <a href="3d-models/gourd/foot.stl" download>foot</a>, <a href="3d-models/gourd/cord.stl" download>cord</a>, <a href="3d-models/gourd/knot.stl" download>knot</a> and <a href="3d-models/gourd/stopper.stl" download>stopper</a>.</p>
-      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md#double-gourd">Print notes</a></p>
+      <p class="next"><a href="#saucer">Next: Flying Saucer</a></p>
     </div>
   </section>
   <section class="piece wide" id="saucer">
@@ -190,36 +159,28 @@
         <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
         <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
       </div>
-      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Let it take off">
+      <input class="thread" type="range" min="0" max="1000" value="0">
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>In June 1947 the pilot Kenneth Arnold reported <a href="https://en.wikipedia.org/wiki/Kenneth_Arnold_UFO_sighting">nine shiny things</a> in the sky, and the papers called them flying saucers. Three years later he was still explaining that <a href="http://www.project1947.com/fig/kamurrow.htm">he had only meant the way they flew</a>, “like they take a saucer and throw it across the water”.</p>
-      <p>This one is shaped like a saucer all the same. It only rests on its landing gear, so it can take off whenever you like. The light stays on the ground.</p>
-      <p class="small num">98&nbsp;mm tall, 95&nbsp;mm wide. 12&nbsp;g of white, 18&nbsp;g of black and about 3 hours of printing.</p>
+      <p class="num">98&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/saucer/bed-white.stl" download="saucer-white.stl">white</a>, <a href="3d-models/saucer/bed-black.stl" download="saucer-black.stl">black</a>&nbsp;(100%&nbsp;infill)</p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Spread a little glue in the ring-shaped groove under the lid of the antenna and press the lid onto the dome.</li>
-          <li>Switch the light on and stand it in the pot of the landing gear. The bottom of the pot is sloped, so the light settles in the middle by itself.</li>
-          <li>Lower the saucer over the light. If it comes down 3&nbsp;mm off centre, it still slides into place down the sloping top of the landing gear.</li>
-          <li>For take-off, pick the saucer up by its antenna. If you want to carry the whole lamp, hold it by the landing gear, because nothing locks the two together.</li>
-          <li>To switch the light off, take the saucer off and lift the light out. A finger through the hole below helps.</li>
+          <li>Glue the antenna onto the dome.</li>
+          <li>Switch the light on and stand it in the landing gear.</li>
+          <li>Lower the saucer over the light.</li>
         </ol>
       </details>
-      <details>
-        <summary class="word">Print it yourself</summary>
-        <p>The saucer prints as it stands. Its walls lean 50 degrees from vertical almost everywhere, outwards below the portholes and inwards above them, because a saucer should be flat and this is about as flat as it gets without supports. So run the fan at full speed. The longest bridge is 1.2&nbsp;mm, at the top of each porthole. Put the seam at the back.</p>
-        <p>The landing gear prints upside down, with its legs in the air. Print the black bed with full infill, because the legs are only 4.4&nbsp;mm thick at their thinnest and the layers run across them. The antenna belongs on the same bed. It is almost as tall as the gear, and while the printer is busy with it, the legs can cool.</p>
-        <p>Two files print the whole lamp: <a href="3d-models/saucer/bed-white.stl" download>the white bed</a> (4.3&nbsp;MB) and <a href="3d-models/saucer/bed-black.stl" download>the black bed</a> (1.1&nbsp;MB).</p>
-        <p class="small">Or part by part: <a href="3d-models/saucer/saucer.stl" download>saucer</a>, <a href="3d-models/saucer/gear.stl" download>landing gear</a> and <a href="3d-models/saucer/antenna.stl" download>antenna</a>.</p>
-      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md#flying-saucer">Print notes</a></p>
+      <p class="next"><a href="#pebble">Next: Pebble</a></p>
     </div>
   </section>
   <section class="piece wide" id="pebble">
     <header>
       <h2>Pebble <span lang="ja">水石</span></h2>
-      <p class="line">A layered river stone on a carved black stand. With the light on you can follow a dark vein all the way round it.</p>
+      <p class="line">A river stone on a stand. The light shows a dark vein.</p>
     </header>
     <div class="bench" role="group" aria-label="Pebble" data-key="pebble" data-src="web/pebble.json" data-turn="16" data-pitch="8">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -229,72 +190,59 @@
         <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
         <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
       </div>
-      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Lift the stone">
+      <input class="thread" type="range" min="0" max="1000" value="0">
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>Collectors in Japan put <a href="https://kotobank.jp/word/%E6%B0%B4%E7%9F%B3">a good stone on a stand</a> and look at it indoors. This stand is cut to its stone, so there is only one way to put the two together.</p>
-      <p>In a real stone a vein is a crack that has filled up with minerals. Mine is a ridge on the inside of the shell. It lets less light through, so you can see it with the lamp on but not feel it from outside.</p>
-      <p class="small num">49&nbsp;mm tall, 92 by 67&nbsp;mm wide. 11&nbsp;g of white, 10&nbsp;g of black and about 2 hours of printing.</p>
+      <p class="num">49&nbsp;mm tall, 2 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/pebble/bed-white.stl" download="pebble-white.stl">white</a>, <a href="3d-models/pebble/bed-black.stl" download="pebble-black.stl">black</a></p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Stand the light in the ring of the stand, with its switch over the hole.</li>
-          <li>Lower the stone over the light. It fits only one way round, with its flat top falling away to the back, and its rim comes to rest on a ledge just inside the edge of the stand.</li>
-          <li>You can reach the switch from below, through the hole in the stand. To change the battery, lift the stone off and take the light out.</li>
+          <li>Stand the light in the stand, with its switch over the hole.</li>
+          <li>Lower the stone over the light. It fits only one way round.</li>
         </ol>
       </details>
-      <details>
-        <summary class="word">Print it yourself</summary>
-        <p>The stone prints upside down on its flat top, and the stand the right way up. Neither needs supports, and nothing has to be bridged. Both lean out by up to about 50 degrees. The wall of the stone is two printed lines thick, three along the lower edge of each stone layer and about five in the vein, which is only on the inside. As the stone sits at a slant on its stand, its rim is slanted in the print too. From about 31&nbsp;mm up the wall no longer closes, and the last layers are short arcs at one end. Give each of those at least ten seconds to cool. In the file the back of the stone already faces the rear of the bed, so set the seam to the rear.</p>
-        <p>Two files print the whole lamp: <a href="3d-models/pebble/bed-white.stl" download>the white bed</a> (6.4&nbsp;MB) and <a href="3d-models/pebble/bed-black.stl" download>the black bed</a> (0.9&nbsp;MB).</p>
-        <p class="small">Or part by part: <a href="3d-models/pebble/stone.stl" download>stone</a> and <a href="3d-models/pebble/stand.stl" download>stand</a>.</p>
-      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md#pebble">Print notes</a></p>
+      <p class="next"><a href="#stack">Next: Triple Stack</a></p>
     </div>
   </section>
   <section class="piece wide" id="stack">
     <header>
       <h2>Triple Stack <span lang="ja">みたらし団子</span></h2>
-      <p class="line">Three dumplings on a skewer, with a dark glaze running down the top one. Pull the skewer and the glaze comes off with it.</p>
+      <p class="line">Three dumplings on a skewer. Pull it and the glaze comes off.</p>
     </header>
     <div class="bench" role="group" aria-label="Triple Stack" data-key="stack" data-src="web/stack.json">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
       <div class="words">
         <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
         <button class="word" type="button" data-pull="move 0" data-word="Pull the skewer" aria-pressed="false">Pull the skewer</button>
-        <button class="word" type="button" data-pull="move 1" data-word="Twist it loose" aria-pressed="false">Twist it loose</button>
         <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
         <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
       </div>
-      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Pull the skewer">
+      <input class="thread" type="range" min="0" max="1000" value="0">
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>Mitarashi dumplings are grilled on a skewer and covered in <a href="https://kotobank.jp/word/%E5%BE%A1%E6%89%8B%E6%B4%97%E5%9B%A3%E5%AD%90">a sweet soy glaze</a>. There should be five of them. With five the lamp would be 19&nbsp;cm tall, and my printer stops at 15, so there are three.</p>
-      <p class="small num">126&nbsp;mm tall, 74&nbsp;mm wide. 16&nbsp;g of white, 21&nbsp;g of black and about 4 hours of printing.</p>
+      <p class="num">126&nbsp;mm tall, 4 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/stack/bed-white.stl" download="stack-white.stl">white</a>, <a href="3d-models/stack/bed-black.stl" download="stack-black.stl">black</a></p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Spread a little glue on the cone at the foot of the skewer and set it into the round hole in the glaze. The cone centres itself.</li>
-          <li>Stand the light in the ring in the middle of the dish, with its switch over the hole.</li>
-          <li>Lower the dumplings over the light. Turn them until they drop onto the dish, and then a sixth of a turn further until they lock.</li>
-          <li>Put the glaze on at a slant, longest drip first, so that the drop at its end rests on the second dumpling. It comes off the same way when you pull the skewer up and towards that drip.</li>
-          <li>You can reach the switch from below, through the hole in the dish. To change the battery, turn the dumplings back, lift them off and take the light out.</li>
+          <li>Glue the skewer into the hole in the glaze.</li>
+          <li>Stand the light in the dish, with its switch over the hole.</li>
+          <li>Lower the dumplings over the light and turn them until they lock.</li>
+          <li>Put the glaze on top, longest drip first.</li>
         </ol>
       </details>
-      <details>
-        <summary class="word">Print it yourself</summary>
-        <p>Nothing here needs supports, and there isn’t a single bridge. The dumplings print standing on their lower edge, with the seam in one straight line that you can turn to the back later. The glaze prints upside down on a ring less than 1&nbsp;mm wide, so give it a brim. The creases between the dumplings, the outside of the glaze and the cone under the skewer lean to 50 degrees, which is as steep as it gets.</p>
-        <p>The longest drip prints on its own for its last 17&nbsp;mm. Give each of those layers ten seconds or more, or the thin tip stays soft. Put the skewer on the same bed as the glaze, because its stick is only 4&nbsp;mm thick and cools better when the printer has something else to do in between.</p>
-        <p>Two files print the whole lamp: <a href="3d-models/stack/bed-white.stl" download>the white bed</a> (4.1&nbsp;MB) and <a href="3d-models/stack/bed-black.stl" download>the black bed</a> (3.3&nbsp;MB).</p>
-        <p class="small">Or part by part: <a href="3d-models/stack/dumplings.stl" download>dumplings</a>, <a href="3d-models/stack/dish.stl" download>dish</a>, <a href="3d-models/stack/glaze.stl" download>glaze</a> and <a href="3d-models/stack/skewer.stl" download>skewer</a>.</p>
-      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md#triple-stack">Print notes</a></p>
+      <p class="next"><a href="#egg">Next: Tall Egg</a></p>
     </div>
   </section>
   <section class="piece wide" id="egg">
     <header>
       <h2>Tall Egg <span lang="ja">半熟卵</span></h2>
-      <p class="line">A soft-boiled egg in its cup, with the top knocked off. Switch the light on and the cracks in its shell appear.</p>
+      <p class="line">A soft-boiled egg. The light shows the cracks in its shell.</p>
     </header>
     <div class="bench" role="group" aria-label="Tall Egg" data-key="egg" data-src="web/egg.json">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -304,103 +252,85 @@
         <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
         <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
       </div>
-      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Lift the egg out">
+      <input class="thread" type="range" min="0" max="1000" value="0">
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>In Gulliver’s Travels everybody in Lilliput has to break their eggs at the small end, and a war starts over it. In 1980 Danny Cohen borrowed both sides for <a href="https://www.rfc-editor.org/ien/ien137.txt">an argument about the order of bits</a>, which is where big-endian and little-endian computers come from. This egg stands on its blunt end, so it is a little-endian one.</p>
-      <p class="small num">88&nbsp;mm tall, 70&nbsp;mm wide. 15&nbsp;g of white, 12&nbsp;g of black and about 3 hours of printing.</p>
+      <p class="num">88&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/egg/bed-white.stl" download="egg-white.stl">white</a>, <a href="3d-models/egg/bed-black.stl" download="egg-black.stl">black</a></p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
           <li>Stand the light in the cup, with its switch over the hole.</li>
-          <li>Lower the egg over the light until it rests in the cup. Nothing is glued and nothing locks, so you can turn it until you like the cracks you see.</li>
-          <li>You can reach the switch from below, through the hole in the foot of the cup. To change the battery, lift the egg off and take the light out.</li>
+          <li>Lower the egg over the light. Nothing is glued.</li>
         </ol>
       </details>
-      <details>
-        <summary class="word">Print it yourself</summary>
-        <p>Both parts print as they stand, without supports and without a bridge. The shell is two printed lines thick from top to bottom, with a seam that shows as a fine line when the light is on, so put it at the back. The cracks are ridges on the inside, one line thick at their ends and two near the broken edge. Look at them in your slicer preview. If some are missing, switch on gap fill or choose Arachne walls.</p>
-        <p>The shell leans out by 43 degrees just above the bed and in by 40 at the top, and the cup leans to 49. The chips of the broken edge are at least 1&nbsp;mm wide, but the last few layers are tiny, so print them slowly.</p>
-        <p>Two files print the whole lamp: <a href="3d-models/egg/bed-white.stl" download>the white bed</a> (2.7&nbsp;MB) and <a href="3d-models/egg/bed-black.stl" download>the black bed</a> (1.0&nbsp;MB).</p>
-        <p class="small">Or part by part: <a href="3d-models/egg/egg.stl" download>egg</a> and <a href="3d-models/egg/cup.stl" download>cup</a>.</p>
-      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md#tall-egg">Print notes</a></p>
+      <p class="next"><a href="#dome">Next: Pleated Dome</a></p>
     </div>
   </section>
   <section class="piece wide" id="dome">
     <header>
       <h2>Pleated Dome <span lang="ja">蛇の目傘</span></h2>
-      <p class="line">An open paper umbrella on its pole. You can twirl it.</p>
+      <p class="line">An open paper umbrella that you can twirl.</p>
     </header>
     <div class="bench" role="group" aria-label="Pleated Dome" data-key="dome" data-src="web/dome.json">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
       <div class="words">
         <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
         <button class="word" type="button" data-pull="move 0" data-word="Twirl the umbrella" aria-pressed="false">Twirl the umbrella</button>
-        <button class="word" type="button" data-pull="move 1" data-word="Lift it off its light" aria-pressed="false">Lift it off its light</button>
         <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
         <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
       </div>
-      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Twirl the umbrella">
+      <input class="thread" type="range" min="0" max="1000" value="0">
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>Open a <a href="https://kotobank.jp/word/%E8%9B%87%E3%81%AE%E7%9B%AE%E5%82%98">snake’s-eye umbrella</a> and its paper shows a wide white ring between a dark middle and a dark edge. This one has the ring too, but you only see it with the light on, because it is just the place where the paper is thinnest.</p>
-      <p class="small num">115&nbsp;mm tall, 93&nbsp;mm wide. 16&nbsp;g of white, 22&nbsp;g of black and about 4 hours of printing.</p>
+      <p class="num">115&nbsp;mm tall, 4 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/dome/bed-white.stl" download="dome-white.stl">white</a>&nbsp;(100%&nbsp;infill), <a href="3d-models/dome/bed-black.stl" download="dome-black.stl">black</a>&nbsp;(100%&nbsp;infill,&nbsp;8&nbsp;mm&nbsp;brim)</p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Put a drop of glue into the hole of the foot and push the pole in until it stands on the bottom. Glue the hub onto the other end, and check from two sides that everything is upright before the glue sets.</li>
-          <li>Put a thin line of glue round the outside of the umbrella, just below its upper edge, and press the cap onto it.</li>
-          <li>Switch the light on before it goes in, because the pole is where you would reach for the switch. Then stand it in the cup of the hub.</li>
-          <li>Lower the umbrella over the light until the ring inside it lies flat on the hub. This joint gets no glue, so you can twirl the umbrella with two fingers at the top of the cap. It also means that you carry the lamp by its pole.</li>
-          <li>To get at the switch or the battery, lift the umbrella off and take the light out of its cup.</li>
+          <li>Glue the pole into the foot and the hub onto the pole. Check that it stands upright.</li>
+          <li>Glue the cap onto the umbrella.</li>
+          <li>Switch the light on and stand it in the hub.</li>
+          <li>Lay the umbrella on the hub, without glue.</li>
         </ol>
       </details>
-      <details>
-        <summary class="word">Print it yourself</summary>
-        <p>Print both beds with full infill. The foot is the weight that keeps the lamp upright, and the umbrella has its pattern in the thickness of the paper. That is two printed lines in the ring, twice as much below it, and nearly 4&nbsp;mm above it, where the light is close. Put the seam in the fold at one of the ribs. The hub is the delicate part. It stands on a ring 10&nbsp;mm wide while it prints, so give the black bed an 8&nbsp;mm brim and go slowly, because its twenty stretchers are only 1.3&nbsp;mm thick. They lean 50 degrees from vertical, the ribs and the cap a little less. Only the inside of the paper above the ring reaches 55, where nobody sees it. There are no bridges anywhere, and the pole prints lying down.</p>
-        <p>Two files print the whole lamp: <a href="3d-models/dome/bed-white.stl" download>the white bed</a> (5.3&nbsp;MB) and <a href="3d-models/dome/bed-black.stl" download>the black bed</a> (1.3&nbsp;MB).</p>
-        <p class="small">Or part by part: <a href="3d-models/dome/shade.stl" download>umbrella</a>, <a href="3d-models/dome/cap.stl" download>cap</a>, <a href="3d-models/dome/hub.stl" download>hub</a>, <a href="3d-models/dome/pole.stl" download>pole</a> and <a href="3d-models/dome/foot.stl" download>foot</a>.</p>
-      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md#pleated-dome">Print notes</a></p>
+      <p class="next"><a href="#orchard">Next: Orchard</a></p>
     </div>
   </section>
   <section class="piece wide" id="orchard">
     <header>
       <h2>Orchard <span lang="ja">柿</span></h2>
-      <p class="line">A persimmon with a light inside. The leaves come off in one piece, stalk and all.</p>
+      <p class="line">A persimmon with a light inside. Its leaves are the lid.</p>
     </header>
     <div class="bench" role="group" aria-label="Orchard" data-key="orchard" data-src="web/orchard.json" data-turn="26" data-pitch="20">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
       <div class="words">
         <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
         <button class="word" type="button" data-pull="move 0" data-word="Lift the leaves off" aria-pressed="false">Lift the leaves off</button>
-        <button class="word" type="button" data-pull="move 1" data-word="Twist it loose" aria-pressed="false">Twist it loose</button>
         <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
         <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
       </div>
-      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Lift the leaves off">
+      <input class="thread" type="range" min="0" max="1000" value="0">
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>The four stiff leaves on a persimmon are its calyx, and in Japan the dried ones are <a href="https://kotobank.jp/word/%E6%9F%BF%E8%94%95">a remedy for hiccups</a>. Here they are a lid. Lift them by the stalk and the lamp lights the ceiling.</p>
-      <p class="small num">75&nbsp;mm tall, 85&nbsp;mm wide. 17&nbsp;g of white, 13&nbsp;g of black and about 3 hours of printing.</p>
+      <p class="num">75&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/orchard/bed-white.stl" download="orchard-white.stl">white</a>, <a href="3d-models/orchard/bed-black.stl" download="orchard-black.stl">black</a></p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Put a little glue in the hole in the leaves and push the stalk in, slanting end up, until its collar fills the hole.</li>
-          <li>Switch the light on and stand it in the ring of the foot, with its switch over the hole.</li>
-          <li>Lower the fruit over the light. The three notches in its floor drop over the three tabs of the foot, and a sixth of a turn either way locks it.</li>
-          <li>Set the leaves on top without glue. The ring underneath is a little square, like the mouth of the fruit, so it only goes in with a leaf over each flat side.</li>
-          <li>You can reach the switch from below, through the hole in the foot. For a new battery, turn the fruit another sixth of a turn, lift it off and take the light out.</li>
+          <li>Glue the stalk into the leaves, with its slanting end up.</li>
+          <li>Stand the light in the foot, with its switch over the hole.</li>
+          <li>Lower the fruit over the light and turn it until it locks.</li>
+          <li>Lay the leaves on top, without glue.</li>
         </ol>
       </details>
-      <details>
-        <summary class="word">Print it yourself</summary>
-        <p>The fruit prints as it stands, 59&nbsp;mm tall. Its walls lean out by up to 50 degrees from vertical at the bottom and in by as much at the shoulder. Run its seam up the middle of a flat side, where a leaf covers the top of it, and turn that side to the back. The leaves print upside down with the flat square on the bed, and lean out by 45 degrees at the folds and 50 at the tips. The stalk stands on only 50 mm², so give it a brim. Nothing needs supports, and there is nothing to bridge.</p>
-        <p>Two files print the whole lamp: <a href="3d-models/orchard/bed-white.stl" download>the white bed</a> (6.2&nbsp;MB) and <a href="3d-models/orchard/bed-black.stl" download>the black bed</a> (0.6&nbsp;MB).</p>
-        <p class="small">Or part by part: <a href="3d-models/orchard/shade.stl" download>persimmon</a>, <a href="3d-models/orchard/foot.stl" download>foot</a>, <a href="3d-models/orchard/leaves.stl" download>leaves</a> and <a href="3d-models/orchard/stalk.stl" download>stalk</a>.</p>
-      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md#orchard">Print notes</a></p>
+      <p class="next"><a href="#handbell">Next: Handbell</a></p>
     </div>
   </section>
   <section class="piece wide" id="handbell">
@@ -416,33 +346,28 @@
         <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
         <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
       </div>
-      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Pick it up by the handle">
+      <input class="thread" type="range" min="0" max="1000" value="0">
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>Its Japanese name, shinrei, is also the word for <a href="https://kotobank.jp/word/%E6%8C%AF%E9%88%B4">ringing a bell by hand</a> at the start and end of a lesson. This one makes no sound. Pick it up by the handle and the light stays behind on the table.</p>
-      <p class="small num">119&nbsp;mm tall, 80&nbsp;mm wide. 14&nbsp;g of white, 21&nbsp;g of black and about 3 hours of printing.</p>
+      <p class="num">119&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/handbell/bed-white.stl" download="handbell-white.stl">white</a>, <a href="3d-models/handbell/bed-black.stl" download="handbell-black.stl">black</a>&nbsp;(100%&nbsp;infill)</p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Spread a little glue in the ring-shaped groove under the handle and push the upper edge of the bell into it until it sits level all round. Let it dry for an hour, because from then on you pick the lamp up by this joint.</li>
-          <li>Switch the light on and stand it in the ring of the black dish.</li>
-          <li>Lower the bell over the light. The hole in its floor has a sloping edge, so it settles onto the ring by itself.</li>
-          <li>To switch the light off, pick up the bell and put it aside. The switch is under the light, above the hole in the dish.</li>
+          <li>Glue the handle onto the bell and let it dry for an hour.</li>
+          <li>Switch the light on and stand it in the dish.</li>
+          <li>Lower the bell over the light.</li>
         </ol>
       </details>
-      <details>
-        <summary class="word">Print it yourself</summary>
-        <p>The bell prints as it stands, on its lip and its thin floor. Its dome leans inwards to 50 degrees, so give the last centimetre plenty of cooling. The handle prints upright, standing on its wide end. Its neck is only 9.5&nbsp;mm thick, so print the black bed with full infill. There are no bridges anywhere. Put the seams of the bell and the handle at the back, one above the other.</p>
-        <p>Two files print the whole lamp: <a href="3d-models/handbell/bed-white.stl" download>the white bed</a> (4.3&nbsp;MB) and <a href="3d-models/handbell/bed-black.stl" download>the black bed</a> (1.8&nbsp;MB).</p>
-        <p class="small">Or part by part: <a href="3d-models/handbell/bell.stl" download>bell</a>, <a href="3d-models/handbell/dish.stl" download>dish</a> and <a href="3d-models/handbell/handle.stl" download>handle</a>.</p>
-      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md#handbell">Print notes</a></p>
+      <p class="next"><a href="#square">Next: Square Lantern</a></p>
     </div>
   </section>
   <section class="piece wide" id="square">
     <header>
       <h2>Square Lantern <span lang="ja">手提げ行灯</span></h2>
-      <p class="line">A paper box to carry from room to room. You never have to open it, because the light screws out from below.</p>
+      <p class="line">A paper box to carry from room to room.</p>
     </header>
     <div class="bench" role="group" aria-label="Square Lantern" data-key="square" data-src="web/square.json" data-pitch="22">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -452,35 +377,29 @@
         <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
         <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
       </div>
-      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Twist it off its foot">
+      <input class="thread" type="range" min="0" max="1000" value="0">
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>The first andon were <a href="https://kotobank.jp/word/%E8%A1%8C%E7%81%AF-429567">carried about by hand</a>, a papered frame with a handle on top. The handle of this one runs down both sides to the tray, so the tray carries the weight and the paper carries none.</p>
-      <p class="small num">107&nbsp;mm tall, 61&nbsp;mm wide. 18&nbsp;g of white, 22&nbsp;g of black and about 4 hours of printing.</p>
+      <p class="num">107&nbsp;mm tall, 4 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/square/bed-white.stl" download="square-white.stl">white</a>, <a href="3d-models/square/bed-black.stl" download="square-black.stl">black</a>&nbsp;(100%&nbsp;infill)</p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Try the foot in the tray first. It should turn in with two fingers. If it doesn’t, scrape a little plastic off the edge of the hole on the side that lay on the print bed.</li>
-          <li>Put a thin line of glue into the groove of the tray and set the paper box into it, open side down. The two folds in the paper go where the tray has its slots.</li>
-          <li>Put a drop of glue into both slots and slide the handle down the folds until it stands on the bottom of them.</li>
-          <li>Switch the light on and stand it in the foot, with its switch over the hole.</li>
-          <li>Hold the lamp by its tray, bring the foot up from below and turn it in. Less than a sixth of a turn makes it tight.</li>
-          <li>The switch can be reached through the hole in the foot. For a new battery, turn the foot out again.</li>
+          <li>Glue the paper box into the tray, open side down, with its folds at the slots.</li>
+          <li>Glue the handle into the slots, so that it lies in the folds.</li>
+          <li>Stand the light in the foot, with its switch over the hole.</li>
+          <li>Turn the foot into the tray from below.</li>
         </ol>
       </details>
-      <details>
-        <summary class="word">Print it yourself</summary>
-        <p>The paper box takes the longest and prints upside down, with its ceiling on the bed. The ceiling is three layers thick and has to be solid. Hide the seam in one of the two folds, where the handle covers it. The shoulders lean out by 49 degrees from vertical in their first layers and by less in every layer after that. There are no bridges anywhere. The handle lies flat and is only 2.6&nbsp;mm wide, so print the black bed with a brim and full infill.</p>
-        <p>Two files print the whole lamp: <a href="3d-models/square/bed-white.stl" download>the white bed</a> (4.8&nbsp;MB) and <a href="3d-models/square/bed-black.stl" download>the black bed</a> (0.9&nbsp;MB).</p>
-        <p class="small">Or part by part: <a href="3d-models/square/box.stl" download>paper box</a>, <a href="3d-models/square/tray.stl" download>tray</a>, <a href="3d-models/square/handle.stl" download>handle</a> and <a href="3d-models/square/foot.stl" download>foot</a>.</p>
-      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md#square-lantern">Print notes</a></p>
+      <p class="next"><a href="#waist">Next: Soft Waist</a></p>
     </div>
   </section>
   <section class="piece wide" id="waist">
     <header>
       <h2>Soft Waist <span lang="ja">くびれ</span></h2>
-      <p class="line">Two soft ovals, one on top of the other, with a round waist in between.</p>
+      <p class="line">Two soft ovals. The upper one turns.</p>
     </header>
     <div class="bench" role="group" aria-label="Soft Waist" data-key="waist" data-src="web/waist.json" data-turn="75" data-pitch="18">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -490,64 +409,27 @@
         <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
         <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
       </div>
-      <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Turn the upper half">
+      <input class="thread" type="range" min="0" max="1000" value="0">
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>Where the two ovals meet both are round, so the upper one turns. A quarter turn takes it from lying across the lower one to lying along it, and it should stay wherever you stop.</p>
-      <p class="small num">83&nbsp;mm tall, 86 by 81&nbsp;mm wide. 21&nbsp;g of white, 6&nbsp;g of black and about 3 hours of printing.</p>
+      <p class="num">83&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/waist/bed-white.stl" download="waist-white.stl">white</a>, <a href="3d-models/waist/bed-black.stl" download="waist-black.stl">black</a>, <a href="3d-models/waist/fit-test.stl" download="waist-fit-test.stl">fit test</a></p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
-          <li>Stand the upper half on the lower one and turn it slowly until it drops by almost 3&nbsp;mm. It does so in one position only, with the two ovals at 45 degrees to each other. Everywhere else two tabs inside hold it, so you can pick the lamp up by either half.</li>
-          <li>Switch the light on and stand it in the ring of the foot, with its switch over the hole.</li>
-          <li>Lower the lamp over the light with its lower oval across the oval of the foot, and it drops into place. A quarter turn either way brings those two in line and locks the lamp.</li>
-          <li>When you turn the upper half, keep a finger on the lower one, or it may turn with it.</li>
-          <li>The switch can be reached from below, through the hole in the foot. For a new battery, turn the lower half by a quarter and lift the lamp off the light.</li>
+          <li>Stand the upper half on the lower one and turn it until it drops.</li>
+          <li>Stand the light in the foot, with its switch over the hole.</li>
+          <li>Set the lamp crossways on the foot and turn it until it locks.</li>
         </ol>
       </details>
-      <details>
-        <summary class="word">Print it yourself</summary>
-        <p>Both halves print as they stand, the upper one on its waist, and there is nothing to bridge. Their walls lean out by up to 48 degrees from vertical and in by as much. Set the seam to the back of the bed. It then runs up a flat side of each oval, and both seams are at the back when the ovals lie in one line.</p>
-        <p>The joint has 0.35&nbsp;mm of air all round. Print the <a href="3d-models/waist/fit-test.stl" download>fit test</a> first if you don’t know how closely your printer keeps to size. It weighs less than 3&nbsp;g and is just the two rings of the joint. They should drop into each other in two positions, half a turn apart, then turn without rubbing and hold when you lift them. If they stick, scrape a little plastic off the edge of the hole on the side that lay on the print bed.</p>
-        <p>Two files print the whole lamp: <a href="3d-models/waist/bed-white.stl" download>the white bed</a> (6.0&nbsp;MB) and <a href="3d-models/waist/bed-black.stl" download>the black bed</a> (0.1&nbsp;MB).</p>
-        <p class="small">Or part by part: <a href="3d-models/waist/lower.stl" download>lower half</a>, <a href="3d-models/waist/upper.stl" download>upper half</a> and <a href="3d-models/waist/foot.stl" download>foot</a>.</p>
-      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md#soft-waist">Print notes</a></p>
+      <p class="next"><a href="#drum">Next: Drum</a></p>
     </div>
   </section>
-  <div class="frame">
-    <h2>Where they come from</h2>
-    <p>My first twelve followed the shapes of Annie Tang’s <a href="https://tangentobjects.com/products/3d-print-files-december-advent">December set</a>. Those files are for sale, so I couldn’t put mine online. I kept the twelve names and drew every lantern again, with outlines, feet and handles of my own, and a small trick for each. If you want the originals, buy them there.</p>
-    <p>Few of these shapes are new. Here are lamps that come close to one of the twelve.</p>
-    <ul class="names">
-      <li><a href="https://www.ozeki-lantern.co.jp/en/gifu-chochin-history.html">Box lantern</a> <span>Japan.</span> <p>A short paper cylinder between two black caps.</p></li>
-      <li><a href="https://shop.noguchi.org/products/akari-6a">Akari 6A</a> <span>Isamu Noguchi.</span> <p>A ribbed drum on three thin legs.</p></li>
-      <li><a href="https://shop.noguchi.org/products/akari-9a">Akari 9A</a> <span>Isamu Noguchi.</span> <p>Wide and flat. The museum shop calls it saucer-like, too.</p></li>
-      <li><a href="https://shop.noguchi.org/products/akari-1a">Akari 1A</a> <span>Isamu Noguchi.</span> <p>A paper pebble.</p></li>
-      <li><a href="https://shop.noguchi.org/products/akari-24n">Akari 24N</a> <span>Isamu Noguchi.</span> <p>Three tiers on four legs.</p></li>
-      <li><a href="https://shop.noguchi.org/products/akari-24a">Akari 24A</a> <span>Isamu Noguchi.</span> <p>A long egg that hangs.</p></li>
-      <li><a href="https://shop.noguchi.org/products/akari-21n">Akari 21N</a> <span>Isamu Noguchi.</span> <p>A dome without pleats.</p></li>
-      <li><a href="https://shop.noguchi.org/products/akari-22n">Akari 22N</a> <span>Isamu Noguchi.</span> <p>A drop that is widest near the bottom.</p></li>
-      <li><a href="https://shop.noguchi.org/products/akari-7a">Akari 7A</a> <span>Isamu Noguchi.</span> <p>A soft cube.</p></li>
-      <li><a href="https://www.leklint.com/pages/our-history">Folded shades</a> <span>Le Klint, Denmark.</span> <p>Well-known pleated shades.</p></li>
-      <li><a href="https://www.suzumo.com/products/mic/index.html">MIC series</a> <span>Mick Itaya for Suzuki Mohei Shoten, Mito.</span> <p>One of them is a bean that leans.</p></li>
-      <li><a href="https://www.ozeki-lantern.co.jp/en/product-edohotaru.html">Hotaru</a> <span>Barber Osgerby for Ozeki, Gifu.</span> <p>Two paper bubbles that meet at a waist.</p></li>
-      <li><a href="https://dl.ndl.go.jp/pid/767856/1/60">A lantern seller’s frame</a> <span>Book on old Edo customs, 1905.</span> <p>One of the lanterns hanging from it is a gourd.</p></li>
-    </ul>
-    <h2>How to print them</h2>
-    <p>Print them the same way as <a href="../#print">the other lamps</a>: white and black PLA, a 0.4&nbsp;mm nozzle, 0.2&nbsp;mm layers, a 2&nbsp;mm brim and no supports. Only the black bed of the Pleated Dome needs a wider one, 8&nbsp;mm. White and black parts lie on separate beds. The shades are 0.85&nbsp;mm thick, two printed lines, and each rib adds a third line, so it shows a little darker when lit.</p>
-    <h2>Which light</h2>
-    <p>Use a battery tea light, up to 39&nbsp;mm wide and 42&nbsp;mm tall including its plastic flame. Never use a real candle, since PLA softens around 55 degrees and can burn. Pick a light with a screw-down battery door and keep it away from small children, as swallowed button batteries are dangerous.</p>
-    <h2>Has anyone printed one yet?</h2>
-    <p>Not yet. The generator script checks every lantern layer by layer for overhangs, walls thinner than two lines, parts that would rub, room for the tea light, and whether it stays up when it leans by 14 degrees. PrusaSlicer slices every bed without repairs, and the grams and hours above are its estimates, at 15% infill or at full infill where the print notes ask for it.</p>
-    <p>It raises no warnings on any of the twelve. Start with the Pebble, which takes a little over two hours.</p>
-    <h2>Change them</h2>
-    <p>Each lantern is a short <a href="https://github.com/adityavkk/design-musings/tree/main/lamps/japanese-lanterns/designs">Python file</a> with its dimensions at the top. Edit a number and run <code>build.py</code> to re-check the geometry and write fresh print files.</p>
-  </div>
 </main>
 <footer class="colophon">
-  <p><a href="../../">All lamps</a></p>
-  <a href="https://github.com/adityavkk/design-musings/tree/main/lamps/japanese-lanterns/studies">This folder on GitHub</a>
+  <a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/studies/README.md">GitHub</a>
 </footer>
 <script type="module" src="../../../assets/js/lights.js"></script>
 <script type="module" src="../../../assets/js/shelf.js"></script>

@@ -1,9 +1,13 @@
-line = "A layered river stone on a carved black stand. With the light on you can follow a dark vein all the way round it."
+line = "A river stone on a stand. The light shows a dark vein."
 story = """
 Collectors in Japan put <a href="https://kotobank.jp/word/%E6%B0%B4%E7%9F%B3">a good stone on a stand</a> and look at it indoors. This stand is cut to its stone, so there is only one way to put the two together.
 
 In a real stone a vein is a crack that has filled up with minerals. Mine is a ridge on the inside of the shell. It lets less light through, so you can see it with the lamp on but not feel it from outside.
 """
+brief = [
+  "Stand the light in the stand, with its switch over the hole.",
+  "Lower the stone over the light. It fits only one way round.",
+]
 steps = [
   "Stand the light in the ring of the stand, with its switch over the hole.",
   "Lower the stone over the light. It fits only one way round, with its flat top falling away to the back, and its rim comes to rest on a ledge just inside the edge of the stand.",

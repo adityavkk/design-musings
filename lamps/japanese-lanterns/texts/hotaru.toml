@@ -1,9 +1,15 @@
-line = "A white bellflower on a bent black stem. Touch it and it swings."
+line = "A white bellflower on a bent stem. Touch it and it swings."
 story = """
 In Japanese the spotted bellflower is called hotarubukuro, firefly bag. Some say people used to put fireflies in the blooms for fun. Others say it is because the flower looks like a paper lantern, <a href="https://kotobank.jp/word/%E8%9B%8D%E8%A2%8B">a “bag of hanging fire”</a>, which sounds the same in Japanese.
 
 The bell hangs on a small ball hidden in its calyx, so a tap sets it swinging. The real flower has its spots on the inside and so does this one, which means you only see them once the light is on.
 """
+brief = [
+  "Glue the calyx onto the bell, with its points between the ribs.",
+  "Slide the ball of the stem into the calyx, with the stem between two lobes.",
+  "Stand the light in the dish, with its switch over the hole.",
+  "Push the stem into the slot in the dish.",
+]
 steps = [
   "Glue the calyx onto the bell. Its five-sided plug goes into the hole, and its points lie between the ribs.",
   "Slide the ball of the stem into the keyhole of the calyx and let the bell sink until it hangs. The stem must come down between two lobes. If it doesn’t, turn the bell round.",

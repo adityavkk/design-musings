@@ -1,9 +1,15 @@
-line = "A six-sided shade with a plum branch that changes season by season as you turn it."
+line = "A plum branch that goes through the seasons as you turn the shade."
 story = """
 A bonbori is a paper lamp, usually six-sided and open at the top. The name is said to come from honnori, “faintly”, for the glow through paper. With the light off the shade looks plain white, but switching it on reveals the same plum branch on all six faces across a full year: in bud, first blossom, full bloom, shedding petals in the wind, bearing fruit in the rain and bare against the moon.
 
 Turn the shade one face at a time and the branch stays where it is while the season changes. On the windy face, every petal missing from the flowers is somewhere on the panel, blowing away, and the rain is there because Japan calls its rainy season “plum rain”, after the ripening fruit.
 """
+brief = [
+  "Glue the tray onto the stand.",
+  "Glue the rim onto the wide edge of the shade.",
+  "Switch the light on and stand it in the tray.",
+  "Lower the shade over the light and turn it until it settles.",
+]
 steps = [
   "Push the tray onto the six-sided pin of the stand, with a drop of glue.",
   "Put a little glue in the groove of the rim and press it onto the wide edge of the shade.",

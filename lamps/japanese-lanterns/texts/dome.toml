@@ -1,7 +1,13 @@
-line = "An open paper umbrella on its pole. You can twirl it."
+line = "An open paper umbrella that you can twirl."
 story = """
 Open a <a href="https://kotobank.jp/word/%E8%9B%87%E3%81%AE%E7%9B%AE%E5%82%98">snake’s-eye umbrella</a> and its paper shows a wide white ring between a dark middle and a dark edge. This one has the ring too, but you only see it with the light on, because it is just the place where the paper is thinnest.
 """
+brief = [
+  "Glue the pole into the foot and the hub onto the pole. Check that it stands upright.",
+  "Glue the cap onto the umbrella.",
+  "Switch the light on and stand it in the hub.",
+  "Lay the umbrella on the hub, without glue.",
+]
 steps = [
   "Put a drop of glue into the hole of the foot and push the pole in until it stands on the bottom. Glue the hub onto the other end, and check from two sides that everything is upright before the glue sets.",
   "Put a thin line of glue round the outside of the umbrella, just below its upper edge, and press the cap onto it.",

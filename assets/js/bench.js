@@ -1,5 +1,6 @@
-// A page of objects to handle. There is one viewer: it moves to the object you are looking at. Every object keeps
-// its own state (lit, turned, apart, half printed). The words choose what the thread pulls; the bead pulls it.
+// A page of objects to handle, one or many at a time. There is one viewer: it moves to the object you are looking at.
+// Every object keeps its own state (lit, turned, apart, half printed). A word pulls the bead on the thread, which shows
+// only then, and you can pull the bead yourself.
 import './object-view.js';
 import { prepare, draw } from './rings.js';
 import { inks } from './lights.js';
@@ -46,6 +47,7 @@ const pull = b => b.word.dataset.pull, live = b => b.slot.classList.contains('li
 // A press pulls the bead to the far end, a second press lets it go back.
 function press(b, word) {
   call(b);
+  if (b === here) view.clear();
   if (word !== b.word) { b.word = word; b.at = b.goal = 0; }
   b.goal = b.goal ? 0 : 1;
   if (pull(b) === 'print') {
@@ -74,19 +76,19 @@ function run(b) {
 }
 
 const layers = b => Math.max(...b.info.parts.map(p => p.layers));
-const lower = s => s[0].toLowerCase() + s.slice(1);
 const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 
 // Bring the words, the bead, the caption and the viewer in line with the state.
 function show(b) {
   const what = pull(b), active = b.goal > 0, title = b.word.textContent;
+  b.el.classList.toggle('pulled', active || b.at > 0 || b.thread.matches(':active, :focus'));
   b.light?.setAttribute('aria-pressed', b.lit);
   for (const w of b.words) w.setAttribute('aria-pressed', active && w === b.word);
   b.thread.value = Math.round(b.at * b.thread.max);
   b.thread.style.setProperty('--at', b.at);
   b.thread.classList.toggle('lit', b.lit);
   b.thread.setAttribute('aria-label', title);
-  let text;
+  let text = '';
   if (b.over) {
     const p = b.info.parts.find(p => p.name === b.over), many = p.places.length;
     text = `${p.title}${many > 1 ? `, ${COUNT[many]?.toLowerCase() ?? many} of them` : ''}. ${p.colour === 'black' ? 'Black' : 'White'}.`;
@@ -96,14 +98,10 @@ function show(b) {
   } else if (what === 'apart' && active && b.info) {
     const n = b.info.parts.reduce((a, p) => a + p.places.length, 0);
     text = `${COUNT[n] ?? n} parts. ${touch.matches ? 'Tap' : 'Point at'} one to see its name.`;
-  } else if (flat) {
-    text = '';
   } else if (b.wait && b === here && !live(b)) {
     text = b.wait;
   } else if (keys && b === here) {
     text = 'The arrow keys turn it, plus and minus zoom, and Enter names the parts.';
-  } else {
-    text = `Drag ${touch.matches ? 'sideways ' : ''}to look around. Pull the bead to ${lower(title)}.`;
   }
   if (b.say.textContent !== text) b.say.textContent = text;
   b.thread.setAttribute('aria-valuetext', what === 'print' && active ? text : `${Math.round(b.at * 100)} per cent`);
@@ -213,16 +211,25 @@ addEventListener('lights', () => {
   else for (const b of benches) sketch(b);
 });
 room(ink.dark);
+// The address can name one object: it is lit, whole and seen from its best side.
+const plain = document.title;
 function arrive() {
   const b = benches.find(b => b.el.dataset.key === decodeURIComponent(location.hash.slice(1)));
-  if (b?.light) { b.lit = true; show(b); hold(b); }
+  document.title = b ? `${b.el.getAttribute('aria-label')}, ${plain}` : plain;
+  if (!b?.light) return;
+  Object.assign(b, { lit: true, word: b.words[0], at: 0, goal: 0, eye: b.home });
+  if (b === here) Object.assign(view, b.home);
+  show(b);
+  hold(b);
 }
 addEventListener('hashchange', arrive);
 arrive();
 
 drawings = new Map((await (await fetch(document.querySelector('[data-rings]').dataset.rings)).json()).map(o => [o.key, prepare(o)]));
+// Also when one that was hidden comes up. While a window is being pulled, wait until it rests.
 let later;
-new ResizeObserver(() => {
+const size = new ResizeObserver(() => {
   clearTimeout(later);
   later = setTimeout(() => benches.forEach(hold), later ? 120 : 0);
-}).observe(benches[0].sketch);
+});
+for (const b of benches) size.observe(b.sketch);

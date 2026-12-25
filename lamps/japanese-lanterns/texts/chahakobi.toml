@@ -4,6 +4,13 @@ In the Edo period there were <a href="https://en.wikipedia.org/wiki/Karakuri_pup
 
 This one stays where it is and bows. Lay a small chocolate or two quarters on the tray, and the whole figure tips forward on an edge under its hem. Take them away and it stands up again, because the tea light sits behind that edge and pulls it back. There is no hinge and no spring in it. By my sums it takes about six grams to make it bow. Put down more than about 15 and let go, and it swings right over onto its nose.
 """
+brief = [
+  "Glue the arms of the tray into the slots in the sleeves.",
+  "Glue on the head, with its high side towards the tray.",
+  "Glue on the hair, with the topknot to the back.",
+  "Switch the light on and stand it in the sole.",
+  "Hook the sole onto the back of the hem and press the front up until it clicks.",
+]
 steps = [
   "Slide the two arms of the tray into the slots in the sleeves as far as they go, with a drop of glue on each.",
   "Glue the neck into the collar with the high side of the head towards the tray. Then glue on the hair, topknot to the back.",

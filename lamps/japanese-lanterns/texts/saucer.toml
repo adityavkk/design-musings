@@ -4,6 +4,11 @@ In June 1947 the pilot Kenneth Arnold reported <a href="https://en.wikipedia.org
 
 This one is shaped like a saucer all the same. It only rests on its landing gear, so it can take off whenever you like. The light stays on the ground.
 """
+brief = [
+  "Glue the antenna onto the dome.",
+  "Switch the light on and stand it in the landing gear.",
+  "Lower the saucer over the light.",
+]
 steps = [
   "Spread a little glue in the ring-shaped groove under the lid of the antenna and press the lid onto the dome.",
   "Switch the light on and stand it in the pot of the landing gear. The bottom of the pot is sloped, so the light settles in the middle by itself.",

@@ -1,9 +1,14 @@
-line = "A black husk reduced to its veins, with a glowing berry inside."
+line = "A berry glowing inside a husk of black veins."
 story = """
 Ground cherries grow inside a red papery husk that fades in autumn, sometimes leaving only a cage of veins on the plant all winter. In Japan its name can be written with the characters for demon and light, and during Bon, when spirits of the dead are welcomed home, people set the husks out in gardens and on house altars.
 
 The black husk comes from a small program that keeps splitting the largest gap with one more vein, each thinner than the last, the way a leaf does. Every vein slopes upwards so the cage prints without supports. Turn the light on and ten fine lines show on top of the berry. They are the shadows of the fins inside, which hold up its flat top while it prints.
 """
+brief = [
+  "Stand the light in the foot, with its switch over the hole.",
+  "Put the berry over the light.",
+  "Lower the husk until its notches sit on the teeth of the foot.",
+]
 steps = [
   "Stand the light in the foot, with its switch over the hole underneath.",
   "Put the berry over the low ring around the light.",

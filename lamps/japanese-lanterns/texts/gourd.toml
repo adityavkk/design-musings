@@ -1,7 +1,14 @@
-line = "A gourd bottle with a light in its belly, a cord round its waist and a stopper that comes out."
+line = "A gourd bottle. Pull the stopper and it lights the ceiling."
 story = """
 In Japan ripe gourds were <a href="https://kotobank.jp/word/%E7%93%A2%E7%AE%AA">emptied, dried and used as bottles</a>, for sake among other things. This one holds a tea light. Pull the stopper to throw a round patch of light on the ceiling.
 """
+brief = [
+  "Push the cord onto the waist until it snaps on.",
+  "Glue the knot onto the front of the cord.",
+  "Stand the light in the foot, with its switch over the hole.",
+  "Lower the gourd over the light and turn it until it locks.",
+  "Put the stopper in, without glue.",
+]
 steps = [
   "Push the open side of the cord against the waist from the front until it springs round it. One of the gourd’s ribs has been left out there to make room for it.",
   "Put a little glue in the groove on the back of the knot. Press it onto the cord in the middle, where the cord stands off the waist, and let the tassels lie on the belly until it holds.",

@@ -1,9 +1,14 @@
-line = "Three guests at a small bar. By day you only see their legs."
+line = "Three guests at a small bar. The light shows who they are."
 story = """
 Many small bars and restaurants in Japan hang a split curtain, a <a href="https://en.wikipedia.org/wiki/Noren">noren</a>, across the front while they are open. From the street you see the cloth and, underneath it, the legs of whoever is sitting at the counter.
 
 By day these three could be anybody, although one of them has rather a thick tail. With the light on, their backs show up on the cloth: a bald man, a woman with a bun and a raccoon dog. Pottery raccoon dogs often stand <a href="https://ja.wikipedia.org/wiki/%E4%BF%A1%E6%A5%BD%E7%84%BC">outside shops</a> to bring in business, and this one has gone in. The guests are loose, so you can lift the curtain with a finger, take the raccoon dog out and seat it again.
 """
+brief = [
+  "Stand the light in its ring, with its switch over the hole.",
+  "Seat the bald man on the left, the woman in the middle and the raccoon dog on the right.",
+  "Slide the curtain onto the rail and lay the rail in the hooks. Nothing is glued.",
+]
 steps = [
   "Stand the tea light in its ring at the back, with its switch over the hole in the floor.",
   "Lower each guest until the foot of the stool sits in its slot and the knees hook over the counter. The bald man goes on the left, the woman in the middle and the raccoon dog on the right.",

@@ -1,9 +1,16 @@
-line = "A puffer fish made from a round lantern, loose in its ring so that you can tilt it."
+line = "A round puffer fish. You can tilt it in its ring."
 story = """
 In Japan, real puffer fish have been turned into lanterns. In Shimonoseki the washed skin is stuffed with rice husks until it rounds out, and locals call the fish fuku, which also means luck. One hung above the poet Masaoka Shiki’s sickbed, and in June 1902 he noted that every visitor mistook it for a pig’s bladder.
 
 My version skips the dried fish and lays a round paper lantern on its side, with a tail at one opening and a small round mouth at the other. Because it sits loose in a black ring like a ball in a cup, you can tilt it up, down or towards the next lamp, and by my sums friction should hold it wherever you leave it.
 """
+brief = [
+  "Glue in the mouth and the eyes, with the small hole of each eye at the upper left.",
+  "Slide the back piece into its groove from behind.",
+  "Glue in the side fins, pointing back.",
+  "Lay the belly in the ring, flat side up and short straight edge to the front.",
+  "Stand the light on it and lower the fish over the light.",
+]
 steps = [
   "Glue the mouth into its hole and the eyes into their rims, each with its small hole at the upper left. When the light is on, that hole is the spark in the eye.",
   "Slide the black back piece into its groove, straight from behind, until its front tip goes under the paper.",

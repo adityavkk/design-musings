@@ -1,9 +1,15 @@
-line = "Push the black drawer in and the white one slides out with the light."
+line = "Push the black drawer in and the white one slides out."
 story = """
 In Kamo, where they make chests of paulownia wood, each drawer starts out slightly too big and is <a href="https://kogeijapan.com/locale/ja_JP/kamokiritansu/">planed down</a> little by little until there is no gap left. It’s said that if you close one drawer of a good chest, the air pushes another one open.
 
 This chest has two drawers, a black one with a white knob and a white one with a black knob. When you push the black one in, the air behind it can only go into the other half, where it pushes the white one out with the light in it. By my sums a quick push of the thumb moves it about four fifths of the way. If you take your time, the air leaks out past the sides and it stops earlier. With the light off the white front is blank except for its knob. A wood-grain pattern is on the inside of the drawer, so it only shows when the light is on. Its lines rise over the black knob as if it were a knot in the wood.
 """
+brief = [
+  "Glue the black knob into the white drawer and the white knob into the black one.",
+  "Switch the light on and lay it in the white drawer, with the flame to the front.",
+  "Slide both drawers in, the white one on the right, and push it shut.",
+  "Push the black drawer in with your thumb.",
+]
 steps = [
   "Glue a knob into the hole in each front, the black one in the white drawer and the white one in the black drawer. Put glue all the way round the pin, so that no air gets out there.",
   "Switch the light on and lay it on its side in the white drawer, from behind, with the flame towards the front.",

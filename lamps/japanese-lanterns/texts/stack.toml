@@ -1,7 +1,13 @@
-line = "Three dumplings on a skewer, with a dark glaze running down the top one. Pull the skewer and the glaze comes off with it."
+line = "Three dumplings on a skewer. Pull it and the glaze comes off."
 story = """
 Mitarashi dumplings are grilled on a skewer and covered in <a href="https://kotobank.jp/word/%E5%BE%A1%E6%89%8B%E6%B4%97%E5%9B%A3%E5%AD%90">a sweet soy glaze</a>. There should be five of them. With five the lamp would be 19 cm tall, and my printer stops at 15, so there are three.
 """
+brief = [
+  "Glue the skewer into the hole in the glaze.",
+  "Stand the light in the dish, with its switch over the hole.",
+  "Lower the dumplings over the light and turn them until they lock.",
+  "Put the glaze on top, longest drip first.",
+]
 steps = [
   "Spread a little glue on the cone at the foot of the skewer and set it into the round hole in the glaze. The cone centres itself.",
   "Stand the light in the ring in the middle of the dish, with its switch over the hole.",

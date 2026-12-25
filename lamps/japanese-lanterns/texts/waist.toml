@@ -1,7 +1,12 @@
-line = "Two soft ovals, one on top of the other, with a round waist in between."
+line = "Two soft ovals. The upper one turns."
 story = """
 Where the two ovals meet both are round, so the upper one turns. A quarter turn takes it from lying across the lower one to lying along it, and it should stay wherever you stop.
 """
+brief = [
+  "Stand the upper half on the lower one and turn it until it drops.",
+  "Stand the light in the foot, with its switch over the hole.",
+  "Set the lamp crossways on the foot and turn it until it locks.",
+]
 steps = [
   "Stand the upper half on the lower one and turn it slowly until it drops by almost 3 mm. It does so in one position only, with the two ovals at 45 degrees to each other. Everywhere else two tabs inside hold it, so you can pick the lamp up by either half.",
   "Switch the light on and stand it in the ring of the foot, with its switch over the hole.",

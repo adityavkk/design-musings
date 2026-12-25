@@ -1,10 +1,16 @@
-line = "A garden lantern with snow on its roof. The snow is the lampshade."
+line = "A garden lantern. The snow on its roof is the lampshade."
 turn = 15
 story = """
 The snow on this lantern is its lampshade. The thin walls that hold it up inside leave six broad channels for the light, and by my sums they draw a six-pointed snow crystal on top. The black roof underneath is a second crystal, which you only see when you lift the snow off.
 
 It is modelled on the yukimi (“snow-viewing”) lantern, the low three- or four-legged lamp set beside ponds in Japanese gardens, with a roof so wide that snow settles on it. In his <a href="https://www.gardenvisit.com/book/landscape_gardening_in_japan_1912/chapter_3_garden_lanterns/snow_scene_lanterns">book on Japanese gardens</a>, Josiah Conder wrote that the Japanese “regard snow scenery as one of the floral displays of the year”.
 """
+brief = [
+  "Stand the white windows in the body, with their six corners up.",
+  "Glue the six posts of the roof onto the corners of the body.",
+  "Switch the light on and lower it through the roof.",
+  "Set the snow on the roof.",
+]
 steps = [
   "Stand the white ring of windows in the body, with its six small corners up.",
   "Put a little glue on the feet and the inner sides of the six posts. Lower the roof over the ring until the posts stand on the corners of the body.",

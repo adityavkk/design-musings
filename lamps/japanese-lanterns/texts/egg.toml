@@ -1,7 +1,11 @@
-line = "A soft-boiled egg in its cup, with the top knocked off. Switch the light on and the cracks in its shell appear."
+line = "A soft-boiled egg. The light shows the cracks in its shell."
 story = """
 In Gulliver’s Travels everybody in Lilliput has to break their eggs at the small end, and a war starts over it. In 1980 Danny Cohen borrowed both sides for <a href="https://www.rfc-editor.org/ien/ien137.txt">an argument about the order of bits</a>, which is where big-endian and little-endian computers come from. This egg stands on its blunt end, so it is a little-endian one.
 """
+brief = [
+  "Stand the light in the cup, with its switch over the hole.",
+  "Lower the egg over the light. Nothing is glued.",
+]
 steps = [
   "Stand the light in the cup, with its switch over the hole.",
   "Lower the egg over the light until it rests in the cup. Nothing is glued and nothing locks, so you can turn it until you like the cracks you see.",

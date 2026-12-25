@@ -1,9 +1,14 @@
-line = "A plain white bowl, until you switch the light on and goldfish swim round its wall."
+line = "A plain white bowl. The light shows goldfish swimming round it."
 story = """
 Before large glass tanks were common, people in Japan kept goldfish in ceramic bowls and <a href="https://www.ndl.go.jp/en/imagebank/column/kingyo">looked at them from above</a>. By day this bowl works the same way, plain white on the outside until you lean over to spot the four black fish inside.
 
 Switch the light on and their shadows show through the wall as if the bowl were glass. Fish and water weed hang from the rim, so if you push the lily pad with a finger, they all swim round. Traditional revolving lanterns used <a href="https://kotobank.jp/word/%E8%B5%B0%E9%A6%AC%E7%81%AF">the warm air of a candle</a> to spin cut-paper figures, while this one turns by hand.
 """
+brief = [
+  "Stand the light in the bowl, with its switch over the hole.",
+  "Lower the rim onto the bowl, fish first, without glue.",
+  "Turn the rim clockwise by the lily pad.",
+]
 steps = [
   "Stand the light in the ring on the floor of the bowl, with its switch over the hole.",
   "Lower the rim onto the bowl, fish first. It needs no glue.",

@@ -1,9 +1,15 @@
-line = "A spinning top with a light inside. Give it a twist and its dots turn into rings of light."
+line = "A spinning top. Its dots turn into rings of light."
 story = """
 When still, 147 small holes sit in spirals across the black lid like sunflower seeds. Spin the stem and each hole traces a circle, turning the lid into seven glowing rings.
 
 In 1765 Patrick d’Arcy <a href="https://mathshistory.st-andrews.ac.uk/Biographies/DArcy/">whirled a glowing coal in the dark</a> and found that it became an unbroken ring at seven or eight turns a second. By my sums a flick of two fingers can give this top about fifteen, and it should stay up by itself above eight. Nobody knows yet how long a printed one will spin.
 """
+brief = [
+  "Sand the tip of the black point smooth.",
+  "Glue the lid onto the body, with their seams on opposite sides.",
+  "Switch the light on and stand it on the point. Wrap paper round it if it is loose.",
+  "Lower the body over the light and turn it clockwise until it grips.",
+]
 steps = [
   "Rub the tip of the black point smooth with fine sandpaper. Glue the lid onto the white body, with its seam opposite the seam of the body.",
   "Switch the light on and stand it on the flat side of the point. If it is narrower than 39 mm, wrap a strip of paper round it so it sits centred, otherwise the top will wobble.",

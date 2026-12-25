@@ -1,9 +1,16 @@
-line = "A round black box, 47 mm high, that pulls out into a lantern."
+line = "A round black box that pulls out into a lantern."
 story = """
 Printed walls don’t fold like paper, so this lantern telescopes. Five white rings sit inside each other in the black box. Pull the halves apart and give a short tug at the end, and the rings should wedge tight enough to stand upright on a table. Press the lid down to collapse it again.
 
 The idea is an old one. Odawara, a stop on the Tokaido road between Edo and Kyoto, was known for a travellers’ lantern with a paper tube that folded up between its two lids until it fitted in a sleeve. The <a href="https://www.city.odawara.kanagawa.jp/encycl/wazabito/chochin.html">city</a> credits a lantern maker named Jinzaemon, and people carried them until pocket torches took over around 1920.
 """
+brief = [
+  "Stand the middle ring on its skirt. Drop an inner ring, an outer ring and a rim over it, with the narrow ends up.",
+  "Add the other three the other way round, the rim first.",
+  "Lift the middle ring until it stops and glue the collar into its end.",
+  "Glue the foot and the lid onto the two rims, not onto the rings.",
+  "Stand the light in the base and screw the lantern onto it.",
+]
 steps = [
   "Stand the middle ring on its skirt. Drop an inner ring, an outer ring and a rim over it, with the narrow ends up and the flat face of the rim up.",
   "Add the other three the other way round, the rim first.",

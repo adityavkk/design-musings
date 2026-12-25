@@ -1,7 +1,13 @@
-line = "A persimmon with a light inside. The leaves come off in one piece, stalk and all."
+line = "A persimmon with a light inside. Its leaves are the lid."
 story = """
 The four stiff leaves on a persimmon are its calyx, and in Japan the dried ones are <a href="https://kotobank.jp/word/%E6%9F%BF%E8%94%95">a remedy for hiccups</a>. Here they are a lid. Lift them by the stalk and the lamp lights the ceiling.
 """
+brief = [
+  "Glue the stalk into the leaves, with its slanting end up.",
+  "Stand the light in the foot, with its switch over the hole.",
+  "Lower the fruit over the light and turn it until it locks.",
+  "Lay the leaves on top, without glue.",
+]
 steps = [
   "Put a little glue in the hole in the leaves and push the stalk in, slanting end up, until its collar fills the hole.",
   "Switch the light on and stand it in the ring of the foot, with its switch over the hole.",

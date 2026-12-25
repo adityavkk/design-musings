@@ -1,9 +1,16 @@
-line = "A pleasure boat with lit windows. It floats level in a bowl of water."
+line = "A pleasure boat with lit windows. It should float."
 story = """
 This small yakatabune is built around a tea light and should float. By my sums it sits 14 mm deep in a bowl of water, rights itself when nudged, and can lean 17 degrees before water reaches the rail. With the light on, horizontal lines show behind the barred cabin windows.
 
 Real yakatabune were roofed pleasure boats for evenings on the river. A court diary mentions two as early as 1017, and by the 1650s a Sumida river boat could carry nine rooms and a kitchen. A comic verse compares such a boat to a mountain crawling out.
 """
+brief = [
+  "Float the empty hull for an hour. If it leaks, varnish the inside.",
+  "Glue the window walls onto the paper box, end walls first.",
+  "Glue the cabin into the deck.",
+  "Switch the light on and stand it in the hull.",
+  "Lay the roof on, with its longer overhang to the bow.",
+]
 steps = [
   "Float the empty hull in a bowl for an hour. If it lets water in, brush the inside with clear varnish and let it dry.",
   "Stand the paper box and the four window walls on a table, wide band down. Glue the walls to the box, end walls first, with the side that lay on the print bed against the paper.",

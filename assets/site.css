@@ -224,29 +224,10 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .big, .piece :is(h1, h2) { font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem); line-height: 1.1; letter-spacing: -0.019em; }
 .big a { text-underline-offset: 0.14em; }
 .frame p + p { margin-top: calc(var(--line) / 2); }
-/* An index: the name, what it is, and in the margin who makes it and where. */
-.liked { grid-column: 1 / -1; margin-top: 0.9rem; }
-.liked li { display: grid; grid-template-columns: var(--name) calc(var(--measure) - var(--name)) calc(var(--gap) + var(--margin)); grid-template-rows: auto 1fr; align-items: baseline; padding-block: 0.4rem; --name: 11.5rem; }
-.liked li > :is(a, span) { grid-row: 1 / span 2; padding-right: 1rem; font-size: 1.1875rem; line-height: 1.5rem; text-wrap: balance; }
-.liked p { margin: 0; font-size: 1.0625rem; line-height: 1.5rem; color: var(--ink-2); text-wrap: pretty; }
-.liked .aside { grid-column: 3; margin: 0 0 0 var(--gap); }
-/* Many names at once, in columns: what it is called, who made it and where, one sentence. */
-.names { grid-column: 1 / -1; }
+/* Many names at once, in columns: what it is called, and who made it. */
+.frame > .names { grid-column: 1 / -1; margin-top: calc(var(--line) / 2); }
 .names li { break-inside: avoid; padding-block: 0.45rem; text-wrap: pretty; }
 .names li > span { display: block; font-size: 0.9375rem; color: var(--ink-3); }
-.frame .names p { margin: 0; color: var(--ink-2); }
-/* With a picture in the margin, who and where moves under the sentence. */
-@media (width >= 62.5em) {
-  .margin + .liked { grid-column: 1; }
-  .margin + .liked li { grid-template-columns: var(--name) minmax(0, 1fr); }
-  .margin + .liked .aside { grid-column: 2; margin: 0.1rem 0 0; color: var(--ink-3); }
-}
-/* A picture beside the text it belongs to. */
-.margin { grid-column: 2; grid-row: span 2; margin-top: calc(var(--line) / 2 + 0.45rem); }
-.margin img { width: 100%; height: auto; }
-.margin figcaption { margin-top: 0.6rem; font-size: 0.9375rem; line-height: 1.25rem; color: var(--ink-3); text-wrap: pretty; }
-.top { padding-bottom: calc(var(--sect) * 0.75); }
-.top .aside { align-self: end; }
 .shelf { display: grid; }
 .shelf canvas { width: 100%; aspect-ratio: 1 / 1.16; }
 .shelf .name { display: flex; justify-content: center; gap: 0.6rem; font-size: 1rem; line-height: 1.5rem; text-align: center; text-wrap: balance; }
@@ -255,7 +236,6 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 /* A shelf of small objects in as few rows as fit, and objects to handle: the words choose what the thread pulls.
    The page counts how many go in a row, so that the last row is nearly full. */
 .shelf.row { --in-a-row: var(--wide, 8); grid-template-columns: repeat(var(--in-a-row), minmax(0, 1fr)); gap: 1rem clamp(0.5rem, 1.5vw, 1.5rem); }
-.frame > .shelf.row, .frame > .photo { grid-column: 1 / -1; margin-top: calc(var(--line) * 1.25); }
 .shelf a[data-key] { display: block; text-decoration-color: transparent; -webkit-tap-highlight-color: transparent; }
 .shelf a[data-key]:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 
@@ -272,7 +252,16 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .frame .labels + h3 { margin-top: calc(var(--line) * 2); }
 .frame h3 span { color: var(--ink-3); }
 
+/* A page of lanterns shows the gallery, or the one lantern that the address names. */
+.lanterns > .piece:not(:target), .lanterns:has(> .piece:target) > .gallery { display: none; }
+.lanterns > :target { scroll-margin-top: 100vh; } /* the page stays at its top */
+.back { display: none; }
+body:has(.lanterns > .piece:target) .back { display: inline; }
+.gallery .frame { margin-top: var(--sect); padding-bottom: var(--line); }
+.gallery .frame > p { align-self: baseline; }
+
 .piece { display: grid; grid-template: auto 1fr / minmax(0, 24rem) minmax(0, 1fr); column-gap: clamp(2rem, 6vw, 6rem); padding-top: calc(var(--sect) * 1.4); scroll-margin-top: calc(var(--sect) * -1.1); }
+.lanterns .piece { padding-top: clamp(0.5rem, 3svh, 2rem); }
 .piece h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.16em 0.42em; }
 .piece h2 span { font-size: 0.6em; letter-spacing: 0.04em; color: var(--ink-3); white-space: nowrap; }
 .piece .line { margin-top: 0.7rem; font-size: 1.3125rem; line-height: 1.75rem; color: var(--ink-2); text-wrap: balance; }
@@ -280,6 +269,8 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .slot { position: relative; flex: 1; min-height: 0; }
 .slot > * { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 260ms var(--ease); }
 .slot:not(.live) > object-view, .slot.live > canvas { opacity: 0; }
+.lanterns .bench { height: clamp(24rem, 100svh - 12.25rem, 48rem); }
+.bench[data-src]:not(.pulled) .thread { visibility: hidden; }
 .words { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.4rem; padding-top: 0.75rem; font-size: 1.0625rem; }
 .flat .bench[data-src] :is(.thread, [data-pull]) { display: none; }
 /* The bold word is wider: keep its room free, so that nothing moves when it is pressed. */
@@ -314,8 +305,11 @@ select { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; b
 select:hover { color: var(--signal); text-decoration-color: currentColor; }
 .dial .caption { min-height: 2.8125rem; } /* two lines, so that nothing jumps when the text gets longer */
 .caption { min-height: 1.40625rem; text-align: center; font-variant-numeric: lining-nums tabular-nums; }
-.about { padding-top: 1.1rem; }
+.about { display: flex; flex-direction: column; align-items: start; padding-top: 1.1rem; }
 .about p + p { margin-top: calc(var(--line) / 2); }
+.lanterns .about { gap: 0.5rem; }
+.lanterns .about :is(p, details) { margin: 0; }
+.lanterns .about .next { margin-top: auto; padding-top: var(--line); }
 .about > .small { margin-top: 1rem; color: var(--ink-3); }
 .about details { margin-top: 0.7rem; }
 .about summary { display: inline-block; cursor: pointer; list-style: none; }
@@ -373,31 +367,37 @@ main { flex: 1; overflow-x: clip; }
 
 @media (width < 62.5em) {
   .frame { grid-template-columns: minmax(0, var(--measure)); }
-  .aside, .margin { grid-column: 1; margin-top: calc(var(--line) / 2); }
-  .margin { grid-row: auto; max-width: 20rem; }
-  .liked li { grid-template-columns: var(--name) minmax(0, calc(var(--measure) - var(--name))); }
-  .liked .aside { grid-column: 2; margin: 0.1rem 0 0; color: var(--ink-3); }
+  .aside { grid-column: 1; margin-top: calc(var(--line) / 2); }
   .shelf.row { --in-a-row: var(--middling, 5); }
   .labels { --row: var(--middling); }
   .piece { grid-template: auto / minmax(0, var(--measure)); }
-  .bench { grid-area: auto; position: static; height: auto; }
+  .bench, .lanterns .bench { grid-area: auto; position: static; height: auto; }
+  .bench[data-src] :is(.thread, .caption) { display: none; } /* they take room only while they have something to do */
+  .bench.pulled .thread, .bench[data-src] .caption:not(:empty) { display: block; }
   .slot { flex: none; width: 100%; aspect-ratio: 1 / 1.05; max-height: max(13rem, calc(100svh - 9rem)); margin-top: 0.5rem; } /* with the phone on its side the words still fit under the lamp */
   .caption { min-height: 2.8125rem; }
   .words { font-size: 1rem; column-gap: 1.1rem; }
 }
 @media (width < 22em) { .dial .caption { min-height: 4.21875rem; } }
+/* Four words that do not fit in one row stand two and two, and the lantern leaves room for them and the thread. */
+@media (width < 30em) {
+  .lanterns .slot { max-height: max(13rem, calc(100svh - 19.75rem)); }
+  .lanterns .words::after { content: ''; flex-basis: 100%; order: 1; }
+  .lanterns .words :nth-child(n + 3) { order: 2; }
+}
 @media (width < 40em) {
-  .liked li { display: block; padding-block: 0.6rem; }
   .shelf.row { --in-a-row: 3; }
   .labels { --row: var(--narrow); }
   .labels .name { font-size: 1rem; }
   .shelf .name { flex-direction: column; align-items: center; gap: 0; line-height: 1.3rem; padding-top: 0.3rem; }
   .masthead { padding-block: 0.625rem; font-size: 1.25rem; }
-  .masthead:has(.here ~ .here) .name { display: none; }
+  .masthead:has(.here ~ .here) .name, body:has(.lanterns > .piece:target) .here:not(.back) { display: none; }
+  .masthead .back { text-decoration-color: var(--ink-3); }
   .plate canvas { height: auto; aspect-ratio: 1 / 1.27; }
   .ways { display: grid; grid-template-columns: auto auto; gap: 0.5rem 1rem; padding-block: 1rem 0.5rem; font-size: clamp(1rem, 5.2vw, 1.6875rem); line-height: 2.25rem; }
   .frame > .sets { grid-template-columns: 1fr; }
 }
+@media (width < 24em) { .masthead { font-size: 1.125rem; } } /* the way back and the lights in one line */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

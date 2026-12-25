@@ -1,9 +1,15 @@
-line = "A paper drum between two flat black caps, with a hoop to carry it by."
+line = "A paper drum with a hoop to carry it by."
 story = """
 The old <a href="https://kotobank.jp/word/%E7%AE%B1%E6%8F%90%E7%81%AF">box lantern</a> is a paper cylinder between two flat round caps. Fold it and all the paper disappears into the caps, so you are left holding a box.
 
 My paper is plastic and doesn’t fold, but the handle does. The hoop is half of the upper rim, so when you lay it down the rim is whole again.
 """
+brief = [
+  "Glue the paper into the groove under the cap.",
+  "Click the hoop into the holes in the rim, without glue.",
+  "Stand the light in the foot, with its switch over the hole.",
+  "Lower the paper over the light and turn it until it locks.",
+]
 steps = [
   "Put a thin line of glue into the round groove under the cap and press the upper edge of the paper into it. Turn the seam of the paper to the side where the rim is whole.",
   "Pull the ends of the hoop about 2 mm outwards and let its two pins click into the holes in the rim. The small flat for your fingernail, in the middle of the hoop, faces the side where the rim is missing. This joint gets no glue.",

@@ -1,7 +1,13 @@
-line = "A pear that stands a little crooked, whichever way you turn it."
+line = "A crooked pear. Turn it and it leans the other way."
 story = """
 This pear leans by 13 degrees. Its foot is round and the pear isn’t fixed to it, so you can turn it to lean the other way, towards the wall or away from its neighbour on the shelf.
 """
+brief = [
+  "Glue the stalk into the cap.",
+  "Glue the cap onto the pear, with the stalk leaning the same way.",
+  "Stand the light in the foot, with its switch over the hole.",
+  "Lower the pear over the light, without glue.",
+]
 steps = [
   "Put a drop of glue into the square hole in the cap and push the stalk in.",
   "Run a little glue round the groove under the cap and press the cap onto the rim of the pear. Before the glue sets, turn it so that the stalk leans the same way as the pear.",
