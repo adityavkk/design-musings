@@ -350,7 +350,7 @@ main { flex: 1; overflow-x: clip; }
   .masthead { padding-block: 0.625rem; font-size: 1.25rem; }
   .masthead:has(.here ~ .here) .name, body:has(.lanterns > .piece:target) .here:not(.back) { display: none; }
   .masthead .back { text-decoration-color: var(--ink-3); }
-  .plate canvas { height: auto; aspect-ratio: 1 / 1.27; }
+  .plate canvas { height: clamp(17rem, 100svh - 14.25rem, (100vw - 2 * var(--gutter)) * 1.27); } /* the front page fits on the screen */
   .ways { display: grid; grid-template-columns: auto auto; gap: 0.5rem 1rem; padding-block: 1rem 0.5rem; font-size: clamp(1rem, 5.2vw, 1.6875rem); line-height: 2.25rem; }
   .frame > .sets { grid-template-columns: 1fr; }
 }
