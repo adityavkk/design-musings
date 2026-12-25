@@ -139,7 +139,6 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 
 .skip { position: absolute; left: var(--gutter); top: 0.4rem; z-index: 9; background: var(--paper); transform: translateY(-300%); }
 .skip:focus { transform: none; }
-.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .small { font-size: 0.9375rem; line-height: 1.40625rem; color: var(--ink-2); }
 .num { font-variant-numeric: lining-nums tabular-nums; }
 
@@ -166,7 +165,7 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 
 /* ---- the cover ---- */
 .plate { position: relative; }
-.plate canvas { position: relative; width: 100%; height: clamp(21rem, 66svh, 46rem); }
+.plate canvas { position: relative; width: 100%; height: clamp(20rem, 100svh - 17rem, 44rem); }
 /* The light on the table runs on to both sides of the window. */
 .plate .table { position: absolute; inset: 0 auto auto calc(50% - 50vw); width: 100vw; max-width: none; mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
 .plate .cells { position: absolute; inset: 0 var(--gutter); overflow: clip; overflow-clip-margin: 0.5rem; }
@@ -200,9 +199,14 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 }
 .tag b { display: block; font-size: 1.125rem; font-weight: 490; color: var(--ink); }
 .up .tag { opacity: 1; }
-.hint { padding-top: 0.7rem; }
-.for-touch { display: none; }
-@media (hover: none) { .for-touch { display: inline; } .for-mouse { display: none; } }
+
+/* The ways on from the front page, and the two sets of lanterns with a picture each. */
+.ways { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.5rem; }
+.ways, .sets .name { font-size: 1.6875rem; line-height: 2.25rem; font-weight: 365; letter-spacing: -0.012em; }
+.frame > .sets { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(1.5rem, 6vw, 6rem); margin-top: var(--line); }
+.sets a { display: block; text-decoration-color: transparent; }
+.sets .name { display: block; margin-top: 0.5rem; text-decoration: underline 1px var(--ink-3); text-underline-offset: 0.2em; }
+.sets a:hover .name { text-decoration-color: currentColor; }
 
 /* ---- a project ---- */
 .frame { display: grid; grid-template-columns: var(--measure) var(--margin); column-gap: var(--gap); justify-content: start; align-content: start; }
@@ -212,6 +216,7 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .title { font-size: clamp(2.125rem, 1.2rem + 3.2vw, 4.25rem); letter-spacing: -0.025em; line-height: 1.04; padding-top: clamp(0.75rem, 4svh, 2.5rem); }
 .deck { margin-top: 1rem; font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.5rem); line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 .frame h2 { margin-top: var(--sect); }
+.frame:last-child { padding-bottom: var(--sect); }
 .frame h2 + p { margin-top: calc(var(--line) / 2); }
 .frame h2:not(.big), .frame h3 { font-size: 1.6875rem; line-height: 1.875rem; font-weight: 440; }
 .frame h3 { margin-top: var(--line); font-size: 1.4rem; }
@@ -242,7 +247,7 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .margin figcaption { margin-top: 0.6rem; font-size: 0.9375rem; line-height: 1.25rem; color: var(--ink-3); text-wrap: pretty; }
 .top { padding-bottom: calc(var(--sect) * 0.75); }
 .top .aside { align-self: end; }
-.shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem) clamp(0.75rem, 2.5vw, 2.25rem); }
+.shelf { display: grid; }
 .shelf canvas { width: 100%; aspect-ratio: 1 / 1.16; }
 .shelf .name { display: flex; justify-content: center; gap: 0.6rem; font-size: 1rem; line-height: 1.5rem; text-align: center; text-wrap: balance; }
 .shelf .name span { color: var(--ink-3); }
@@ -254,18 +259,18 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .shelf a[data-key] { display: block; text-decoration-color: transparent; -webkit-tap-highlight-color: transparent; }
 .shelf a[data-key]:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 
-/* Lamps by other people: each stands on a shelf above its label, as in a museum. */
-.labels { --unit: 1.45px; --tall: calc(var(--high) * var(--unit)); grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.25rem 0; margin-top: 1.25rem; }
-.labels.four { --unit: 1.75px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Lamps by other people: each stands on a shelf above its label, as in a museum. The page gives the size of the largest
+   lamp of a shelf, --high by --broad. A shelf draws at --most pixels for a unit, or as large as its columns allow. */
+.labels { --row: var(--wide); --unit: min(var(--most, 1.45px), ((100vw - 2 * var(--gutter)) / var(--row) - 1.5rem) / var(--broad)); --tall: calc(var(--high) * var(--unit)); grid-column: 1 / -1; grid-template-columns: repeat(var(--row), minmax(0, 1fr)); gap: 2.25rem 0; margin-top: 1.25rem; }
 .labels li { position: relative; padding-right: 1.5rem; }
 .labels li::before { content: ''; position: absolute; inset: var(--tall) 0 auto; border-top: 1px solid var(--rule); }
 .labels a { text-decoration: none; }
 .labels canvas { width: calc(100% + 4rem); max-width: none; height: var(--tall); aspect-ratio: auto; margin-inline: -2rem; pointer-events: none; }
 .labels .name { display: inline-block; max-width: 100%; margin-top: 0.75rem; overflow-wrap: anywhere; text-align: start; font-size: 1.125rem; line-height: 1.4rem; text-decoration: underline 1px var(--ink-3); text-underline-offset: 0.2em; }
 .labels a:is(:hover, :focus-visible) .name { text-decoration-color: currentColor; }
-.labels p { margin: 0.35rem 0 0; font-size: 0.9375rem; line-height: 1.3rem; color: var(--ink-2); text-wrap: pretty; }
-.labels li .aside { margin-top: 0.2rem; color: var(--ink-3); }
-.frame :is(.labels, .liked) + h3 { margin-top: calc(var(--line) * 2); }
+.labels p { margin: 0.1rem 0 0; font-size: 0.9375rem; line-height: 1.3rem; color: var(--ink-3); }
+.frame .labels + h3 { margin-top: calc(var(--line) * 2); }
+.frame h3 span { color: var(--ink-3); }
 
 .piece { display: grid; grid-template: auto 1fr / minmax(0, 24rem) minmax(0, 1fr); column-gap: clamp(2rem, 6vw, 6rem); padding-top: calc(var(--sect) * 1.4); scroll-margin-top: calc(var(--sect) * -1.1); }
 .piece h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.16em 0.42em; }
@@ -304,9 +309,6 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .times :is(th, td):last-child { padding-right: 0; }
 .sideways { overflow-x: auto; } /* with large letters on a small screen */
 .sideways + p { margin-top: calc(var(--line) / 2); }
-.now canvas { width: 100%; aspect-ratio: 1; }
-.now a { display: block; }
-@media (width >= 62.5em) { .now { grid-row: 1 / span 4; margin-top: var(--sect); } }
 /* A choice inside a sentence. */
 select { appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; field-sizing: content; text-decoration: underline 1px var(--ink-3); text-underline-offset: 0.2em; }
 select:hover { color: var(--signal); text-decoration-color: currentColor; }
@@ -327,16 +329,12 @@ select:hover { color: var(--signal); text-decoration-color: currentColor; }
 
 /* One table, photographed by day and with the lights off. The dark picture lies on the light one and has the colour of
    the dark page along its edges, so both fade together with the page. */
-.photo { margin-top: calc(var(--line) * 1.5); }
-.photo > div { display: grid; }
-.photo picture { grid-area: 1 / 1; }
-.photo img { width: 100%; height: auto; }
+.photo { display: grid; }
+.photo img { grid-area: 1 / 1; width: 100%; height: auto; }
 .photo .lit { opacity: 0; }
 @media screen { :root[data-theme='dark'] .photo .lit { opacity: 1; } }
 @media screen and (prefers-color-scheme: dark) { :root:not([data-theme='light']) .photo .lit { opacity: 1; } }
 .switching .photo .lit { transition: opacity 600ms var(--ease); }
-.photo figcaption { margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.25rem; color: var(--ink-2); }
-.photo .word { margin-left: 0.6rem; }
 
 /* A bead on a thread. */
 .thread { appearance: none; width: min(100%, 26rem); height: 2.75rem; margin: 0 auto; background: none; cursor: grab; touch-action: pan-y; --bead: 1.5rem; }
@@ -379,10 +377,8 @@ main { flex: 1; overflow-x: clip; }
   .margin { grid-row: auto; max-width: 20rem; }
   .liked li { grid-template-columns: var(--name) minmax(0, calc(var(--measure) - var(--name))); }
   .liked .aside { grid-column: 2; margin: 0.1rem 0 0; color: var(--ink-3); }
-  .shelf { grid-template-columns: repeat(3, 1fr); }
   .shelf.row { --in-a-row: var(--middling, 5); }
-  .labels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .labels.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .labels { --row: var(--middling); }
   .piece { grid-template: auto / minmax(0, var(--measure)); }
   .bench { grid-area: auto; position: static; height: auto; }
   .slot { flex: none; width: 100%; aspect-ratio: 1 / 1.05; max-height: max(13rem, calc(100svh - 9rem)); margin-top: 0.5rem; } /* with the phone on its side the words still fit under the lamp */
@@ -392,21 +388,22 @@ main { flex: 1; overflow-x: clip; }
 @media (width < 22em) { .dial .caption { min-height: 4.21875rem; } }
 @media (width < 40em) {
   .liked li { display: block; padding-block: 0.6rem; }
-  .shelf { grid-template-columns: repeat(2, 1fr); }
   .shelf.row { --in-a-row: 3; }
-  .labels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .labels.four { --unit: 1.45px; }
-  .labels li { padding-right: 1.25rem; }
+  .labels { --row: var(--narrow); }
+  .labels .name { font-size: 1rem; }
   .shelf .name { flex-direction: column; align-items: center; gap: 0; line-height: 1.3rem; padding-top: 0.3rem; }
   .masthead { padding-block: 0.625rem; font-size: 1.25rem; }
-  .plate canvas { height: clamp(20rem, 60svh, 32rem); }
+  .masthead:has(.here ~ .here) .name { display: none; }
+  .plate canvas { height: auto; aspect-ratio: 1 / 1.27; }
+  .ways { display: grid; grid-template-columns: auto auto; gap: 0.5rem 1rem; padding-block: 1rem 0.5rem; font-size: clamp(1rem, 5.2vw, 1.6875rem); line-height: 2.25rem; }
+  .frame > .sets { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 /* On paper there is nothing to press, and a drawing made for the dark is turned into its negative. */
 @media print {
-  .lights, .words, .thread, .caption, .hint, .plate .table { display: none; }
+  .lights, .words, .thread, .caption, .plate .table { display: none; }
   canvas { object-fit: contain; }
   .night canvas { filter: invert(1) hue-rotate(180deg); }
   .bench { position: static; height: auto; }

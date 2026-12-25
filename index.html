@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design musings, Aditya</title>
-<meta name="description" content="Small objects I design for a 3D printer, plus lamps I like.">
+<meta name="description" content="Small lanterns to print, and lamps I like.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Design musings">
-<meta property="og:description" content="Small objects I design for a 3D printer, plus lamps I like.">
+<meta property="og:description" content="Small lanterns to print, and lamps I like.">
 <meta property="og:url" content="https://adityavkk.github.io/design-musings/">
-<meta property="og:image" content="https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/img/share-lit.jpg">
-<meta property="og:image:alt" content="Small printed lamps standing together in the dark, all of them lit.">
+<meta property="og:image" content="https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/img/twelve-share-lit.jpg">
+<meta property="og:image:alt" content="Twelve small lanterns standing together in the dark, all of them lit.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fafafa">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
 <script>try { const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t } catch {}</script>
 <link rel="stylesheet" href="assets/site.css">
-<noscript><style>.plate, .now, .shelf canvas, .needs-script { display: none }</style></noscript>
+<noscript><style>.plate { display: none }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#musings">Skip the drawing</a>
@@ -27,50 +27,24 @@
   <button class="lights word" type="button" hidden>Lights off</button>
 </header>
 <main>
-  <section class="plate scene wide" aria-label="Lamps standing together on a table" data-rings="lamps/japanese-lanterns/rings.json" data-wide="bonbori -376 307 10, musubibumi -200 307 0, kumo -62 307 -14, yukimi 93 307 14, sudare 216 307 0, hotaru 305 307 -30, odawara 400 307 0, hozuki -300 132 20, chahakobi -126 122 50, fugu 18 122 46, teru 168 124 25, usagi 360 134 -28, koma -196 -63 0, kingyo -50 -63 0, ariake 95 -63 -30, yakata 261 -63 18, noren -316 -244 0, kiridansu -148 -248 18, yukiguni 18 -248 -30, kotatsu 185 -248 10, goban 352 -240 20" data-narrow="kumo -62 490 -14, bonbori 98 480 10, hozuki 20 300 20, chahakobi -100 210 50, usagi 95 142 -28, kingyo -35 10 0, goban -78 -300 20, noren 82 -245 0">
+  <section class="plate scene wide" aria-label="Twelve small lanterns on a table" data-rings="lamps/japanese-lanterns/studies/rings.json" data-wide="pear -300 330 16, drum -178 330 20, stack -58 330 24, dome 62 330 24, square 180 330 24, handbell 296 330 24, pebble -352 0 16, gourd -232 0 24, egg -118 0 24, saucer 2 0 24, orchard 128 0 26, waist 246 0 75" data-narrow="drum -139 980 20, stack -52 980 24, dome 46 980 24, square 137 980 24, gourd -141 451 24, saucer -40 451 24, pear 54 451 16, handbell 142 451 24, pebble -138 0 16, egg -45 0 24, orchard 45 0 26, waist 141 0 75">
     <canvas aria-hidden="true"></canvas>
-    <nav class="cells" aria-label="Lamps"></nav>
+    <nav class="cells" aria-label="Twelve lanterns"></nav>
   </section>
-  <noscript><figure class="photo wide"><img src="lamps/japanese-lanterns/img/family-day.webp" width="2400" height="920" alt="Small printed lamps standing together on a table"></figure></noscript>
-  <div class="frame musing" id="musings">
-    <h2 class="big"><a href="lamps/">Lamps</a></h2>
-    <p class="deck">Lamps I like and small ones I design for a 3D printer, including <a href="lamps/japanese-lanterns/">Japanese lanterns</a>.</p>
-    <p class="aside needs-script">
-      <span class="for-mouse">Hover over a lamp to light it, or tab to one and use the arrow keys. The lines on the table connect points of equal brightness.</span>
-      <span class="for-touch">Tap a lamp to light it, and tap again to open it. The lines on the table connect points of equal brightness.</span>
-    </p>
-  </div>
-  <div class="frame musing" id="twelve">
-    <h2 class="big"><a href="lamps/japanese-lanterns/studies/">Twelve paper lanterns</a></h2>
-    <p class="deck">This is the set I started with. My first twelve followed Annie Tang’s December set, so I redrew them all with shapes of my own and added 3D models and print files.</p>
-    <ul class="shelf row" data-rings="lamps/japanese-lanterns/studies/rings.json" style="--wide: 6; --middling: 4">
-      <li><a data-key="drum" data-turn="24" href="lamps/japanese-lanterns/studies/#drum"><canvas aria-hidden="true"></canvas><span class="name">Drum</span></a></li>
-      <li><a data-key="pear" data-turn="16" href="lamps/japanese-lanterns/studies/#pear"><canvas aria-hidden="true"></canvas><span class="name">Leaning Pear</span></a></li>
-      <li><a data-key="gourd" data-turn="24" href="lamps/japanese-lanterns/studies/#gourd"><canvas aria-hidden="true"></canvas><span class="name">Double Gourd</span></a></li>
-      <li><a data-key="saucer" data-turn="24" href="lamps/japanese-lanterns/studies/#saucer"><canvas aria-hidden="true"></canvas><span class="name">Flying Saucer</span></a></li>
-      <li><a data-key="pebble" data-turn="16" href="lamps/japanese-lanterns/studies/#pebble"><canvas aria-hidden="true"></canvas><span class="name">Pebble</span></a></li>
-      <li><a data-key="stack" data-turn="24" href="lamps/japanese-lanterns/studies/#stack"><canvas aria-hidden="true"></canvas><span class="name">Triple Stack</span></a></li>
-      <li><a data-key="egg" data-turn="24" href="lamps/japanese-lanterns/studies/#egg"><canvas aria-hidden="true"></canvas><span class="name">Tall Egg</span></a></li>
-      <li><a data-key="dome" data-turn="24" href="lamps/japanese-lanterns/studies/#dome"><canvas aria-hidden="true"></canvas><span class="name">Pleated Dome</span></a></li>
-      <li><a data-key="orchard" data-turn="26" href="lamps/japanese-lanterns/studies/#orchard"><canvas aria-hidden="true"></canvas><span class="name">Orchard</span></a></li>
-      <li><a data-key="handbell" data-turn="24" href="lamps/japanese-lanterns/studies/#handbell"><canvas aria-hidden="true"></canvas><span class="name">Handbell</span></a></li>
-      <li><a data-key="square" data-turn="24" href="lamps/japanese-lanterns/studies/#square"><canvas aria-hidden="true"></canvas><span class="name">Square Lantern</span></a></li>
-      <li><a data-key="waist" data-turn="75" href="lamps/japanese-lanterns/studies/#waist"><canvas aria-hidden="true"></canvas><span class="name">Soft Waist</span></a></li>
+  <noscript><figure class="photo wide"><img src="lamps/japanese-lanterns/img/twelve-day.webp" width="2400" height="920" alt="Twelve small lanterns on a table"></figure></noscript>
+  <nav class="wide" id="musings" aria-label="Musings">
+    <ul class="ways">
+      <li><a href="lamps/japanese-lanterns/studies/">Twelve lanterns</a></li>
+      <li><a href="lamps/japanese-lanterns/">Twenty-one more</a></li>
+      <li><a href="lamps/#like">Lamps I like</a></li>
+      <li><a href="sundial/">A sundial</a></li>
     </ul>
-  </div>
-  <div class="frame musing" id="sundial">
-    <h2 class="big"><a href="sundial/">A sundial for one place</a></h2>
-    <p class="deck">A printable pocket sundial calculated for your latitude. Turn it in the sun until the shadow points at today’s date. The ring at the end of the shadow is the hour.</p>
-    <figure class="margin now"><a href="sundial/" tabindex="-1" aria-hidden="true"><canvas></canvas></a><figcaption></figcaption></figure>
-  </div>
+  </nav>
 </main>
 <footer class="colophon">
-  <p>Every drawing here comes from code.</p>
-  <a href="https://github.com/adityavkk/design-musings">Source and print files</a>
+  <a href="https://github.com/adityavkk/design-musings">GitHub</a>
 </footer>
 <script type="module" src="assets/js/lights.js"></script>
 <script type="module" src="assets/js/table.js"></script>
-<script type="module" src="assets/js/shelf.js"></script>
-<script type="module" src="sundial/now.js"></script>
 </body>
 </html>

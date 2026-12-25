@@ -34,7 +34,7 @@ The dial uses old Japanese seasonal hours, splitting dawn to dusk into six equal
 | `dial.js` | Sun, shadow, dial drawing and solid geometry. Needs no browser. |
 | `letters.js`, `solid.js` | Dial lettering and converting outlines into solids. |
 | `sky.js` | Sun position for a place and time. |
-| `draw.js`, `page.js`, `now.js` | The sundial page and the live mini dial on the front page. |
+| `draw.js`, `page.js` | The sundial page. |
 | `places.js`, `seasons.json` | Town list and names of the 72 seasons. |
 | `build.mjs` | Writes the print files, 3D viewer data and drawings. |
 | `check.py` | Checks the print files: closed meshes, flat on the bed, line and gap widths, ring positions. |

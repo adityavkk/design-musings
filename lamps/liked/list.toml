@@ -1,9 +1,10 @@
-# The lamps I like. draw.py draws them, and page.py writes this list into ../index.html.
-# A lamp needs a key (the name of its drawing), a name, a link and a sentence or two. The maker is optional.
+# The lamps I like. draw.py draws them, and page.py writes this list into ../index.html and README.md.
+# A lamp needs a key (the name of its drawing), a name, a link and a text. The page shows the name and the maker. The text,
+# the place and the lamp that is `shown` for a studio or a shop go into README.md. `by` names the maker of a whole group.
 
 [[group]]
 title = "Indian architectural lamps"
-intro = 'Six table lamps by <a href="https://esmaric.in/product-category/miniature-architectural-lamps/">Esmaric</a>, a self-taught maker of miniatures in New Delhi.'
+by = ["Esmaric", "https://esmaric.in/product-category/miniature-architectural-lamps/", "A self-taught maker of miniatures in New Delhi."]
 unit = 2
 
 [[group.lamp]]
@@ -44,7 +45,7 @@ text = "A North Indian temple in miniature, from plinth to spire. The maker left
 
 [[group]]
 title = "Japanese-inspired and printable"
-intro = 'From <a href="https://tangentobjects.com/">Tangent Objects</a>, Annie Tang’s shop in California. You print them yourself.'
+by = ["Annie Tang", "https://tangentobjects.com/", "Print files from Tangent Objects, a shop in California."]
 
 [[group.lamp]]
 key = "advent"
@@ -78,144 +79,164 @@ key = "parabola"
 name = "Parabola"
 url = "https://opaquestudio.in/products/parabola-floor-lamp"
 text = "A narrow teak arch with handmade green ceramic tiles set into both legs and a white globe light on top."
-maker = "Opaque Studio, Greater Noida"
+maker = "Opaque Studio"
+place = "Greater Noida"
 
 [[group.lamp]]
 key = "royal-palm"
 name = "Royal Palm"
 url = "https://www.gulmoharlane.com/products/the-royal-palm-lamp-stand-antique-brass"
 text = "A metal stand in an antique brass finish, shaped like a palm with a scaly trunk and curved leaves below the bulb."
-maker = "Gulmohar Lane, Jaipur"
+maker = "Gulmohar Lane"
+place = "Jaipur"
 
 [[group.lamp]]
 key = "nila"
 name = "Nila"
 url = "https://www.instagram.com/kaikraftzbysarita/reel/DgsE6QJI8vR/"
 text = "A Prussian blue glass urn on a reclaimed wood base, under a hand-pleated shade made from a handwoven Kerala sari."
-maker = "Kai Kraftz, Karjat"
+maker = "Kai Kraftz"
+place = "Karjat"
 
 [[group.lamp]]
 key = "chettinad"
 name = "Chettinad Panel Lamps"
 url = "https://tamarindtaless.com/product/chettinad-panel-lamps-reimagined-architectural-woodwork"
 text = "Carved wooden panels salvaged from old Chettinad homes, each turned into a table lamp with a plain linen shade."
-maker = "Tamarind Taless, Noida and Coimbatore"
+maker = "Tamarind Taless"
+place = "Noida and Coimbatore"
 
 [[group.lamp]]
 key = "niraba"
 name = "Niraba"
 url = "https://thisandthat.in/product-category/collections/light/"
 text = "Stitched grass shades on knobbly or looped metal, or on refurbished teak. The studio works in Dhokra metal and Sabai grass."
-maker = "This and That, Ahmedabad. Shown: Rohini."
+maker = "This and That"
+place = "Ahmedabad"
+shown = "Rohini"
 
 [[group.lamp]]
 key = "rabbit"
 name = "Advanced Nature"
 url = "https://www.advancednature.com/pages/lamps"
 text = "Table and floor lamps made from waste and discarded materials, among them a spotted rabbit and a vase of glowing flowers."
-maker = "Pune. Shown: Rabbit 1."
+place = "Pune"
+shown = "Rabbit 1"
 
 [[group.lamp]]
 key = "mushroom"
 name = "Mushroom Floor Lamps"
 url = "https://www.nameplaceanimalthing.com/products/mushroom-floor-lamps-set-of-two"
 text = "Tall mushrooms of hand-stitched fabric over a steel frame, lit from top to bottom so the ribs show as dark lines."
-maker = "Name Place Animal Thing, Mumbai"
+maker = "Name Place Animal Thing"
+place = "Mumbai"
 
 [[group.lamp]]
 key = "cove"
 name = "Length Breadth Height"
 url = "https://www.lxbxh.in/"
 text = "Sculptural lamps in alabaster, clay and Tyvek, from small wall lights to a painted totem of stacked lanterns."
-maker = "Pune. Shown: Cove."
+place = "Pune"
+shown = "Cove"
 
 [[group]]
 title = "Contemporary Indian lighting"
-intro = "Seven studios that make their own lamps, then five shops."
 
 [[group.lamp]]
 key = "delhi-brass"
 name = "Delhi Brass"
 url = "https://delhibrass.com/collections/lighting"
 text = "Brass chandeliers, wall lights and lanterns, cast, forged and assembled in the workshop of a firm founded in 1949."
-maker = "New Delhi. Shown: Pera."
+place = "New Delhi"
+shown = "Pera"
 
 [[group.lamp]]
 key = "nara-livin"
 name = "Nara Livin"
 url = "https://naraliv.in/collections/lighting"
 text = "Simple iron and aluminium shapes, from half-dome shades and tall cones to glowing globes on thin hoops."
-maker = "Moradabad. Shown: Lumo."
+place = "Moradabad"
+shown = "Lumo"
 
 [[group.lamp]]
 key = "3200-bc"
 name = "3200 BC"
 url = "https://the3200bc.com/collections/lighting"
 text = "Metal lamps, most with white globes, from green-patina stacked pebbles and faceted blocks to a wire cage."
-maker = "Moradabad. Shown: Echo."
+place = "Moradabad"
+shown = "Echo"
 
 [[group.lamp]]
 key = "ek-kalakaar"
 name = "Ek Kalakaar"
 url = "https://www.ekkalakaar.com/category-lamps"
 text = "Lamps made from salvaged waste like rotten wood, plywood scraps, metal slag and old PVC pipe."
-maker = "Ahmedabad. Shown: Golden Moon Totem."
+place = "Ahmedabad"
+shown = "Golden Moon Totem"
 
 [[group.lamp]]
 key = "manuhita"
 name = "Manuhita"
 url = "https://manuhita.com/"
 text = "Aluminium lamps ranging from a wide cap glowing over a ball to rock-like cast wall lights."
-maker = "Mumbai. Shown: Joan."
+place = "Mumbai"
+shown = "Joan"
 
 [[group.lamp]]
 key = "nitush-aroosh"
 name = "Nitush & Aroosh"
 url = "https://nitusharoosh.com/product-category/lighting/"
 text = "Crumpled stainless steel lamps, many studded with small blown glass globes that light up."
-maker = "New Delhi. Shown: Molecule."
+place = "New Delhi"
+shown = "Molecule"
 
 [[group.lamp]]
 key = "one-o-one"
 name = "One O One Studios"
 url = "https://oneoonestudios.com/collections/all?filter.p.product_type=Lighting"
 text = "Mostly steel lights, many with alabaster or onyx globes, a few with raku-style tiles or fringes of gold-coloured chain."
-maker = "Mumbai. Shown: Linear Shooting Star."
+place = "Mumbai"
+shown = "Linear Shooting Star"
 
 [[group.lamp]]
 key = "casa-carigar"
 name = "Casa Carigar"
 url = "https://casacarigar.com/categories/lighting"
 text = "A marketplace for Indian furniture and lighting studios. Each lamp’s page names its maker, city and materials."
-maker = "Delhi. Shown: Totem by Collektklove."
+place = "Delhi"
+shown = "Totem by Collektklove"
 
 [[group.lamp]]
 key = "beruru"
 name = "Beruru"
 url = "https://beruru.com/collections/lights"
 text = "A garden and home shop with woven pendant lamps, slatted lanterns and tiered oil lamps of grey granite."
-maker = "Bengaluru. Shown: Luminara."
+place = "Bengaluru"
+shown = "Luminara"
 
 [[group.lamp]]
 key = "gharko"
 name = "Gharko"
 url = "https://gharko.in/collections/lamps-and-lighting"
 text = "A home decor shop with many cordless table lamps, some with a marble or travertine base under a fabric shade."
-maker = "Pune. Shown: Monolith."
+place = "Pune"
+shown = "Monolith"
 
 [[group.lamp]]
 key = "ikiru"
 name = "IKIRU"
 url = "https://ikiru.in/collections/lighting-lamps"
 text = "Pleated shades, woven pendants and brass-finish stands from makers across India."
-maker = "Indore. Shown: Kaiden by Unit - 01 Labs."
+place = "Indore"
+shown = "Kaiden by Unit - 01 Labs"
 
 [[group.lamp]]
 key = "house-of-things"
 name = "The House of Things"
 url = "https://thehouseofthings.com/lighting.html"
 text = "A design shop with lamps by Paul Matter, Shailesh Rajput Studio and many others."
-maker = "Udaipur. Shown: Tulua by Shailesh Rajput Studio."
+place = "Udaipur"
+shown = "Tulua by Shailesh Rajput Studio"
 
 [[group]]
 title = "Retro and functional"
@@ -225,18 +246,20 @@ key = "cosylux"
 name = "COSYLUX floor lamp"
 url = "https://www.amazon.com/dp/B0CR67T65Y"
 text = "A mushroom in rust-red metal. A small bowl hides the bulb, so the light reflects off the white inside of the dome."
-maker = "COSYLUX"
+
 
 [[group.lamp]]
 key = "vastmarke"
-name = "VÄSTMÄRKE"
+name = "VÄST\u00ADMÄRKE" # with a soft hyphen for narrow columns
 url = "https://www.ikea.com/us/en/p/vaestmaerke-wireless-charger-with-lighting-90618432/"
 text = "A shallow white glass bowl with a magnetic phone charger in the middle. Press the charger and light spreads through the glass."
-maker = "IKEA, Älmhult"
+maker = "IKEA"
+place = "Älmhult"
 
 [[group.lamp]]
 key = "litra-beam"
 name = "Litra Beam LX"
 url = "https://www.logitechg.com/en-us/shop/p/litra-beam-lx-led-light"
 text = "A slim desk bar lit on both sides, with white light for your face and coloured light for the space behind."
-maker = "Logitech G, Lausanne"
+maker = "Logitech G"
+place = "Lausanne"

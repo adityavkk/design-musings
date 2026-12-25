@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lamps, design musings</title>
-<meta name="description" content="Lamps I design for a 3D printer, and lamps I like.">
+<meta name="description" content="Small lanterns to print, and lamps I like.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lamps">
-<meta property="og:description" content="Lamps I design for a 3D printer, and lamps I like.">
+<meta property="og:description" content="Small lanterns to print, and lamps I like.">
 <meta property="og:url" content="https://adityavkk.github.io/design-musings/lamps/">
 <meta property="og:image" content="https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/img/share-lit.jpg">
 <meta property="og:image:alt" content="Small printed lamps standing together in the dark, all of them lit.">
@@ -17,10 +17,9 @@
 <link rel="preload" href="../assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
 <script>try { const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t } catch {}</script>
 <link rel="stylesheet" href="../assets/site.css">
-<noscript><style>.plate, .hint, .shelf canvas, .needs-script { display: none }</style></noscript>
+<noscript><style>.shelf canvas { display: none }</style></noscript>
 </head>
 <body>
-<a class="skip" href="#design">Skip the drawing</a>
 <header class="masthead">
   <a class="name" href="https://adityavkk.github.io/">Aditya</a>
   <a class="here" href="../">Design musings</a>
@@ -28,101 +27,81 @@
   <button class="lights word" type="button" hidden>Lights off</button>
 </header>
 <main>
-  <section class="plate wide" aria-label="Top-down outlines of the lamps I design" data-rings="japanese-lanterns/rings.json@1 japanese-lanterns/studies/rings.json@1">
-    <canvas aria-hidden="true"></canvas>
-    <nav class="cells" aria-label="Lamps I design"></nav>
-  </section>
-  <p class="wide small hint">
-    <span class="for-mouse">Each shape above is a lamp seen from the top, drawn from its print layers. The lines around a lit one connect points of equal brightness. Hover over one to see it upright, or tab to it and use the arrow keys.</span>
-    <span class="for-touch">Each shape above is a lamp seen from the top, drawn from its print layers. The lines around a lit one connect points of equal brightness. Tap once to see it upright, and again to open it.</span>
-  </p>
   <section class="frame" id="design">
     <h2 class="big">Lamps I design</h2>
-    <h3><a href="japanese-lanterns/">Japanese lanterns</a></h3>
-    <p>Small lamps for a 3D printer, lit by a battery tea light. Each starts from something Japanese, like a bedside lamp, a river boat or a weather doll. You can turn the models, take them apart and download the print files.</p>
-    <p class="aside">See the <a href="japanese-lanterns/#credits">credits</a> for the makers and older pieces that inspired them.</p>
-    <h3><a href="japanese-lanterns/studies/">Twelve paper lanterns</a></h3>
-    <p>This is the set I started with, and a plainer one. My first twelve followed Annie Tang’s December set, so I drew them all again with shapes of my own. The 3D models, the steps and the print files are all here too.</p>
-    <ul class="shelf row" data-rings="japanese-lanterns/studies/rings.json" style="--wide: 6; --middling: 4">
-      <li><a data-key="drum" data-turn="24" href="japanese-lanterns/studies/#drum"><canvas aria-hidden="true"></canvas><span class="name">Drum</span></a></li>
-      <li><a data-key="pear" data-turn="16" href="japanese-lanterns/studies/#pear"><canvas aria-hidden="true"></canvas><span class="name">Leaning Pear</span></a></li>
-      <li><a data-key="gourd" data-turn="24" href="japanese-lanterns/studies/#gourd"><canvas aria-hidden="true"></canvas><span class="name">Double Gourd</span></a></li>
-      <li><a data-key="saucer" data-turn="24" href="japanese-lanterns/studies/#saucer"><canvas aria-hidden="true"></canvas><span class="name">Flying Saucer</span></a></li>
-      <li><a data-key="pebble" data-turn="16" href="japanese-lanterns/studies/#pebble"><canvas aria-hidden="true"></canvas><span class="name">Pebble</span></a></li>
-      <li><a data-key="stack" data-turn="24" href="japanese-lanterns/studies/#stack"><canvas aria-hidden="true"></canvas><span class="name">Triple Stack</span></a></li>
-      <li><a data-key="egg" data-turn="24" href="japanese-lanterns/studies/#egg"><canvas aria-hidden="true"></canvas><span class="name">Tall Egg</span></a></li>
-      <li><a data-key="dome" data-turn="24" href="japanese-lanterns/studies/#dome"><canvas aria-hidden="true"></canvas><span class="name">Pleated Dome</span></a></li>
-      <li><a data-key="orchard" data-turn="26" href="japanese-lanterns/studies/#orchard"><canvas aria-hidden="true"></canvas><span class="name">Orchard</span></a></li>
-      <li><a data-key="handbell" data-turn="24" href="japanese-lanterns/studies/#handbell"><canvas aria-hidden="true"></canvas><span class="name">Handbell</span></a></li>
-      <li><a data-key="square" data-turn="24" href="japanese-lanterns/studies/#square"><canvas aria-hidden="true"></canvas><span class="name">Square Lantern</span></a></li>
-      <li><a data-key="waist" data-turn="75" href="japanese-lanterns/studies/#waist"><canvas aria-hidden="true"></canvas><span class="name">Soft Waist</span></a></li>
+    <ul class="sets">
+      <li><a href="japanese-lanterns/studies/">
+        <div class="photo">
+          <img class="day" src="japanese-lanterns/img/twelve-tall-day.webp" width="1000" height="1100" alt="">
+          <img class="lit" src="japanese-lanterns/img/twelve-tall-lit.webp" width="1000" height="1100" alt="">
+        </div>
+        <span class="name">Twelve lanterns</span></a></li>
+      <li><a href="japanese-lanterns/">
+        <div class="photo">
+          <img class="day" src="japanese-lanterns/img/family-tall-day.webp" width="1000" height="1100" alt="">
+          <img class="lit" src="japanese-lanterns/img/family-tall-lit.webp" width="1000" height="1100" alt="">
+        </div>
+        <span class="name">Twenty-one more</span></a></li>
     </ul>
   </section>
   <section class="frame" id="like">
     <h2 class="big">Lamps I like</h2>
-    <p>Lamps by other makers. I like Indian architectural lamps, so those come first.</p>
-    <p class="aside">Drawn from the makers’ photos. <span class="needs-script"><span class="for-mouse">Hover over a lamp to light it.</span><span class="for-touch">They light up as you scroll past.</span></span></p>
     <!-- liked/page.py writes from here -->
-    <h3>Indian architectural lamps</h3>
-    <p>Six table lamps by <a href="https://esmaric.in/product-category/miniature-architectural-lamps/">Esmaric</a>, a self-taught maker of miniatures in New Delhi.</p>
-    <ul class="shelf labels" data-rings="liked/rings.json" style="--high: 122; --unit: 2px">
-      <li><a data-key="gopuram" href="https://esmaric.in/product/gopuram-lamp-the-temple-gateway-of-the-south/"><canvas aria-hidden="true"></canvas><span class="name">Gopuram</span></a><p>A South Indian temple gate tower with five tapering storeys above a tall doorway, topped with a cloth shade.</p></li>
-      <li><a data-key="vijaya" href="https://esmaric.in/product/vijaya-lamp/"><canvas aria-hidden="true"></canvas><span class="name">Vijaya</span></a><p>The stone chariot of Hampi with the first tier of its lost tower put back, under a cloth shade.</p></li>
-      <li><a data-key="sehar-haveli" href="https://esmaric.in/product/sehar-haveli-lamp-miniature-urban-haveli-facade-handcrafted-heritage-light/"><canvas aria-hidden="true"></canvas><span class="name">Sehar Haveli</span></a><p>A North Indian town house with a railed balcony. The square shade of printed cotton stands where the next storey would be.</p></li>
-      <li><a data-key="jaipur" href="https://esmaric.in/product/jaipur-lamp-miniature-architectural-facade-handcrafted-heritage-light/"><canvas aria-hidden="true"></canvas><span class="name">Jaipur</span></a><p>A Jaipur-style facade with a scalloped green arch around a door with gold-coloured panels, under a printed cotton shade.</p></li>
-      <li><a data-key="aangan" href="https://esmaric.in/product/aangan-a-living-courtyard-lamp/"><canvas aria-hidden="true"></canvas><span class="name">Aangan</span></a><p>A miniature Indian courtyard with four red pillars around a planter, lit through the open roof from a shade above.</p></li>
-      <li><a data-key="nagara" href="https://esmaric.in/product/nagara-lamp/"><canvas aria-hidden="true"></canvas><span class="name">Nagara</span></a><p>A North Indian temple in miniature, from plinth to spire. The maker left off the sacred finial and put the light there.</p></li>
+    <h3>Indian architectural lamps <span>by <a href="https://esmaric.in/product-category/miniature-architectural-lamps/">Esmaric</a></span></h3>
+    <ul class="shelf labels" data-rings="liked/rings.json" style="--wide: 6; --middling: 3; --narrow: 3; --high: 122; --broad: 64.5; --most: 2px">
+      <li><a data-key="gopuram" href="https://esmaric.in/product/gopuram-lamp-the-temple-gateway-of-the-south/"><canvas aria-hidden="true"></canvas><span class="name">Gopuram</span></a></li>
+      <li><a data-key="vijaya" href="https://esmaric.in/product/vijaya-lamp/"><canvas aria-hidden="true"></canvas><span class="name">Vijaya</span></a></li>
+      <li><a data-key="sehar-haveli" href="https://esmaric.in/product/sehar-haveli-lamp-miniature-urban-haveli-facade-handcrafted-heritage-light/"><canvas aria-hidden="true"></canvas><span class="name">Sehar Haveli</span></a></li>
+      <li><a data-key="jaipur" href="https://esmaric.in/product/jaipur-lamp-miniature-architectural-facade-handcrafted-heritage-light/"><canvas aria-hidden="true"></canvas><span class="name">Jaipur</span></a></li>
+      <li><a data-key="aangan" href="https://esmaric.in/product/aangan-a-living-courtyard-lamp/"><canvas aria-hidden="true"></canvas><span class="name">Aangan</span></a></li>
+      <li><a data-key="nagara" href="https://esmaric.in/product/nagara-lamp/"><canvas aria-hidden="true"></canvas><span class="name">Nagara</span></a></li>
     </ul>
-    <h3>Japanese-inspired and printable</h3>
-    <p>From <a href="https://tangentobjects.com/">Tangent Objects</a>, Annie Tang’s shop in California. You print them yourself.</p>
-    <ul class="shelf labels four" data-rings="liked/rings.json" style="--high: 118">
-      <li><a data-key="advent" href="https://tangentobjects.com/products/3d-print-files-december-advent"><canvas aria-hidden="true"></canvas><span class="name">December Advent Bundle</span></a><p>Twelve small ribbed lanterns, from egg and drum to gourd and cube, lit by LED tea lights.</p></li>
-      <li><a data-key="pagoda" href="https://tangentobjects.com/products/3d-print-digital-download-pagoda"><canvas aria-hidden="true"></canvas><span class="name">Pagoda</span></a><p>Three ribbed tiers on short black legs. The print files are free.</p></li>
-      <li><a data-key="tamago-taiko" href="https://tangentobjects.com/products/3d-print-digital-download-tomago-taiko"><canvas aria-hidden="true"></canvas><span class="name">Tamago &amp; Taiko</span></a><p>An egg and a drum, ribbed like paper lanterns, each on three black legs.</p></li>
-      <li><a data-key="momo-mochi-tokkuri" href="https://tangentobjects.com/products/3d-print-files-momo-mochi-tokkuri"><canvas aria-hidden="true"></canvas><span class="name">Momo, Mochi &amp; Tokkuri</span></a><p>Three ribbed lanterns shaped like a peach, stacked rice cakes and a sake flask.</p></li>
+    <h3>Japanese-inspired and printable <span>by <a href="https://tangentobjects.com/">Annie Tang</a></span></h3>
+    <ul class="shelf labels" data-rings="liked/rings.json" style="--wide: 4; --middling: 4; --narrow: 2; --high: 118; --broad: 118.6">
+      <li><a data-key="advent" href="https://tangentobjects.com/products/3d-print-files-december-advent"><canvas aria-hidden="true"></canvas><span class="name">December Advent Bundle</span></a></li>
+      <li><a data-key="pagoda" href="https://tangentobjects.com/products/3d-print-digital-download-pagoda"><canvas aria-hidden="true"></canvas><span class="name">Pagoda</span></a></li>
+      <li><a data-key="tamago-taiko" href="https://tangentobjects.com/products/3d-print-digital-download-tomago-taiko"><canvas aria-hidden="true"></canvas><span class="name">Tamago &amp; Taiko</span></a></li>
+      <li><a data-key="momo-mochi-tokkuri" href="https://tangentobjects.com/products/3d-print-files-momo-mochi-tokkuri"><canvas aria-hidden="true"></canvas><span class="name">Momo, Mochi &amp; Tokkuri</span></a></li>
     </ul>
     <h3>Indian artisanal lighting</h3>
-    <ul class="shelf labels four" data-rings="liked/rings.json" style="--high: 156">
-      <li><a data-key="parabola" href="https://opaquestudio.in/products/parabola-floor-lamp"><canvas aria-hidden="true"></canvas><span class="name">Parabola</span></a><p>A narrow teak arch with handmade green ceramic tiles set into both legs and a white globe light on top.</p><p class="aside">Opaque Studio, Greater Noida</p></li>
-      <li><a data-key="royal-palm" href="https://www.gulmoharlane.com/products/the-royal-palm-lamp-stand-antique-brass"><canvas aria-hidden="true"></canvas><span class="name">Royal Palm</span></a><p>A metal stand in an antique brass finish, shaped like a palm with a scaly trunk and curved leaves below the bulb.</p><p class="aside">Gulmohar Lane, Jaipur</p></li>
-      <li><a data-key="nila" href="https://www.instagram.com/kaikraftzbysarita/reel/DgsE6QJI8vR/"><canvas aria-hidden="true"></canvas><span class="name">Nila</span></a><p>A Prussian blue glass urn on a reclaimed wood base, under a hand-pleated shade made from a handwoven Kerala sari.</p><p class="aside">Kai Kraftz, Karjat</p></li>
-      <li><a data-key="chettinad" href="https://tamarindtaless.com/product/chettinad-panel-lamps-reimagined-architectural-woodwork"><canvas aria-hidden="true"></canvas><span class="name">Chettinad Panel Lamps</span></a><p>Carved wooden panels salvaged from old Chettinad homes, each turned into a table lamp with a plain linen shade.</p><p class="aside">Tamarind Taless, Noida and Coimbatore</p></li>
-      <li><a data-key="niraba" href="https://thisandthat.in/product-category/collections/light/"><canvas aria-hidden="true"></canvas><span class="name">Niraba</span></a><p>Stitched grass shades on knobbly or looped metal, or on refurbished teak. The studio works in Dhokra metal and Sabai grass.</p><p class="aside">This and That, Ahmedabad. Shown: Rohini.</p></li>
-      <li><a data-key="rabbit" href="https://www.advancednature.com/pages/lamps"><canvas aria-hidden="true"></canvas><span class="name">Advanced Nature</span></a><p>Table and floor lamps made from waste and discarded materials, among them a spotted rabbit and a vase of glowing flowers.</p><p class="aside">Pune. Shown: Rabbit 1.</p></li>
-      <li><a data-key="mushroom" href="https://www.nameplaceanimalthing.com/products/mushroom-floor-lamps-set-of-two"><canvas aria-hidden="true"></canvas><span class="name">Mushroom Floor Lamps</span></a><p>Tall mushrooms of hand-stitched fabric over a steel frame, lit from top to bottom so the ribs show as dark lines.</p><p class="aside">Name Place Animal Thing, Mumbai</p></li>
-      <li><a data-key="cove" href="https://www.lxbxh.in/"><canvas aria-hidden="true"></canvas><span class="name">Length Breadth Height</span></a><p>Sculptural lamps in alabaster, clay and Tyvek, from small wall lights to a painted totem of stacked lanterns.</p><p class="aside">Pune. Shown: Cove.</p></li>
+    <ul class="shelf labels" data-rings="liked/rings.json" style="--wide: 4; --middling: 4; --narrow: 2; --high: 156; --broad: 89.3">
+      <li><a data-key="parabola" href="https://opaquestudio.in/products/parabola-floor-lamp"><canvas aria-hidden="true"></canvas><span class="name">Parabola</span></a><p>Opaque Studio</p></li>
+      <li><a data-key="royal-palm" href="https://www.gulmoharlane.com/products/the-royal-palm-lamp-stand-antique-brass"><canvas aria-hidden="true"></canvas><span class="name">Royal Palm</span></a><p>Gulmohar Lane</p></li>
+      <li><a data-key="nila" href="https://www.instagram.com/kaikraftzbysarita/reel/DgsE6QJI8vR/"><canvas aria-hidden="true"></canvas><span class="name">Nila</span></a><p>Kai Kraftz</p></li>
+      <li><a data-key="chettinad" href="https://tamarindtaless.com/product/chettinad-panel-lamps-reimagined-architectural-woodwork"><canvas aria-hidden="true"></canvas><span class="name">Chettinad Panel Lamps</span></a><p>Tamarind Taless</p></li>
+      <li><a data-key="niraba" href="https://thisandthat.in/product-category/collections/light/"><canvas aria-hidden="true"></canvas><span class="name">Niraba</span></a><p>This and That</p></li>
+      <li><a data-key="rabbit" href="https://www.advancednature.com/pages/lamps"><canvas aria-hidden="true"></canvas><span class="name">Advanced Nature</span></a></li>
+      <li><a data-key="mushroom" href="https://www.nameplaceanimalthing.com/products/mushroom-floor-lamps-set-of-two"><canvas aria-hidden="true"></canvas><span class="name">Mushroom Floor Lamps</span></a><p>Name Place Animal Thing</p></li>
+      <li><a data-key="cove" href="https://www.lxbxh.in/"><canvas aria-hidden="true"></canvas><span class="name">Length Breadth Height</span></a></li>
     </ul>
     <h3>Contemporary Indian lighting</h3>
-    <p>Seven studios that make their own lamps, then five shops.</p>
-    <ul class="shelf labels" data-rings="liked/rings.json" style="--high: 149">
-      <li><a data-key="delhi-brass" href="https://delhibrass.com/collections/lighting"><canvas aria-hidden="true"></canvas><span class="name">Delhi Brass</span></a><p>Brass chandeliers, wall lights and lanterns, cast, forged and assembled in the workshop of a firm founded in 1949.</p><p class="aside">New Delhi. Shown: Pera.</p></li>
-      <li><a data-key="nara-livin" href="https://naraliv.in/collections/lighting"><canvas aria-hidden="true"></canvas><span class="name">Nara Livin</span></a><p>Simple iron and aluminium shapes, from half-dome shades and tall cones to glowing globes on thin hoops.</p><p class="aside">Moradabad. Shown: Lumo.</p></li>
-      <li><a data-key="3200-bc" href="https://the3200bc.com/collections/lighting"><canvas aria-hidden="true"></canvas><span class="name">3200 BC</span></a><p>Metal lamps, most with white globes, from green-patina stacked pebbles and faceted blocks to a wire cage.</p><p class="aside">Moradabad. Shown: Echo.</p></li>
-      <li><a data-key="ek-kalakaar" href="https://www.ekkalakaar.com/category-lamps"><canvas aria-hidden="true"></canvas><span class="name">Ek Kalakaar</span></a><p>Lamps made from salvaged waste like rotten wood, plywood scraps, metal slag and old PVC pipe.</p><p class="aside">Ahmedabad. Shown: Golden Moon Totem.</p></li>
-      <li><a data-key="manuhita" href="https://manuhita.com/"><canvas aria-hidden="true"></canvas><span class="name">Manuhita</span></a><p>Aluminium lamps ranging from a wide cap glowing over a ball to rock-like cast wall lights.</p><p class="aside">Mumbai. Shown: Joan.</p></li>
-      <li><a data-key="nitush-aroosh" href="https://nitusharoosh.com/product-category/lighting/"><canvas aria-hidden="true"></canvas><span class="name">Nitush &amp; Aroosh</span></a><p>Crumpled stainless steel lamps, many studded with small blown glass globes that light up.</p><p class="aside">New Delhi. Shown: Molecule.</p></li>
-      <li><a data-key="one-o-one" href="https://oneoonestudios.com/collections/all?filter.p.product_type=Lighting"><canvas aria-hidden="true"></canvas><span class="name">One O One Studios</span></a><p>Mostly steel lights, many with alabaster or onyx globes, a few with raku-style tiles or fringes of gold-coloured chain.</p><p class="aside">Mumbai. Shown: Linear Shooting Star.</p></li>
-      <li><a data-key="casa-carigar" href="https://casacarigar.com/categories/lighting"><canvas aria-hidden="true"></canvas><span class="name">Casa Carigar</span></a><p>A marketplace for Indian furniture and lighting studios. Each lamp’s page names its maker, city and materials.</p><p class="aside">Delhi. Shown: Totem by Collektklove.</p></li>
-      <li><a data-key="beruru" href="https://beruru.com/collections/lights"><canvas aria-hidden="true"></canvas><span class="name">Beruru</span></a><p>A garden and home shop with woven pendant lamps, slatted lanterns and tiered oil lamps of grey granite.</p><p class="aside">Bengaluru. Shown: Luminara.</p></li>
-      <li><a data-key="gharko" href="https://gharko.in/collections/lamps-and-lighting"><canvas aria-hidden="true"></canvas><span class="name">Gharko</span></a><p>A home decor shop with many cordless table lamps, some with a marble or travertine base under a fabric shade.</p><p class="aside">Pune. Shown: Monolith.</p></li>
-      <li><a data-key="ikiru" href="https://ikiru.in/collections/lighting-lamps"><canvas aria-hidden="true"></canvas><span class="name">IKIRU</span></a><p>Pleated shades, woven pendants and brass-finish stands from makers across India.</p><p class="aside">Indore. Shown: Kaiden by Unit - 01 Labs.</p></li>
-      <li><a data-key="house-of-things" href="https://thehouseofthings.com/lighting.html"><canvas aria-hidden="true"></canvas><span class="name">The House of Things</span></a><p>A design shop with lamps by Paul Matter, Shailesh Rajput Studio and many others.</p><p class="aside">Udaipur. Shown: Tulua by Shailesh Rajput Studio.</p></li>
+    <ul class="shelf labels" data-rings="liked/rings.json" style="--wide: 6; --middling: 4; --narrow: 3; --high: 149; --broad: 115.3">
+      <li><a data-key="delhi-brass" href="https://delhibrass.com/collections/lighting"><canvas aria-hidden="true"></canvas><span class="name">Delhi Brass</span></a></li>
+      <li><a data-key="nara-livin" href="https://naraliv.in/collections/lighting"><canvas aria-hidden="true"></canvas><span class="name">Nara Livin</span></a></li>
+      <li><a data-key="3200-bc" href="https://the3200bc.com/collections/lighting"><canvas aria-hidden="true"></canvas><span class="name">3200 BC</span></a></li>
+      <li><a data-key="ek-kalakaar" href="https://www.ekkalakaar.com/category-lamps"><canvas aria-hidden="true"></canvas><span class="name">Ek Kalakaar</span></a></li>
+      <li><a data-key="manuhita" href="https://manuhita.com/"><canvas aria-hidden="true"></canvas><span class="name">Manuhita</span></a></li>
+      <li><a data-key="nitush-aroosh" href="https://nitusharoosh.com/product-category/lighting/"><canvas aria-hidden="true"></canvas><span class="name">Nitush &amp; Aroosh</span></a></li>
+      <li><a data-key="one-o-one" href="https://oneoonestudios.com/collections/all?filter.p.product_type=Lighting"><canvas aria-hidden="true"></canvas><span class="name">One O One Studios</span></a></li>
+      <li><a data-key="casa-carigar" href="https://casacarigar.com/categories/lighting"><canvas aria-hidden="true"></canvas><span class="name">Casa Carigar</span></a></li>
+      <li><a data-key="beruru" href="https://beruru.com/collections/lights"><canvas aria-hidden="true"></canvas><span class="name">Beruru</span></a></li>
+      <li><a data-key="gharko" href="https://gharko.in/collections/lamps-and-lighting"><canvas aria-hidden="true"></canvas><span class="name">Gharko</span></a></li>
+      <li><a data-key="ikiru" href="https://ikiru.in/collections/lighting-lamps"><canvas aria-hidden="true"></canvas><span class="name">IKIRU</span></a></li>
+      <li><a data-key="house-of-things" href="https://thehouseofthings.com/lighting.html"><canvas aria-hidden="true"></canvas><span class="name">The House of Things</span></a></li>
     </ul>
     <h3>Retro and functional</h3>
-    <ul class="shelf labels four" data-rings="liked/rings.json" style="--high: 147">
-      <li><a data-key="cosylux" href="https://www.amazon.com/dp/B0CR67T65Y"><canvas aria-hidden="true"></canvas><span class="name">COSYLUX floor lamp</span></a><p>A mushroom in rust-red metal. A small bowl hides the bulb, so the light reflects off the white inside of the dome.</p><p class="aside">COSYLUX</p></li>
-      <li><a data-key="vastmarke" href="https://www.ikea.com/us/en/p/vaestmaerke-wireless-charger-with-lighting-90618432/"><canvas aria-hidden="true"></canvas><span class="name">VÄSTMÄRKE</span></a><p>A shallow white glass bowl with a magnetic phone charger in the middle. Press the charger and light spreads through the glass.</p><p class="aside">IKEA, Älmhult</p></li>
-      <li><a data-key="litra-beam" href="https://www.logitechg.com/en-us/shop/p/litra-beam-lx-led-light"><canvas aria-hidden="true"></canvas><span class="name">Litra Beam LX</span></a><p>A slim desk bar lit on both sides, with white light for your face and coloured light for the space behind.</p><p class="aside">Logitech G, Lausanne</p></li>
+    <ul class="shelf labels" data-rings="liked/rings.json" style="--wide: 3; --middling: 3; --narrow: 3; --high: 147; --broad: 94.9">
+      <li><a data-key="cosylux" href="https://www.amazon.com/dp/B0CR67T65Y"><canvas aria-hidden="true"></canvas><span class="name">COSYLUX floor lamp</span></a></li>
+      <li><a data-key="vastmarke" href="https://www.ikea.com/us/en/p/vaestmaerke-wireless-charger-with-lighting-90618432/"><canvas aria-hidden="true"></canvas><span class="name">VÄST­MÄRKE</span></a><p>IKEA</p></li>
+      <li><a data-key="litra-beam" href="https://www.logitechg.com/en-us/shop/p/litra-beam-lx-led-light"><canvas aria-hidden="true"></canvas><span class="name">Litra Beam LX</span></a><p>Logitech G</p></li>
     </ul>
     <!-- to here -->
   </section>
 </main>
 <footer class="colophon">
-  <p><a href="../">All musings</a></p>
-  <a href="https://github.com/adityavkk/design-musings/tree/main/lamps">This folder on GitHub</a>
+  <a href="https://github.com/adityavkk/design-musings/tree/main/lamps">GitHub</a>
 </footer>
 <script type="module" src="../assets/js/lights.js"></script>
-<script type="module" src="../assets/js/cover.js"></script>
 <script type="module" src="../assets/js/shelf.js"></script>
 </body>
 </html>

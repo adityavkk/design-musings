@@ -97,7 +97,7 @@ for (const it of items) { size.observe(it.canvas); eye.observe(it.canvas); }
 if (matchMedia('(hover: none)').matches) {
   const middle = new IntersectionObserver(list => {
     for (const e of list) { const it = items.find(i => i.canvas === e.target); it.over = e.isIntersecting && !ink.dark; wake(it); }
-  }, { rootMargin: '-40% 0px -40% 0px' });
+  }, { rootMargin: '-35% 0px -35% 0px' });
   for (const it of items) if (it.labels) middle.observe(it.canvas);
 }
 
