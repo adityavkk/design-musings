@@ -8,7 +8,7 @@ steps = [
   "You can reach the switch from below, through the hole in the foot of the cup. To change the battery, lift the egg off and take the light out.",
 ]
 print = """
-Both parts print as they stand, without supports and without a bridge. The shell is two printed lines thick from top to bottom, with a seam that shows as a fine line when the light is on, so put it at the back. The cracks are ridges on the inside, one line thick at their ends and two near the broken edge. Look at them in your slicer preview. If some are missing, switch on thin wall detection.
+Both parts print as they stand, without supports and without a bridge. The shell is two printed lines thick from top to bottom, with a seam that shows as a fine line when the light is on, so put it at the back. The cracks are ridges on the inside, one line thick at their ends and two near the broken edge. Look at them in your slicer preview. If some are missing, switch on gap fill or choose Arachne walls.
 
 The shell leans out by 43 degrees just above the bed and in by 40 at the top, and the cup leans to 49. The chips of the broken edge are at least 1 mm wide, but the last few layers are tiny, so print them slowly.
 """

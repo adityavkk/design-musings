@@ -25,24 +25,24 @@ TENON = 5.0  # width of the end that goes into the foot
 TENON_GAP = 0.3
 
 
-def lock(seat, tabs=True):
-    """Holder and tabs. The underside of a tab leans 45 degrees, so it prints without support."""
+def lock(seat, tabs=TABS):
+    """Holder and tabs, which stand at these angles. The underside of a tab leans 45 degrees, so it prints without support."""
     holder = ring(light.POCKET, RIM, seat - 0.5, seat + TALL)
     if not tabs:
         return holder
     under = lambda r: seat + FLANGE + PLAY + r - FLANGE_R
     tab = revolve([(RIM - 0.3, under(RIM - 0.3)), (TAB_R, under(TAB_R)), (TAB_R, seat + TALL), (RIM - 0.3, seat + TALL)])
-    return holder + (tab ^ union([wedge(a, TAB, 40, seat, seat + TALL + 1) for a in TABS]))
+    return holder + (tab ^ union([wedge(a, TAB, 40, seat, seat + TALL + 1) for a in tabs]))
 
 
-def solid_foot(outline, tabs=True):
+def solid_foot(outline, tabs=TABS):
     """A round foot from its (radius, height) outline, lowest point first. The last point is the seat. The light sits low in it."""
     seat = outline[-1][1]
     body = revolve([(0, outline[0][1]), *outline, (0, seat)])
     return body - cylinder(light.POCKET, outline[0][1] + FLOOR, seat + 1) - cylinder(light.SWITCH, -1, seat + 1) + lock(seat, tabs)
 
 
-def plate(r, thick=3.0, slots=(), slot_r=20.8, tabs=True):
+def plate(r, thick=3.0, slots=(), slot_r=20.8, tabs=TABS):
     """Thin round foot with slots for glued legs at these angles. The light stands on top of it, at `thick`."""
     w, t = TENON / 2 + TENON_GAP, LEG / 2 + GLUE
     m = cylinder(r, 0, thick) - cylinder(min(light.SWITCH, slot_r - w - 1.2), -1, thick + 1) + lock(thick, tabs)

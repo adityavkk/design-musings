@@ -152,9 +152,9 @@ def _rows(skin, u, ribs, v0, v1):
     return np.vstack(at), np.vstack(on)
 
 
-def shell(skin, ribs=(), seams=(), wall=WALL, flange=True, locks=True):
-    """The shade as it prints: standing on its flange. `seams` are angles in degrees. Without `locks` the
-    flange has no notches, and `flange=False` leaves the flange out."""
+def shell(skin, ribs=(), seams=(), wall=WALL, flange=True, locks=NOTCHES):
+    """The shade as it prints: standing on its flange. `seams` are angles in degrees, and so are `locks`, the notches in the
+    flange. `locks=False` leaves them out, and `flange=False` the whole flange."""
     u = np.arange(skin.columns) * TAU / skin.columns
     rows, on = _rows(skin, u, ribs, -2.5, skin.top + skin.neck + 2.5)
     out, lean = level(skin, u, rows)
@@ -173,7 +173,7 @@ def shell(skin, ribs=(), seams=(), wall=WALL, flange=True, locks=True):
         hole = FLANGE_R if locks else FREE_R
         m += (ring(hole, FLANGE_IN, 0, FLANGE) + ring(hole, 80, 0, FLOOR)) ^ inside
         if locks:
-            m -= union([wedge(a, NOTCH, NOTCH_R, -1, FLANGE + 1) for a in NOTCHES])
+            m -= union([wedge(a, NOTCH, NOTCH_R, -1, FLANGE + 1) for a in locks])
     return tidy(m)
 
 

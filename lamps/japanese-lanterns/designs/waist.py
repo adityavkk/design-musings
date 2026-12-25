@@ -59,7 +59,7 @@ def lower():
     end = under(TAB) + 0.6
     neck = revolve([(inner, TOP), (wall, TOP - wall + inner), (wall, TOP), (NECK, TOP), (NECK, end), (inner, end)])
     tabs = revolve([(NECK - 0.3, under(NECK - 0.3)), (TAB, under(TAB)), (TAB, end), (NECK - 0.3, end)])
-    return paper.shell(*LOW) + neck + (tabs ^ union([wedge(a, TABS, 40, TOP, end + 1) for a in (0, 180)]))
+    return paper.shell(*LOW, locks=(0, 180)) + neck + (tabs ^ union([wedge(a, TABS, 40, TOP, end + 1) for a in (0, 180)]))
 
 
 def upper():
@@ -76,10 +76,11 @@ def trial():
 
 
 def base():
-    """The kit's foot in the shape of the oval above it, so that a dark line of even width runs all round."""
+    """The kit's foot in the shape of the oval above it, so that a dark line of even width runs all round. It has two tabs
+    instead of three: however the paper drops onto it, a quarter turn locks it with the ovals in line."""
     oval = lambda gap: CrossSection.circle(1, 144).scale([LOWER[0][1] - gap, LOWER[1][1] - gap])
     body = Manifold.batch_hull([prism(oval(4), 0, 0.1), prism(oval(3), 1, FOOT)])
-    return body - cylinder(light.POCKET, foot.FLOOR, 9) - cylinder(light.SWITCH, -1, 9) + foot.lock(FOOT)
+    return body - cylinder(light.POCKET, foot.FLOOR, 9) - cylinder(light.SWITCH, -1, 9) + foot.lock(FOOT, tabs=(90, 270))
 
 
 def build():

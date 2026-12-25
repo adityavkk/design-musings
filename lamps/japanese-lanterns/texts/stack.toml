@@ -10,7 +10,7 @@ steps = [
   "You can reach the switch from below, through the hole in the dish. To change the battery, turn the dumplings back, lift them off and take the light out.",
 ]
 print = """
-Nothing here needs supports, and there isn’t a single bridge. The dumplings print standing on their lower edge, with the seam in one straight line that you can turn to the back later. The glaze prints upside down on a ring less than 1.5 mm wide, so give it a brim. The creases between the dumplings, the outside of the glaze and the cone under the skewer lean to 50 degrees, which is as steep as it gets.
+Nothing here needs supports, and there isn’t a single bridge. The dumplings print standing on their lower edge, with the seam in one straight line that you can turn to the back later. The glaze prints upside down on a ring less than 1 mm wide, so give it a brim. The creases between the dumplings, the outside of the glaze and the cone under the skewer lean to 50 degrees, which is as steep as it gets.
 
 The longest drip prints on its own for its last 17 mm. Give each of those layers ten seconds or more, or the thin tip stays soft. Put the skewer on the same bed as the glaze, because its stick is only 4 mm thick and cools better when the printer has something else to do in between.
 """

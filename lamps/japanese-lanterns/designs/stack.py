@@ -30,7 +30,7 @@ DRIPS = (-100, -23.0, 3.1), (-78, 4.0, 2.2), (-30, -4.0, 2.8), (32, 7.5, 2.4), (
 WAY, PULL = np.radians(DRIPS[0][0]), np.radians(21)  # the skewer is pulled towards it, leaning this far
 
 CUT = 23.4  # the glaze ends level here, because it prints lying on this ring
-PLUG = 15.4  # radius of the round piece that closes the ring and carries the skewer
+PLUG = 15.9  # radius of the round piece that closes the ring and carries the skewer
 STICK, END = 2.0, 45.0  # radius of the skewer, and its upper end
 
 
@@ -97,7 +97,7 @@ def plug(more=0.0):
 
 def skewer():
     """The plug, the rest of the glaze as a low dome, and the end of the stick."""
-    dome = [(PLUG, 0), (13, 1.35), (10, 2.6), (7, 3.45), (4.6, 3.95), (3.1, 4.5), (STICK + 0.2, 5.8), (STICK, 8)]
+    dome = [(PLUG, 0), (14, 1.45), (11, 3.05), (8, 4.15), (5.2, 4.8), (3.3, 5.45), (STICK + 0.2, 6.85), (STICK, 9)]
     at, long = paper.curve(np.array(dome) + [0, CUT])
     return plug() + revolve([(0, EDGE), *at(np.linspace(0, long, 50)), (STICK, END - 0.5), (STICK - 0.5, END), (0, END)])
 

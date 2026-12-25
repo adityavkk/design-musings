@@ -15,7 +15,7 @@ This is a computer picture. It is made from the print files by [`tools/picture.p
 | [Double Gourd](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#gourd) 瓢箪 | A gourd bottle with a light in its belly, a cord round its waist and a stopper that comes out. | 116 mm | 19 g | 7 g | 3 hours |
 | [Flying Saucer](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#saucer) 空飛ぶ円盤 | A flying saucer on its landing gear. | 98 mm | 12 g | 18 g | 3 hours |
 | [Pebble](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#pebble) 水石 | A layered river stone on a carved black stand. With the light on you can follow a dark vein all the way round it. | 49 mm | 11 g | 10 g | 2 hours |
-| [Triple Stack](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#stack) みたらし団子 | Three dumplings on a skewer, with a dark glaze running down the top one. Pull the skewer and the glaze comes off with it. | 126 mm | 16 g | 20 g | 4 hours |
+| [Triple Stack](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#stack) みたらし団子 | Three dumplings on a skewer, with a dark glaze running down the top one. Pull the skewer and the glaze comes off with it. | 126 mm | 16 g | 21 g | 4 hours |
 | [Tall Egg](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#egg) 半熟卵 | A soft-boiled egg in its cup, with the top knocked off. Switch the light on and the cracks in its shell appear. | 88 mm | 15 g | 12 g | 3 hours |
 | [Pleated Dome](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#dome) 蛇の目傘 | An open paper umbrella on its pole. You can twirl it. | 115 mm | 16 g | 22 g | 4 hours |
 | [Orchard](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#orchard) 柿 | A persimmon with a light inside. The leaves come off in one piece, stalk and all. | 75 mm | 17 g | 13 g | 3 hours |
@@ -47,9 +47,9 @@ Files: [`3d-models/pear`](3d-models/pear). Nothing here needs supports, and ther
 
 1. Put a drop of glue into the square hole in the cap and push the stalk in.
 2. Run a little glue round the groove under the cap and press the cap onto the rim of the pear. Before the glue sets, turn it so that the stalk leans the same way as the pear.
-3. Switch the light on and stand it in the ring of the foot.
+3. Switch the light on and stand it in the ring of the foot, with its switch over the hole.
 4. Lower the pear over the light until it rests on the foot. Nothing holds it there, so you can turn it at any time.
-5. To reach the switch, lift the pear off and take the light out.
+5. Lift the pear off, and you can reach the switch from below, through the hole in the foot. For a new battery, take the light out.
 
 ### Double Gourd
 
@@ -57,10 +57,10 @@ Files: [`3d-models/gourd`](3d-models/gourd). The gourd prints as it stands, 103 
 
 1. Push the open side of the cord against the waist from the front until it springs round it. One of the gourd’s ribs has been left out there to make room for it.
 2. Put a little glue in the groove on the back of the knot. Press it onto the cord in the middle, where the cord stands off the waist, and let the tassels lie on the belly until it holds.
-3. Switch the light on and stand it in the ring of the foot.
+3. Switch the light on and stand it in the ring of the foot, with its switch over the hole.
 4. Lower the gourd over the light. The three notches in its floor drop over the three tabs of the foot, and a sixth of a turn either way locks it.
 5. Put the stopper in the mouth without glue. When you take it out, a soft patch of light about 35 cm wide should land on a ceiling 2 m above the lamp, by my sums.
-6. To reach the switch, turn the gourd another sixth of a turn, lift it off and take the light out.
+6. You can reach the switch from below, through the hole in the foot. For a new battery, turn the gourd another sixth of a turn, lift it off and take the light out.
 
 ### Flying Saucer
 
@@ -82,7 +82,7 @@ Files: [`3d-models/pebble`](3d-models/pebble). The stone prints upside down on i
 
 ### Triple Stack
 
-Files: [`3d-models/stack`](3d-models/stack). Nothing here needs supports, and there isn’t a single bridge. The dumplings print standing on their lower edge, with the seam in one straight line that you can turn to the back later. The glaze prints upside down on a ring less than 1.5 mm wide, so give it a brim. The creases between the dumplings, the outside of the glaze and the cone under the skewer lean to 50 degrees, which is as steep as it gets. The longest drip prints on its own for its last 17 mm. Give each of those layers ten seconds or more, or the thin tip stays soft. Put the skewer on the same bed as the glaze, because its stick is only 4 mm thick and cools better when the printer has something else to do in between.
+Files: [`3d-models/stack`](3d-models/stack). Nothing here needs supports, and there isn’t a single bridge. The dumplings print standing on their lower edge, with the seam in one straight line that you can turn to the back later. The glaze prints upside down on a ring less than 1 mm wide, so give it a brim. The creases between the dumplings, the outside of the glaze and the cone under the skewer lean to 50 degrees, which is as steep as it gets. The longest drip prints on its own for its last 17 mm. Give each of those layers ten seconds or more, or the thin tip stays soft. Put the skewer on the same bed as the glaze, because its stick is only 4 mm thick and cools better when the printer has something else to do in between.
 
 1. Spread a little glue on the cone at the foot of the skewer and set it into the round hole in the glaze. The cone centres itself.
 2. Stand the light in the ring in the middle of the dish, with its switch over the hole.
@@ -92,7 +92,7 @@ Files: [`3d-models/stack`](3d-models/stack). Nothing here needs supports, and th
 
 ### Tall Egg
 
-Files: [`3d-models/egg`](3d-models/egg). Both parts print as they stand, without supports and without a bridge. The shell is two printed lines thick from top to bottom, with a seam that shows as a fine line when the light is on, so put it at the back. The cracks are ridges on the inside, one line thick at their ends and two near the broken edge. Look at them in your slicer preview. If some are missing, switch on thin wall detection. The shell leans out by 43 degrees just above the bed and in by 40 at the top, and the cup leans to 49. The chips of the broken edge are at least 1 mm wide, but the last few layers are tiny, so print them slowly.
+Files: [`3d-models/egg`](3d-models/egg). Both parts print as they stand, without supports and without a bridge. The shell is two printed lines thick from top to bottom, with a seam that shows as a fine line when the light is on, so put it at the back. The cracks are ridges on the inside, one line thick at their ends and two near the broken edge. Look at them in your slicer preview. If some are missing, switch on gap fill or choose Arachne walls. The shell leans out by 43 degrees just above the bed and in by 40 at the top, and the cup leans to 49. The chips of the broken edge are at least 1 mm wide, but the last few layers are tiny, so print them slowly.
 
 1. Stand the light in the cup, with its switch over the hole.
 2. Lower the egg over the light until it rests in the cup. Nothing is glued and nothing locks, so you can turn it until you like the cracks you see.
@@ -113,10 +113,10 @@ Files: [`3d-models/dome`](3d-models/dome). Print both beds with full infill. The
 Files: [`3d-models/orchard`](3d-models/orchard). The fruit prints as it stands, 59 mm tall. Its walls lean out by up to 50 degrees from vertical at the bottom and in by as much at the shoulder. Run its seam up the middle of a flat side, where a leaf covers the top of it, and turn that side to the back. The leaves print upside down with the flat square on the bed, and lean out by 45 degrees at the folds and 50 at the tips. The stalk stands on only 50 mm², so give it a brim. Nothing needs supports, and there is nothing to bridge.
 
 1. Put a little glue in the hole in the leaves and push the stalk in, slanting end up, until its collar fills the hole.
-2. Switch the light on and stand it in the ring of the foot.
+2. Switch the light on and stand it in the ring of the foot, with its switch over the hole.
 3. Lower the fruit over the light. The three notches in its floor drop over the three tabs of the foot, and a sixth of a turn either way locks it.
 4. Set the leaves on top without glue. The ring underneath is a little square, like the mouth of the fruit, so it only goes in with a leaf over each flat side.
-5. To reach the switch, turn the fruit another sixth of a turn, lift it off and take the light out.
+5. You can reach the switch from below, through the hole in the foot. For a new battery, turn the fruit another sixth of a turn, lift it off and take the light out.
 
 ### Handbell
 
@@ -140,13 +140,13 @@ Files: [`3d-models/square`](3d-models/square). The paper box takes the longest a
 
 ### Soft Waist
 
-Files: [`3d-models/waist`](3d-models/waist). Both halves print as they stand, the upper one on its waist, and there is nothing to bridge. Their walls lean out by up to 48 degrees from vertical and in by as much. Set the seam to the back of the bed. It then runs up a flat side of each oval, and both seams are at the back when the ovals lie in one line. The joint has 0.35 mm of air all round. Print the <a href="3d-models/waist/fit-test.stl" download>fit test</a> first if you don’t know how closely your printer keeps to size. It weighs less than 3 g and is just the two rings of the joint. They should drop into each other in one position, turn without rubbing and hold when you lift them. If they stick, scrape a little plastic off the edge of the hole on the side that lay on the print bed.
+Files: [`3d-models/waist`](3d-models/waist). Both halves print as they stand, the upper one on its waist, and there is nothing to bridge. Their walls lean out by up to 48 degrees from vertical and in by as much. Set the seam to the back of the bed. It then runs up a flat side of each oval, and both seams are at the back when the ovals lie in one line. The joint has 0.35 mm of air all round. Print the <a href="3d-models/waist/fit-test.stl" download>fit test</a> first if you don’t know how closely your printer keeps to size. It weighs less than 3 g and is just the two rings of the joint. They should drop into each other in two positions, half a turn apart, then turn without rubbing and hold when you lift them. If they stick, scrape a little plastic off the edge of the hole on the side that lay on the print bed.
 
 1. Stand the upper half on the lower one and turn it slowly until it drops by almost 3 mm. It does so in one position only, with the two ovals at 45 degrees to each other. Everywhere else two tabs inside hold it, so you can pick the lamp up by either half.
-2. Switch the light on and stand it in the ring of the foot.
-3. Lower the lamp over the light and turn it until it drops onto the foot. Then turn the lower half by another sixth of a turn, until its oval lies exactly above the oval of the foot.
+2. Switch the light on and stand it in the ring of the foot, with its switch over the hole.
+3. Lower the lamp over the light with its lower oval across the oval of the foot, and it drops into place. A quarter turn either way brings those two in line and locks the lamp.
 4. When you turn the upper half, keep a finger on the lower one, or it may turn with it.
-5. The switch can be reached from below, through the hole in the foot. For a new battery, turn the lower half back by a sixth and lift the lamp off the light.
+5. The switch can be reached from below, through the hole in the foot. For a new battery, turn the lower half by a quarter and lift the lamp off the light.
 
 ## Change them
 

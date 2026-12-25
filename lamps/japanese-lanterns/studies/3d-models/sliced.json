@@ -60,15 +60,15 @@
   "warnings": {}
  },
  "stack": {
-  "hours": 3.84,
+  "hours": 3.85,
   "white": 15.75,
-  "black": 20.5,
+  "black": 20.68,
   "warnings": {}
  },
  "waist": {
-  "hours": 2.86,
-  "white": 20.66,
-  "black": 6.28,
+  "hours": 2.84,
+  "white": 20.69,
+  "black": 6.24,
   "warnings": {}
  }
 }

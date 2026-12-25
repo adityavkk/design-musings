@@ -11,7 +11,7 @@
     {"web": "../studies/web/egg.json", "x": -162, "y": -39, "turn": 0},
     {"web": "../studies/web/saucer.json", "x": -46, "y": -39, "turn": 8},
     {"web": "../studies/web/orchard.json", "x": 81, "y": -39, "turn": -26},
-    {"web": "../studies/web/waist.json", "x": -123, "y": -224, "turn": -32},
+    {"web": "../studies/web/waist.json", "x": -123, "y": -224, "turn": -75},
     {"web": "../studies/web/pebble.json", "x": 65, "y": -224, "turn": -14}
   ]
 }
