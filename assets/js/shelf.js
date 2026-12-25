@@ -18,6 +18,7 @@ const shelves = await Promise.all([...document.querySelectorAll('.shelf')].map(a
     for (const [name, over] of [['pointerenter', true], ['pointerleave', false]]) {
       link.addEventListener(name, e => { if (e.pointerType === 'mouse') { it.over = over; wake(it); } });
     }
+    if (!link.href) link.addEventListener('click', () => turnOn(it, !it.on)); // a drawing that leads nowhere
     if (labels) for (const name of ['focus', 'blur']) link.addEventListener(name, () => { it.over = name === 'focus' && link.matches(':focus-visible'); wake(it); });
     return [it];
   });

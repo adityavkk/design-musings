@@ -204,7 +204,7 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .title { font-size: clamp(2.125rem, 1.2rem + 3.2vw, 4.25rem); letter-spacing: -0.025em; line-height: 1.04; padding-top: clamp(0.75rem, 4svh, 2.5rem); }
 .frame h2 { margin-top: var(--sect); }
 .frame:last-child { padding-bottom: var(--sect); }
-.frame h2 + p { margin-top: calc(var(--line) / 2); }
+.frame :is(.title, h2) + p { margin-top: calc(var(--line) / 2); text-wrap: pretty; }
 .frame h2:not(.big), .frame h3 { font-size: 1.6875rem; line-height: 1.875rem; font-weight: 440; }
 .frame h3 { margin-top: var(--line); font-size: 1.4rem; }
 .frame h3 + p { margin-top: 0.4rem; }
@@ -283,6 +283,8 @@ select:hover { color: var(--signal); text-decoration-color: currentColor; }
 /* One table, photographed by day and with the lights off. The dark picture lies on the light one and has the colour of
    the dark page along its edges, so both fade together with the page. */
 .photo { display: grid; }
+.frame + .photo { margin-top: calc(var(--line) / 2); }
+.photo picture { display: contents; }
 .photo img { grid-area: 1 / 1; width: 100%; height: auto; }
 .photo .lit { opacity: 0; }
 @media screen { :root[data-theme='dark'] .photo .lit { opacity: 1; } }

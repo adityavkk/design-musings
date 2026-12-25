@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>December lanterns, design musings</title>
+<meta name="description" content="Twelve small paper lanterns after Annie Tang’s December set.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="December lanterns">
+<meta property="og:description" content="Twelve small paper lanterns after Annie Tang’s December set.">
+<meta property="og:url" content="https://adityavkk.github.io/design-musings/lamps/december-lanterns/">
+<meta property="og:image" content="https://adityavkk.github.io/design-musings/lamps/december-lanterns/img/share-lit.jpg">
+<meta property="og:image:alt" content="Twelve small paper lanterns standing together in the dark, all of them lit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fafafa">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t } catch {}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<noscript><style>.shelf canvas { display: none }</style></noscript>
+</head>
+<body>
+<header class="masthead">
+  <a class="name" href="https://adityavkk.github.io/">Aditya</a>
+  <a class="here" href="../../">Design musings</a>
+  <a class="here" href="../">Lamps</a>
+  <button class="lights word" type="button" hidden>Lights off</button>
+</header>
+<main>
+  <div class="frame">
+    <h1 class="title">December lanterns</h1>
+    <p>I reproduced <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Annie Tang’s December set</a>. The print files are for sale there.</p>
+    <p class="aside">This is a computer picture. Nobody has printed mine yet.</p>
+  </div>
+  <div class="photo wide" role="img" aria-label="On one table: Drum, Orchard, Flying Saucer, Handbell, Triple Stack, Double Gourd, Square Lantern, Tall Egg, Pleated Dome, Leaning Pear, Pebble and Soft Waist.">
+    <picture>
+      <source media="(width < 40em)" srcset="img/tall-day.webp" width="1000" height="1100">
+      <img src="img/day.webp" width="2400" height="920" alt="">
+    </picture>
+    <picture>
+      <source media="(width < 40em)" srcset="img/tall-lit.webp" width="1000" height="1100">
+      <img class="lit" src="img/lit.webp" width="2400" height="920" alt="">
+    </picture>
+  </div>
+  <ul class="shelf row wide" data-rings="rings.json" style="--wide: 6; --middling: 6">
+    <li data-key="01-drum"><canvas aria-hidden="true"></canvas><span class="name">Drum</span></li>
+    <li data-key="02-leaning-pear"><canvas aria-hidden="true"></canvas><span class="name">Leaning Pear</span></li>
+    <li data-key="03-double-gourd"><canvas aria-hidden="true"></canvas><span class="name">Double Gourd</span></li>
+    <li data-key="04-flying-saucer"><canvas aria-hidden="true"></canvas><span class="name">Flying Saucer</span></li>
+    <li data-key="05-pebble"><canvas aria-hidden="true"></canvas><span class="name">Pebble</span></li>
+    <li data-key="06-triple-stack"><canvas aria-hidden="true"></canvas><span class="name">Triple Stack</span></li>
+    <li data-key="07-tall-egg"><canvas aria-hidden="true"></canvas><span class="name">Tall Egg</span></li>
+    <li data-key="08-pleated-dome"><canvas aria-hidden="true"></canvas><span class="name">Pleated Dome</span></li>
+    <li data-key="09-orchard"><canvas aria-hidden="true"></canvas><span class="name">Orchard</span></li>
+    <li data-key="10-handbell"><canvas aria-hidden="true"></canvas><span class="name">Handbell</span></li>
+    <li data-key="11-square-lantern"><canvas aria-hidden="true"></canvas><span class="name">Square Lantern</span></li>
+    <li data-key="12-soft-waist"><canvas aria-hidden="true"></canvas><span class="name">Soft Waist</span></li>
+  </ul>
+</main>
+<footer class="colophon">
+  <a href="https://github.com/adityavkk/design-musings/blob/main/lamps/december-lanterns/README.md">GitHub</a>
+</footer>
+<script type="module" src="../../assets/js/lights.js"></script>
+<script type="module" src="../../assets/js/shelf.js"></script>
+</body>
+</html>
