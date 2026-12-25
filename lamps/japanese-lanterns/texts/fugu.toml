@@ -12,10 +12,11 @@ steps = [
   "Lower the fish over the light until it settles.",
 ]
 print = """
-The fish body is the slowest part and prints upright on its 13 mm tail, so use a brim and slow down the outer walls. Place the seam on the side with the large opening, which ends up underneath.
+The fish body is the slowest part and prints upright on its 13 mm tail, so use a 12 mm brim and slow down the outer walls. Place the seam on the side with the large opening, which ends up underneath.
 
 The steepest wall leans 55 degrees inside near the mouth, and an 8 mm bridge along the front edge of the opening may sag slightly.
 """
 alt = "A round white paper lantern shaped like a puffer fish, with black eyes, a round black mouth and a small black tail, resting in a black ring."
 seconds = [1.4, 1.6, 1.8]
 turn = 46
+brim = { white = 12 }

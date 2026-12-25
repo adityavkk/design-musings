@@ -17,7 +17,7 @@ This is a computer picture. It is made from the print files by [`tools/picture.p
 | [Pebble](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#pebble) 水石 | A layered river stone on a carved black stand. With the light on you can follow a dark vein all the way round it. | 49 mm | 11 g | 10 g | 2 hours |
 | [Triple Stack](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#stack) みたらし団子 | Three dumplings on a skewer, with a dark glaze running down the top one. Pull the skewer and the glaze comes off with it. | 126 mm | 16 g | 20 g | 4 hours |
 | [Tall Egg](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#egg) 半熟卵 | A soft-boiled egg in its cup, with the top knocked off. Switch the light on and the cracks in its shell appear. | 88 mm | 15 g | 12 g | 3 hours |
-| [Pleated Dome](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#dome) 蛇の目傘 | An open paper umbrella on its pole. You can twirl it. | 115 mm | 16 g | 21 g | 4 hours |
+| [Pleated Dome](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#dome) 蛇の目傘 | An open paper umbrella on its pole. You can twirl it. | 115 mm | 16 g | 22 g | 4 hours |
 | [Orchard](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#orchard) 柿 | A persimmon with a light inside. The leaves come off in one piece, stalk and all. | 75 mm | 17 g | 13 g | 3 hours |
 | [Handbell](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#handbell) 振鈴 | A school bell with a light where the clapper would be. | 119 mm | 14 g | 21 g | 3 hours |
 | [Square Lantern](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/studies/#square) 手提げ行灯 | A paper box to carry from room to room. You never have to open it, because the light screws out from below. | 107 mm | 18 g | 22 g | 4 hours |
@@ -25,9 +25,9 @@ This is a computer picture. It is made from the print files by [`tools/picture.p
 
 ## Print them
 
-Print them like [the others](../README.md#print-them): white and black PLA, 0.4 mm nozzle, 0.2 mm layers, a 2 mm brim and no supports. The STL files are in [`3d-models/`](3d-models), one folder per lantern. Use a battery tea light up to 39 mm wide and 42 mm tall, flame included, and never a candle, as PLA softens around 55 °C and can burn.
+Print them like [the others](../README.md#print-them): white and black PLA, 0.4 mm nozzle, 0.2 mm layers, a 2 mm brim and no supports. Only the black bed of the Pleated Dome needs a wider one, 8 mm. The STL files are in [`3d-models/`](3d-models), one folder per lantern. Use a battery tea light up to 39 mm wide and 42 mm tall, flame included, and never a candle, as PLA softens around 55 °C and can burn.
 
-Nobody has printed these yet. PrusaSlicer slices every bed without repairs, and the grams and hours in the table are its estimates, at 15% infill or at full infill where the notes for a lantern ask for it. Its only warning is about the Pleated Dome, because the black hub hardly touches the bed while it prints. Leave that lantern for later and start with the Pebble, which takes a little over two hours.
+Nobody has printed these yet. PrusaSlicer slices every bed without repairs, and the grams and hours in the table are its estimates, at 15% infill or at full infill where the notes for a lantern ask for it. It raises no warnings on any of the twelve. Start with the Pebble, which takes a little over two hours.
 
 ## Lantern by lantern
 
@@ -100,7 +100,7 @@ Files: [`3d-models/egg`](3d-models/egg). Both parts print as they stand, without
 
 ### Pleated Dome
 
-Files: [`3d-models/dome`](3d-models/dome). Print both beds with full infill. The foot is the weight that keeps the lamp upright, and the umbrella has its pattern in the thickness of the paper. That is two printed lines in the ring, twice as much below it, and nearly 4 mm above it, where the light is close. Put the seam in the fold at one of the ribs. The hub is the delicate part. It stands on a ring 10 mm wide while it prints, so give it a wide brim and go slowly, because its twenty stretchers are only 1.3 mm thick. They lean 50 degrees from vertical, the ribs and the cap a little less. Only the inside of the paper above the ring reaches 55, where nobody sees it. There are no bridges anywhere, and the pole prints lying down.
+Files: [`3d-models/dome`](3d-models/dome). Print both beds with full infill. The foot is the weight that keeps the lamp upright, and the umbrella has its pattern in the thickness of the paper. That is two printed lines in the ring, twice as much below it, and nearly 4 mm above it, where the light is close. Put the seam in the fold at one of the ribs. The hub is the delicate part. It stands on a ring 10 mm wide while it prints, so give the black bed an 8 mm brim and go slowly, because its twenty stretchers are only 1.3 mm thick. They lean 50 degrees from vertical, the ribs and the cap a little less. Only the inside of the paper above the ring reaches 55, where nobody sees it. There are no bridges anywhere, and the pole prints lying down.
 
 1. Put a drop of glue into the hole of the foot and push the pole in until it stands on the bottom. Glue the hub onto the other end, and check from two sides that everything is upright before the glue sets.
 2. Put a thin line of glue round the outside of the umbrella, just below its upper edge, and press the cap onto it.

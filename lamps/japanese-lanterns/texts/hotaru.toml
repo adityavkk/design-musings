@@ -11,7 +11,8 @@ steps = [
   "Push the foot of the stem into the slot in the lip of the dish. To reach the light later, lift the whole flower out again.",
 ]
 print = """
-Standing 80 mm tall on a 16 mm base ring, the bell takes the longest and needs a brim. Hide its seam on one of the five ribs. The shoulder leans to 49 degrees, and the small lobe tips print last and need slower layers. The longest bridge is 7 mm, hidden inside the calyx.
+Standing 80 mm tall on a 16 mm base ring, the bell takes the longest and needs an 8 mm brim. The black calyx stands on even less, so give that bed the same. Hide the seam of the bell on one of the five ribs. The shoulder leans to 49 degrees, and the small lobe tips print last and need slower layers. The longest bridge is 7 mm, hidden inside the calyx.
 """
 alt = "A long white bell with five pointed lobes hangs from a curved black stem that rises out of the lip of a small black dish."
 seconds = [1.1, 1.6]
+brim = { white = 8, black = 8 }

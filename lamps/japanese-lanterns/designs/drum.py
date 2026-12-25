@@ -14,7 +14,7 @@ CAP = 6.2  # height of the foot's rim and of the cap
 SHOWS = 64.0  # of the paper, between them
 EDGE, SWELL = 31.9, 1.1  # radius of the paper in the caps, and how much it swells in the middle
 SEAT = 2.4  # the paper stands on the floor of the foot, behind its rim
-SINK = 1.4  # and goes this deep into the cap, see foot.groove
+SINK = 1.2  # and goes this deep into the cap. Any deeper, and the groove would come too close to the holes for the pins
 LID, HOLE = 1.8, 15.0  # thickness of the cap inside its rim, and radius of its opening
 
 WIDE, THICK = 2.4, 3.8  # the hoop when folded: how far it reaches inwards, and its height
@@ -56,7 +56,7 @@ def cap():
                     (inner, LID), (HOLE + 0.4, LID), (HOLE, LID - 0.4)])
     room = ring(wall, R + 9, LEDGE, CAP + 1) ^ box(-99, 99, -99, THICK - PIN + PLAY, 0, 9)
     hole = cylinder(PIN / np.cos(np.pi / 8) + 0.4, wall - REACH, wall + 1, seg=32).rotate([0, 90, 0]).translate([0, 0, AXIS])
-    return body - room - foot.groove(SKIN) - hole - hole.mirror([1, 0, 0])
+    return body - room - foot.groove(SKIN, SINK) - hole - hole.mirror([1, 0, 0])
 
 
 def hoop():

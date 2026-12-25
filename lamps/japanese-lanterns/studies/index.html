@@ -346,7 +346,7 @@
     </div>
     <div class="about">
       <p>Open a <a href="https://kotobank.jp/word/%E8%9B%87%E3%81%AE%E7%9B%AE%E5%82%98">snake’s-eye umbrella</a> and its paper shows a wide white ring between a dark middle and a dark edge. This one has the ring too, but you only see it with the light on, because it is just the place where the paper is thinnest.</p>
-      <p class="small num">115&nbsp;mm tall, 93&nbsp;mm wide. 16&nbsp;g of white, 21&nbsp;g of black and about 4 hours of printing.</p>
+      <p class="small num">115&nbsp;mm tall, 93&nbsp;mm wide. 16&nbsp;g of white, 22&nbsp;g of black and about 4 hours of printing.</p>
       <details>
         <summary class="word">Put it together</summary>
         <ol>
@@ -359,7 +359,7 @@
       </details>
       <details>
         <summary class="word">Print it yourself</summary>
-        <p>Print both beds with full infill. The foot is the weight that keeps the lamp upright, and the umbrella has its pattern in the thickness of the paper. That is two printed lines in the ring, twice as much below it, and nearly 4&nbsp;mm above it, where the light is close. Put the seam in the fold at one of the ribs. The hub is the delicate part. It stands on a ring 10&nbsp;mm wide while it prints, so give it a wide brim and go slowly, because its twenty stretchers are only 1.3&nbsp;mm thick. They lean 50 degrees from vertical, the ribs and the cap a little less. Only the inside of the paper above the ring reaches 55, where nobody sees it. There are no bridges anywhere, and the pole prints lying down.</p>
+        <p>Print both beds with full infill. The foot is the weight that keeps the lamp upright, and the umbrella has its pattern in the thickness of the paper. That is two printed lines in the ring, twice as much below it, and nearly 4&nbsp;mm above it, where the light is close. Put the seam in the fold at one of the ribs. The hub is the delicate part. It stands on a ring 10&nbsp;mm wide while it prints, so give the black bed an 8&nbsp;mm brim and go slowly, because its twenty stretchers are only 1.3&nbsp;mm thick. They lean 50 degrees from vertical, the ribs and the cap a little less. Only the inside of the paper above the ring reaches 55, where nobody sees it. There are no bridges anywhere, and the pole prints lying down.</p>
         <p>Two files print the whole lamp: <a href="3d-models/dome/bed-white.stl" download>the white bed</a> (5.3&nbsp;MB) and <a href="3d-models/dome/bed-black.stl" download>the black bed</a> (1.3&nbsp;MB).</p>
         <p class="small">Or part by part: <a href="3d-models/dome/shade.stl" download>umbrella</a>, <a href="3d-models/dome/cap.stl" download>cap</a>, <a href="3d-models/dome/hub.stl" download>hub</a>, <a href="3d-models/dome/pole.stl" download>pole</a> and <a href="3d-models/dome/foot.stl" download>foot</a>.</p>
       </details>
@@ -535,12 +535,12 @@
       <li><a href="https://dl.ndl.go.jp/pid/767856/1/60">A lantern seller’s frame</a> <span>Book on old Edo customs, 1905.</span> <p>One of the lanterns hanging from it is a gourd.</p></li>
     </ul>
     <h2>How to print them</h2>
-    <p>Print them the same way as <a href="../#print">the other lamps</a>: white and black PLA, a 0.4&nbsp;mm nozzle, 0.2&nbsp;mm layers, a 2&nbsp;mm brim and no supports. White and black parts lie on separate beds. The shades are 0.85&nbsp;mm thick, two printed lines, and each rib adds a third line, so it shows a little darker when lit.</p>
+    <p>Print them the same way as <a href="../#print">the other lamps</a>: white and black PLA, a 0.4&nbsp;mm nozzle, 0.2&nbsp;mm layers, a 2&nbsp;mm brim and no supports. Only the black bed of the Pleated Dome needs a wider one, 8&nbsp;mm. White and black parts lie on separate beds. The shades are 0.85&nbsp;mm thick, two printed lines, and each rib adds a third line, so it shows a little darker when lit.</p>
     <h2>Which light</h2>
     <p>Use a battery tea light, up to 39&nbsp;mm wide and 42&nbsp;mm tall including its plastic flame. Never use a real candle, since PLA softens around 55 degrees and can burn. Pick a light with a screw-down battery door and keep it away from small children, as swallowed button batteries are dangerous.</p>
     <h2>Has anyone printed one yet?</h2>
     <p>Not yet. The generator script checks every lantern layer by layer for overhangs, walls thinner than two lines, parts that would rub, room for the tea light, and whether it stays up when it leans by 14 degrees. PrusaSlicer slices every bed without repairs, and the grams and hours above are its estimates, at 15% infill or at full infill where the print notes ask for it.</p>
-    <p>Its only warning is about the Pleated Dome, because the black hub hardly touches the bed while it prints. Leave that lantern for later and start with the Pebble, which takes a little over two hours.</p>
+    <p>It raises no warnings on any of the twelve. Start with the Pebble, which takes a little over two hours.</p>
     <h2>Change them</h2>
     <p>Each lantern is a short <a href="https://github.com/adityavkk/design-musings/tree/main/lamps/japanese-lanterns/designs">Python file</a> with its dimensions at the top. Edit a number and run <code>build.py</code> to re-check the geometry and write fresh print files.</p>
   </div>

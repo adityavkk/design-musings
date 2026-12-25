@@ -1,5 +1,5 @@
 # The words of the page and of the README. Each lamp has its own file next to this one.
-# {count} is the number of lamps on the page, {number} the same in the middle of a sentence, {easy} names the ones that slice without a warning. Sizes, weights, hours and
+# {count} is the number of lamps on the page, {number} the same in the middle of a sentence, {hard} names the ones that the slicer warns about. Sizes, weights, hours and
 # part names come from the print files.
 
 title = "Japanese lanterns"
@@ -204,7 +204,7 @@ aside = "Japan, 18th to 19th century. Kyoto National Museum."
 title = "How to print them"
 id = "print"
 text = """
-Print in white and black PLA with a 0.4 mm nozzle, 0.2 mm layers, a 2 mm brim and no supports. White and black parts go on separate beds so a single-nozzle printer can make every lamp, and each bed fits on a 220 by 140 mm plate.
+Print in white and black PLA with a 0.4 mm nozzle, 0.2 mm layers, a 2 mm brim and no supports. A few tall parts stand on very little and need a wider brim, and their print notes say how wide. White and black parts go on separate beds so a single-nozzle printer can make every lamp, and each bed fits on a 220 by 140 mm plate.
 
 The glowing walls are 0.84 mm thick (two printed lines). Set your line width to 0.42 mm and pick the Arachne wall generator if your slicer has it. Where a wall leans, Arachne widens the two lines slightly, whereas Classic fills the gap with a thin extra line that would probably show through when lit. Slow outer walls give the most even glow. Slopes in each lamp’s print notes are measured from vertical.
 """
@@ -223,7 +223,7 @@ title = "Has anyone printed one yet?"
 text = """
 Not yet. The generator script checks every lamp layer by layer for overhangs, walls thinner than two lines, parts that would rub, room for the tea light, and whether it stays up when it leans by 14 degrees. PrusaSlicer also slices every bed without repairs, and the grams and hours above are its estimates, at 15% infill or at full infill where the print notes ask for it.
 
-The slicer raises no warnings on {easy}, so start with one of those. It does warn about the rest: some have parts that barely hold on to the bed, others have roofs and tops that close in mid-air.
+The slicer still warns about {hard}. Some of them have thin parts that break easily, others have tops that close in mid-air. It raises no warnings on the rest, so start with one of those.
 """
 
 [[parts]]

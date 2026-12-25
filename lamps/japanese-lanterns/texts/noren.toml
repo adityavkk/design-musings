@@ -11,9 +11,10 @@ steps = [
   "Lay the rail in the two open hooks. Nothing is glued.",
 ]
 print = """
-The stall takes longest, a good three hours, and all its walls are upright. Run its seam up beside one of the two posts to hide it. The curtain stands 65 mm tall on a hem 1.3 mm thick, so give it a wide brim and a slow outer wall. Its slits are only 0.6 mm wide, and if one of them closes up you can open it again with a knife.
+The stall takes longest, a good three hours, and all its walls are upright. Run its seam up beside one of the two posts to hide it. The curtain stands 65 mm tall on a hem 1.3 mm thick, so give it an 8 mm brim and a slow outer wall. Its slits are only 0.6 mm wide, and if one of them closes up you can open it again with a knife.
 
 The guests are 3 mm thick and print lying on their backs. Their knees are the weakest spot, so when you take one out of the bar, lift it straight up. How clear the shadows get depends on your white filament. I have only worked them out on a computer.
 """
 alt = "A white curtain with two slits hangs from a black rail in front of a half-round white lantern, and below its edge you see three black stools with three pairs of legs and one thick tail."
 seconds = [2, 2.6]
+brim = { white = 8 }

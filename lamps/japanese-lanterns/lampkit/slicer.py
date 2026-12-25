@@ -3,9 +3,9 @@
     uv run python -m lampkit.slicer              all lamps
     uv run python -m lampkit.slicer ariake       only this one
 
-The numbers go to sliced.json next to the print files, and page.py puts them on the page. Beds are sliced with 15% infill, and those of
-a colour that the lamp's text lists under `full_infill` with full infill. If PrusaSlicer is not in the usual place, name its program in the
-variable PRUSA_SLICER.
+The numbers go to sliced.json next to the print files, and page.py puts them on the page. Beds are sliced with 15% infill
+and a brim of 2 mm. A lamp's text can ask for more, by colour: full_infill = ["black"], brim = { white = 8 }.
+If PrusaSlicer is not in the usual place, name its program in the variable PRUSA_SLICER.
 """
 import json
 import os
@@ -30,7 +30,7 @@ SETTINGS = {  # white and black PLA, as the page advises; slow walls glow more e
     "filament_diameter": 1.75, "filament_density": 1.24, "filament_type": "PLA", "temperature": 210,
     "layer_height": 0.2, "first_layer_height": 0.2, **{f"{w}_width": LINE for w in WIDTHS},
     "perimeters": 2, "perimeter_generator": "arachne", "top_solid_layers": 4, "bottom_solid_layers": 4,
-    "fill_density": "15%", "fill_pattern": "gyroid", "brim_width": 2, "skirts": 0,
+    "fill_density": "15%", "fill_pattern": "gyroid", "skirts": 0,
     "external_perimeter_speed": 25, "small_perimeter_speed": 20, "perimeter_speed": 40, "infill_speed": 60,
     "solid_infill_speed": 50, "top_solid_infill_speed": 30, "bridge_speed": 25, "travel_speed": 120, "first_layer_speed": 20,
     "fan_always_on": 1, "slowdown_below_layer_time": 10,
@@ -38,9 +38,10 @@ SETTINGS = {  # white and black PLA, as the page advises; slow walls glow more e
 FULL = {"fill_density": "100%", "fill_pattern": "rectilinear"}
 
 
-def sliced(stl, full=False):
+def sliced(stl, full=False, brim=2):
     """(hours, grams, warnings) of one file."""
-    options = [f"--{k.replace('_', '-')}={v}" for k, v in (SETTINGS | (FULL if full else {})).items()]
+    settings = SETTINGS | {"brim_width": brim} | (FULL if full else {})
+    options = [f"--{k.replace('_', '-')}={v}" for k, v in settings.items()]
     with tempfile.TemporaryDirectory() as folder:
         out = pathlib.Path(folder) / "out.gcode"
         for last in (False, False, True):
@@ -62,10 +63,11 @@ def sliced(stl, full=False):
 
 def slice_lamp(key):
     out = {"hours": 0.0, "white": 0.0, "black": 0.0, "warnings": {}}
-    full = tomllib.loads((TEXTS / f"{key}.toml").read_text()).get("full_infill", [])
+    wants = tomllib.loads((TEXTS / f"{key}.toml").read_text())
+    full, brim = wants.get("full_infill", []), wants.get("brim", {})
     for stl in sorted((home(key) / "3d-models" / key).glob("bed-*.stl")):
         colour = stl.name.split("-")[1].removesuffix(".stl")
-        hours, grams, warnings = sliced(stl, colour in full)
+        hours, grams, warnings = sliced(stl, colour in full, brim.get(colour, 2))
         out["hours"] += hours
         out[colour] += grams
         if warnings:

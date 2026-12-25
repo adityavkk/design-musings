@@ -46,9 +46,9 @@ def listed(items):
     return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} and {items[-1]}"
 
 
-def easy(all_):
-    """The lamps that PrusaSlicer has nothing to say against."""
-    return listed([x["name"] for x in all_ if not x["sliced"]["warnings"]])
+def hard(all_):
+    """The lamps that PrusaSlicer warns about."""
+    return listed([x["name"] for x in all_ if x["sliced"]["warnings"]] or ["none of them"])
 
 
 def paragraphs(text, indent=4):
@@ -246,12 +246,12 @@ def readme(all_, template, folder):
     each = "\n\n".join(
         f"### {x['name']}\n\nFiles: [`3d-models/{x['key']}`](3d-models/{x['key']}). {' '.join(x['print'].split())}\n\n"
         + "\n".join(f"{i + 1}. {s}" for i, s in enumerate(x["steps"])) for x in all_)
-    return (HERE / "texts" / template).read_text().format(site=site, rows=rows, each=each, count=COUNT[len(all_)], easy=easy(all_)).strip() + "\n"
+    return (HERE / "texts" / template).read_text().format(site=site, rows=rows, each=each, count=COUNT[len(all_)], hard=hard(all_)).strip() + "\n"
 
 
 def write(keys, words, template, up=""):
     made = list(lamps(keys))
-    text = (HERE / "texts" / words).read_text().replace("{count}", COUNT[len(made)]).replace("{number}", COUNT[len(made)].lower()).replace("{easy}", easy(made))
+    text = (HERE / "texts" / words).read_text().replace("{count}", COUNT[len(made)]).replace("{number}", COUNT[len(made)].lower()).replace("{hard}", hard(made))
     t = tomllib.loads(text)
     folder = HERE / t.get("folder", "")
     (folder / "index.html").write_text(glued(page(made, t, up)))

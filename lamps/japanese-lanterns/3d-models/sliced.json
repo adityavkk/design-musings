@@ -12,23 +12,18 @@
   "warnings": {}
  },
  "chahakobi": {
-  "hours": 2.65,
-  "white": 14.66,
+  "hours": 2.69,
+  "white": 14.99,
   "black": 7.62,
-  "warnings": {
-   "bed-white": [
-    "Low bed adhesion"
-   ]
-  }
+  "warnings": {}
  },
  "fugu": {
-  "hours": 2.96,
-  "white": 23.6,
+  "hours": 3.09,
+  "white": 24.47,
   "black": 3.5,
   "warnings": {
    "bed-white": [
-    "Floating bridge anchors",
-    "Low bed adhesion"
+    "Floating bridge anchors"
    ]
   }
  },
@@ -39,17 +34,10 @@
   "warnings": {}
  },
  "hotaru": {
-  "hours": 3.2,
-  "white": 10.92,
-  "black": 13.88,
-  "warnings": {
-   "bed-black": [
-    "Low bed adhesion"
-   ],
-   "bed-white": [
-    "Low bed adhesion"
-   ]
-  }
+  "hours": 3.34,
+  "white": 11.04,
+  "black": 14.72,
+  "warnings": {}
  },
  "hozuki": {
   "hours": 4.7,
@@ -105,14 +93,10 @@
   "warnings": {}
  },
  "noren": {
-  "hours": 5.11,
-  "white": 32.98,
+  "hours": 5.23,
+  "white": 33.77,
   "black": 8.76,
-  "warnings": {
-   "bed-white": [
-    "Low bed adhesion"
-   ]
-  }
+  "warnings": {}
  },
  "odawara": {
   "hours": 4.76,
@@ -147,12 +131,11 @@
   }
  },
  "yakata": {
-  "hours": 5.41,
+  "hours": 5.73,
   "white": 7.33,
-  "black": 39.18,
+  "black": 41.31,
   "warnings": {
    "bed-black": [
-    "Low bed adhesion",
     "Long bridging extrusions"
    ]
   }
@@ -164,13 +147,13 @@
   "warnings": {}
  },
  "yukimi": {
-  "hours": 6.38,
-  "white": 36.67,
+  "hours": 6.5,
+  "white": 37.48,
   "black": 20.34,
   "warnings": {
    "bed-white": [
     "Collapsing overhang",
-    "Low bed adhesion",
+    "Thin fragile part",
     "Loose extrusions",
     "Long bridging extrusions"
    ]

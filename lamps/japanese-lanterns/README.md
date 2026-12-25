@@ -12,7 +12,7 @@ This is a computer picture. It is made from the print files by [`tools/picture.p
 | --- | --- | --- | --- | --- | --- |
 | [Four Moons](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#ariake) 有明 | A white lamp in a black sleeve with four moons cut into it, one for each side. | 84 mm | 18 g | 27 g | 5 hours |
 | [Ground Cherry](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hozuki) 鬼灯 | A black husk reduced to its veins, with a glowing berry inside. | 107 mm | 6 g | 22 g | 5 hours |
-| [Bar Curtain](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#noren) 暖簾 | Three guests at a small bar. By day you only see their legs. | 91 mm | 33 g | 9 g | 5 hours |
+| [Bar Curtain](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#noren) 暖簾 | Three guests at a small bar. By day you only see their legs. | 91 mm | 34 g | 9 g | 5 hours |
 | [Plum Year](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#bonbori) 雪洞 | A six-sided shade with a plum branch that changes season by season as you turn it. | 124 mm | 14 g | 19 g | 4 hours |
 | [Go Board](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#goban) 碁盤 | A go board with 81 stars. A white stone turns one into a small moon, and a black one puts it out. | 58 mm | 27 g | 25 g | 6 hours |
 | [Snow Rabbit](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#usagi) 雪うさぎ | A snow rabbit on a black tray, with leaves for ears. One of them turns. | 69 mm | 16 g | 26 g | 5 hours |
@@ -24,21 +24,21 @@ This is a computer picture. It is made from the print files by [`tools/picture.p
 | [Pocket Lantern](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#odawara) 小田原提灯 | A round black box, 47 mm high, that pulls out into a lantern. | 125 mm | 22 g | 25 g | 5 hours |
 | [Puffer](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#fugu) ふぐ提灯 | A puffer fish made from a round lantern, loose in its ring so that you can tilt it. | 75 mm | 24 g | 4 g | 3 hours |
 | [Knotted Letter](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#musubibumi) 結び文 | A letter tied in a knot. Push its loose end in and the star on its front is complete. | 103 mm | 22 g | 3 g | 3 hours |
-| [Firefly Bell](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hotaru) 蛍袋 | A white bellflower on a bent black stem. Touch it and it swings. | 124 mm | 11 g | 14 g | 3 hours |
+| [Firefly Bell](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#hotaru) 蛍袋 | A white bellflower on a bent black stem. Touch it and it swings. | 124 mm | 11 g | 15 g | 3 hours |
 | [Evening Shower](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kumo) 夕立 | A white cloud that stands on its own rain. | 109 mm | 14 g | 22 g | 4 hours |
 | [Warm Table](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kotatsu) 炬燵 | A low table with a quilt, and a cat underneath that shows up when the light is on. | 54 mm | 25 g | 19 g | 5 hours |
 | [Goldfish](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kingyo) 金魚 | A plain white bowl, until you switch the light on and goldfish swim round its wall. | 65 mm | 23 g | 12 g | 4 hours |
 | [Airtight Chest](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#kiridansu) 桐箪笥 | Push the black drawer in and the white one slides out with the light. | 48 mm | 35 g | 11 g | 6 hours |
 | [Spinning Top](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#koma) 独楽 | A spinning top with a light inside. Give it a twist and its dots turn into rings of light. | 84 mm | 21 g | 12 g | 4 hours |
-| [Evening Boat](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yakata) 屋形船 | A pleasure boat with lit windows. It floats level in a bowl of water. | 59 mm | 7 g | 39 g | 5 hours |
+| [Evening Boat](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#yakata) 屋形船 | A pleasure boat with lit windows. It floats level in a bowl of water. | 59 mm | 7 g | 41 g | 6 hours |
 
 ## Print them
 
-- White and black PLA, 0.4 mm nozzle, 0.2 mm layers, 0.42 mm line width, a 2 mm brim and no supports.
+- White and black PLA, 0.4 mm nozzle, 0.2 mm layers, 0.42 mm line width, a 2 mm brim and no supports. A few tall parts stand on very little and need a wider brim, and their notes say how wide.
 - The STL files are in [`3d-models/`](3d-models), one folder per lamp. Files starting with `bed` pack a lamp's parts onto as few plates as possible, white and black separately, and each part is also saved on its own, the right way up for printing. Units are millimetres.
 - Glowing walls are 0.84 mm (two lines). Use the Arachne wall generator, which widens the two lines slightly on leaning walls, whereas Classic fills the gap with a thin extra line that would probably show when lit. Slow outer walls, around 30 mm/s, glow more evenly.
 - Use a battery tea light up to 39 mm wide and 42 mm tall, flame included. Never use a candle, as PLA softens around 55 °C and can burn. Pick one with a screw-down battery door and keep it away from small children, since swallowed button batteries are dangerous.
-- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, and PrusaSlicer slices every bed without repairs. Grams and hours in the table are its estimates, at 15% infill or at full infill where the notes for a lamp ask for it. It raises no warnings on Four Moons, Plum Year, Go Board, Two Blinds, Snow Country, Pocket Lantern, Knotted Letter, Evening Shower, Warm Table, Airtight Chest and Spinning Top, so start with one of those. It does warn about the rest: some have parts that barely hold on to the bed, others have roofs and tops that close in mid-air.
+- Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, and PrusaSlicer slices every bed without repairs. Grams and hours in the table are its estimates, at 15% infill or at full infill where the notes for a lamp ask for it. It still warns about Ground Cherry, Snow Rabbit, Fair Weather, Snow Viewing, Puffer, Goldfish and Evening Boat. Some of them have thin parts that break easily, others have tops that close in mid-air. It raises no warnings on the rest, so start with one of those.
 
 ## Lamp by lamp
 
@@ -62,7 +62,7 @@ Files: [`3d-models/hozuki`](3d-models/hozuki). The husk takes longest because on
 
 ### Bar Curtain
 
-Files: [`3d-models/noren`](3d-models/noren). The stall takes longest, a good three hours, and all its walls are upright. Run its seam up beside one of the two posts to hide it. The curtain stands 65 mm tall on a hem 1.3 mm thick, so give it a wide brim and a slow outer wall. Its slits are only 0.6 mm wide, and if one of them closes up you can open it again with a knife. The guests are 3 mm thick and print lying on their backs. Their knees are the weakest spot, so when you take one out of the bar, lift it straight up. How clear the shadows get depends on your white filament. I have only worked them out on a computer.
+Files: [`3d-models/noren`](3d-models/noren). The stall takes longest, a good three hours, and all its walls are upright. Run its seam up beside one of the two posts to hide it. The curtain stands 65 mm tall on a hem 1.3 mm thick, so give it an 8 mm brim and a slow outer wall. Its slits are only 0.6 mm wide, and if one of them closes up you can open it again with a knife. The guests are 3 mm thick and print lying on their backs. Their knees are the weakest spot, so when you take one out of the bar, lift it straight up. How clear the shadows get depends on your white filament. I have only worked them out on a computer.
 
 1. Stand the tea light in its ring at the back, with its switch over the hole in the floor.
 2. Lower each guest until the foot of the stool sits in its slot and the knees hook over the counter. The bald man goes on the left, the woman in the middle and the raccoon dog on the right.
@@ -126,7 +126,7 @@ Files: [`3d-models/teru`](3d-models/teru). The cloth prints standing on its hem 
 
 ### Snow Viewing
 
-Files: [`3d-models/yukimi`](3d-models/yukimi). The snow is the slowest part and the hardest one in the whole set. Its top closes over 11 mm gaps between the inner walls, with some lines hanging up to 14 mm through the air, so cool it well and expect a rough underside. Hide the seam on a back corner. Slopes top out at 49 degrees. The feet and six roof posts are thin and print last, so give their layers time to cool. Those posts are about 2 mm thick and 15 mm long, so take care lifting the roof off the bed.
+Files: [`3d-models/yukimi`](3d-models/yukimi). The snow is the slowest part and the hardest one in the whole set. Its top closes over 11 mm gaps between the inner walls, with some lines hanging up to 14 mm through the air, so cool it well and expect a rough underside. Hide the seam on a back corner, and give the white bed an 8 mm brim. Slopes top out at 49 degrees. The feet and six roof posts are thin and print last, so give their layers time to cool. Those posts are about 2 mm thick and 15 mm long, so take care lifting the roof off the bed.
 
 1. Stand the white ring of windows in the body, with its six small corners up.
 2. Put a little glue on the feet and the inner sides of the six posts. Lower the roof over the ring until the posts stand on the corners of the body.
@@ -135,7 +135,7 @@ Files: [`3d-models/yukimi`](3d-models/yukimi). The snow is the slowest part and 
 
 ### Tea Carrier
 
-Files: [`3d-models/chahakobi`](3d-models/chahakobi). The robe takes by far the longest. It prints upside down on a collar only 14 mm across, so give it a wide brim, and put the seam in a fold at the back. The slopes reach about 50 degrees along the tops of the sleeves. The longest bridge is 5.5 mm, hidden inside the hair. Set the black bed to full infill, because the sole has a thick heel whose weight helps to pull the figure back up. The balance also depends on your tea light, and I worked it out for a 14-gram one. A heavier 20-gram tea light needs about eight grams on the tray, and a 10-gram one only about five. If yours is even lighter, the figure may not get up again, so weigh your tea light before you print.
+Files: [`3d-models/chahakobi`](3d-models/chahakobi). The robe takes by far the longest. It prints upside down on a collar only 14 mm across, so give it a 10 mm brim, and put the seam in a fold at the back. The slopes reach about 50 degrees along the tops of the sleeves. The longest bridge is 5.5 mm, hidden inside the hair. Set the black bed to full infill, because the sole has a thick heel whose weight helps to pull the figure back up. The balance also depends on your tea light, and I worked it out for a 14-gram one. A heavier 20-gram tea light needs about eight grams on the tray, and a 10-gram one only about five. If yours is even lighter, the figure may not get up again, so weigh your tea light before you print.
 
 1. Slide the two arms of the tray into the slots in the sleeves as far as they go, with a drop of glue on each.
 2. Glue the neck into the collar with the high side of the head towards the tray. Then glue on the hair, topknot to the back.
@@ -155,7 +155,7 @@ Files: [`3d-models/odawara`](3d-models/odawara). Align the seams of all the whit
 
 ### Puffer
 
-Files: [`3d-models/fugu`](3d-models/fugu). The fish body is the slowest part and prints upright on its 13 mm tail, so use a brim and slow down the outer walls. Place the seam on the side with the large opening, which ends up underneath. The steepest wall leans 55 degrees inside near the mouth, and an 8 mm bridge along the front edge of the opening may sag slightly.
+Files: [`3d-models/fugu`](3d-models/fugu). The fish body is the slowest part and prints upright on its 13 mm tail, so use a 12 mm brim and slow down the outer walls. Place the seam on the side with the large opening, which ends up underneath. The steepest wall leans 55 degrees inside near the mouth, and an 8 mm bridge along the front edge of the opening may sag slightly.
 
 1. Glue the mouth into its hole and the eyes into their rims, each with its small hole at the upper left. When the light is on, that hole is the spark in the eye.
 2. Slide the black back piece into its groove, straight from behind, until its front tip goes under the paper.
@@ -175,7 +175,7 @@ Files: [`3d-models/musubibumi`](3d-models/musubibumi). The letter is the slowest
 
 ### Firefly Bell
 
-Files: [`3d-models/hotaru`](3d-models/hotaru). Standing 80 mm tall on a 16 mm base ring, the bell takes the longest and needs a brim. Hide its seam on one of the five ribs. The shoulder leans to 49 degrees, and the small lobe tips print last and need slower layers. The longest bridge is 7 mm, hidden inside the calyx.
+Files: [`3d-models/hotaru`](3d-models/hotaru). Standing 80 mm tall on a 16 mm base ring, the bell takes the longest and needs an 8 mm brim. The black calyx stands on even less, so give that bed the same. Hide the seam of the bell on one of the five ribs. The shoulder leans to 49 degrees, and the small lobe tips print last and need slower layers. The longest bridge is 7 mm, hidden inside the calyx.
 
 1. Glue the calyx onto the bell. Its five-sided plug goes into the hole, and its points lie between the ribs.
 2. Slide the ball of the stem into the keyhole of the calyx and let the bell sink until it hangs. The stem must come down between two lobes. If it doesn’t, turn the bell round.
@@ -231,7 +231,7 @@ Files: [`3d-models/koma`](3d-models/koma). Print the white body with a brim and 
 
 ### Evening Boat
 
-Files: [`3d-models/yakata`](3d-models/yakata). Print the hull upright as it floats, using three walls to keep water out and putting the seam at the stern. It is the slowest part, with slopes up to about 50 degrees and a bridge just over 10 mm hidden under the foredeck. The roof prints standing on its long edge, 55 mm tall on a 1.3 mm base, so give it a brim.
+Files: [`3d-models/yakata`](3d-models/yakata). Print the hull upright as it floats, using three walls to keep water out and putting the seam at the stern. It is the slowest part, with slopes up to about 50 degrees and a bridge just over 10 mm hidden under the foredeck. The roof prints standing on its long edge, 55 mm tall on a 1.3 mm base, so give the black bed a 10 mm brim.
 
 1. Float the empty hull in a bowl for an hour. If it lets water in, brush the inside with clear varnish and let it dry.
 2. Stand the paper box and the four window walls on a table, wide band down. Glue the walls to the box, end walls first, with the side that lay on the print bed against the paper.

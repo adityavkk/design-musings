@@ -1,18 +1,14 @@
 {
  "dome": {
-  "hours": 3.96,
+  "hours": 4.05,
   "white": 16.08,
-  "black": 20.9,
-  "warnings": {
-   "bed-black": [
-    "Low bed adhesion"
-   ]
-  }
+  "black": 21.54,
+  "warnings": {}
  },
  "drum": {
   "hours": 3.85,
-  "white": 17.19,
-  "black": 22.84,
+  "white": 17.15,
+  "black": 22.92,
   "warnings": {}
  },
  "egg": {

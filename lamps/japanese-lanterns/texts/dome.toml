@@ -10,7 +10,8 @@ steps = [
   "To get at the switch or the battery, lift the umbrella off and take the light out of its cup.",
 ]
 print = """
-Print both beds with full infill. The foot is the weight that keeps the lamp upright, and the umbrella has its pattern in the thickness of the paper. That is two printed lines in the ring, twice as much below it, and nearly 4 mm above it, where the light is close. Put the seam in the fold at one of the ribs. The hub is the delicate part. It stands on a ring 10 mm wide while it prints, so give it a wide brim and go slowly, because its twenty stretchers are only 1.3 mm thick. They lean 50 degrees from vertical, the ribs and the cap a little less. Only the inside of the paper above the ring reaches 55, where nobody sees it. There are no bridges anywhere, and the pole prints lying down.
+Print both beds with full infill. The foot is the weight that keeps the lamp upright, and the umbrella has its pattern in the thickness of the paper. That is two printed lines in the ring, twice as much below it, and nearly 4 mm above it, where the light is close. Put the seam in the fold at one of the ribs. The hub is the delicate part. It stands on a ring 10 mm wide while it prints, so give the black bed an 8 mm brim and go slowly, because its twenty stretchers are only 1.3 mm thick. They lean 50 degrees from vertical, the ribs and the cap a little less. Only the inside of the paper above the ring reaches 55, where nobody sees it. There are no bridges anywhere, and the pole prints lying down.
 """
 alt = "An open white paper umbrella with twenty flat panels, a small rib tip at each corner of its edge and a black cap that tapers upwards. It stands on a slim black pole with a round foot. Twenty thin black stretchers spread out from the pole under the paper. With the light on, a bright ring runs round the middle of the canopy."
 full_infill = ["white", "black"]
+brim = { black = 8 }

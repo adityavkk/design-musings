@@ -36,7 +36,7 @@ names = [
 [[parts]]
 title = "How to print them"
 text = """
-Print them the same way as <a href="../#print">the other lamps</a>: white and black PLA, a 0.4 mm nozzle, 0.2 mm layers, a 2 mm brim and no supports. White and black parts lie on separate beds. The shades are 0.85 mm thick, two printed lines, and each rib adds a third line, so it shows a little darker when lit.
+Print them the same way as <a href="../#print">the other lamps</a>: white and black PLA, a 0.4 mm nozzle, 0.2 mm layers, a 2 mm brim and no supports. Only the black bed of the Pleated Dome needs a wider one, 8 mm. White and black parts lie on separate beds. The shades are 0.85 mm thick, two printed lines, and each rib adds a third line, so it shows a little darker when lit.
 """
 
 [[parts]]
@@ -50,7 +50,7 @@ title = "Has anyone printed one yet?"
 text = """
 Not yet. The generator script checks every lantern layer by layer for overhangs, walls thinner than two lines, parts that would rub, room for the tea light, and whether it stays up when it leans by 14 degrees. PrusaSlicer slices every bed without repairs, and the grams and hours above are its estimates, at 15% infill or at full infill where the print notes ask for it.
 
-Its only warning is about the Pleated Dome, because the black hub hardly touches the bed while it prints. Leave that lantern for later and start with the Pebble, which takes a little over two hours.
+It raises no warnings on any of the twelve. Start with the Pebble, which takes a little over two hours.
 """
 
 [[parts]]

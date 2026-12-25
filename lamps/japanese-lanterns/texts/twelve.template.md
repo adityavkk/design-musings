@@ -14,9 +14,9 @@ This is a computer picture. It is made from the print files by [`tools/picture.p
 
 ## Print them
 
-Print them like [the others](../README.md#print-them): white and black PLA, 0.4 mm nozzle, 0.2 mm layers, a 2 mm brim and no supports. The STL files are in [`3d-models/`](3d-models), one folder per lantern. Use a battery tea light up to 39 mm wide and 42 mm tall, flame included, and never a candle, as PLA softens around 55 °C and can burn.
+Print them like [the others](../README.md#print-them): white and black PLA, 0.4 mm nozzle, 0.2 mm layers, a 2 mm brim and no supports. Only the black bed of the Pleated Dome needs a wider one, 8 mm. The STL files are in [`3d-models/`](3d-models), one folder per lantern. Use a battery tea light up to 39 mm wide and 42 mm tall, flame included, and never a candle, as PLA softens around 55 °C and can burn.
 
-Nobody has printed these yet. PrusaSlicer slices every bed without repairs, and the grams and hours in the table are its estimates, at 15% infill or at full infill where the notes for a lantern ask for it. Its only warning is about the Pleated Dome, because the black hub hardly touches the bed while it prints. Leave that lantern for later and start with the Pebble, which takes a little over two hours.
+Nobody has printed these yet. PrusaSlicer slices every bed without repairs, and the grams and hours in the table are its estimates, at 15% infill or at full infill where the notes for a lantern ask for it. It raises no warnings on any of the twelve. Start with the Pebble, which takes a little over two hours.
 
 ## Lantern by lantern
 
