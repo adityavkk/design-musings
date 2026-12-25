@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twenty-one more lanterns, design musings</title>
-<meta name="description" content="Twenty-one more lanterns to print, with 3D models and print files.">
+<title>3D printable lamps, design musings</title>
+<meta name="description" content="33 small lamps to print, with 3D models and print files.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Twenty-one more lanterns">
-<meta property="og:description" content="Twenty-one more lanterns to print, with 3D models and print files.">
+<meta property="og:title" content="3D printable lamps">
+<meta property="og:description" content="33 small lamps to print, with 3D models and print files.">
 <meta property="og:url" content="https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/">
 <meta property="og:image" content="https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/img/share-lit.jpg">
 <meta property="og:image:alt" content="Small printed lamps standing together in the dark, all of them lit.">
@@ -24,13 +24,25 @@
   <a class="name" href="https://adityavkk.github.io/">Aditya</a>
   <a class="here" href="../../">Design musings</a>
   <a class="here" href="../../lamps/">Lamps</a>
-  <a class="here back" href="#all">Twenty-one more lanterns</a>
+  <a class="here back" href="#all">3D printable lamps</a>
   <button class="lights word" type="button" hidden>Lights off</button>
 </header>
 <main class="lanterns">
   <section class="gallery" id="all">
-    <h1 class="title wide">Twenty-one more lanterns</h1>
-    <ul class="shelf row wide" data-rings="rings.json" style="--wide: 7; --middling: 6">
+    <h1 class="title wide">3D printable lamps</h1>
+    <ul class="shelf row wide" data-rings="rings.json">
+      <li><a data-key="drum" data-turn="24" href="#drum"><canvas aria-hidden="true"></canvas><span class="name">Drum</span></a></li>
+      <li><a data-key="pear" data-turn="16" href="#pear"><canvas aria-hidden="true"></canvas><span class="name">Leaning Pear</span></a></li>
+      <li><a data-key="gourd" data-turn="24" href="#gourd"><canvas aria-hidden="true"></canvas><span class="name">Double Gourd</span></a></li>
+      <li><a data-key="saucer" data-turn="24" href="#saucer"><canvas aria-hidden="true"></canvas><span class="name">Flying Saucer</span></a></li>
+      <li><a data-key="pebble" data-turn="16" href="#pebble"><canvas aria-hidden="true"></canvas><span class="name">Pebble</span></a></li>
+      <li><a data-key="stack" data-turn="24" href="#stack"><canvas aria-hidden="true"></canvas><span class="name">Triple Stack</span></a></li>
+      <li><a data-key="egg" data-turn="24" href="#egg"><canvas aria-hidden="true"></canvas><span class="name">Tall Egg</span></a></li>
+      <li><a data-key="dome" data-turn="24" href="#dome"><canvas aria-hidden="true"></canvas><span class="name">Pleated Dome</span></a></li>
+      <li><a data-key="orchard" data-turn="26" href="#orchard"><canvas aria-hidden="true"></canvas><span class="name">Orchard</span></a></li>
+      <li><a data-key="handbell" data-turn="24" href="#handbell"><canvas aria-hidden="true"></canvas><span class="name">Handbell</span></a></li>
+      <li><a data-key="square" data-turn="24" href="#square"><canvas aria-hidden="true"></canvas><span class="name">Square Lantern</span></a></li>
+      <li><a data-key="waist" data-turn="75" href="#waist"><canvas aria-hidden="true"></canvas><span class="name">Soft Waist</span></a></li>
       <li><a data-key="ariake" data-turn="24" href="#ariake"><canvas aria-hidden="true"></canvas><span class="name">Four Moons</span></a></li>
       <li><a data-key="hozuki" data-turn="24" href="#hozuki"><canvas aria-hidden="true"></canvas><span class="name">Ground Cherry</span></a></li>
       <li><a data-key="noren" data-turn="24" href="#noren"><canvas aria-hidden="true"></canvas><span class="name">Bar Curtain</span></a></li>
@@ -56,6 +68,384 @@
     <div class="frame">
       <p id="print">Print in white and black PLA with 0.2&nbsp;mm layers, a 2&nbsp;mm brim and no supports. White and black parts are on separate beds. Light them with a battery tea light up to 39&nbsp;mm wide and 42&nbsp;mm tall, never a candle. Nobody has printed these yet.</p>
       <p class="aside" id="credits">Inspired by Japanese paper lanterns, Isamu Noguchi’s Akari lamps and Annie Tang’s printed lanterns. <a href="credits/">Credits</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="drum">
+    <header>
+      <h2>Drum <span lang="ja">箱提灯</span></h2>
+      <p class="line">A paper drum with a hoop to carry it by.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Drum" data-key="drum" data-src="web/drum.json" data-pitch="18">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-word="Fold the hoop down" aria-pressed="false">Fold the hoop down</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p class="num">108&nbsp;mm tall, 4 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/drum/bed-white.stl" download="drum-white.stl">white</a>, <a href="3d-models/drum/bed-black.stl" download="drum-black.stl">black</a>&nbsp;(100%&nbsp;infill)</p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Glue the paper into the groove under the cap.</li>
+          <li>Click the hoop into the holes in the rim, without glue.</li>
+          <li>Stand the light in the foot, with its switch over the hole.</li>
+          <li>Lower the paper over the light and turn it until it locks.</li>
+        </ol>
+      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#drum">Print notes</a></p>
+      <p class="next"><a href="#pear">Next: Leaning Pear</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="pear">
+    <header>
+      <h2>Leaning Pear <span lang="ja">洋梨</span></h2>
+      <p class="line">A crooked pear. Turn it and it leans the other way.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Leaning Pear" data-key="pear" data-src="web/pear.json" data-turn="16">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-word="Turn it round" aria-pressed="false">Turn it round</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p class="num">111&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/pear/bed-white.stl" download="pear-white.stl">white</a>, <a href="3d-models/pear/bed-black.stl" download="pear-black.stl">black</a></p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Glue the stalk into the cap.</li>
+          <li>Glue the cap onto the pear, with the stalk leaning the same way.</li>
+          <li>Stand the light in the foot, with its switch over the hole.</li>
+          <li>Lower the pear over the light, without glue.</li>
+        </ol>
+      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#leaning-pear">Print notes</a></p>
+      <p class="next"><a href="#gourd">Next: Double Gourd</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="gourd">
+    <header>
+      <h2>Double Gourd <span lang="ja">瓢箪</span></h2>
+      <p class="line">A gourd bottle. Pull the stopper and it lights the ceiling.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Double Gourd" data-key="gourd" data-src="web/gourd.json">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-word="Pull the stopper" aria-pressed="false">Pull the stopper</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p class="num">116&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/gourd/bed-white.stl" download="gourd-white.stl">white</a>, <a href="3d-models/gourd/bed-black.stl" download="gourd-black.stl">black</a></p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Push the cord onto the waist until it snaps on.</li>
+          <li>Glue the knot onto the front of the cord.</li>
+          <li>Stand the light in the foot, with its switch over the hole.</li>
+          <li>Lower the gourd over the light and turn it until it locks.</li>
+          <li>Put the stopper in, without glue.</li>
+        </ol>
+      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#double-gourd">Print notes</a></p>
+      <p class="next"><a href="#saucer">Next: Flying Saucer</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="saucer">
+    <header>
+      <h2>Flying Saucer <span lang="ja">空飛ぶ円盤</span></h2>
+      <p class="line">A flying saucer on its landing gear.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Flying Saucer" data-key="saucer" data-src="web/saucer.json">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-word="Let it take off" aria-pressed="false">Let it take off</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p class="num">98&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/saucer/bed-white.stl" download="saucer-white.stl">white</a>, <a href="3d-models/saucer/bed-black.stl" download="saucer-black.stl">black</a>&nbsp;(100%&nbsp;infill)</p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Glue the antenna onto the dome.</li>
+          <li>Switch the light on and stand it in the landing gear.</li>
+          <li>Lower the saucer over the light.</li>
+        </ol>
+      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#flying-saucer">Print notes</a></p>
+      <p class="next"><a href="#pebble">Next: Pebble</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="pebble">
+    <header>
+      <h2>Pebble <span lang="ja">水石</span></h2>
+      <p class="line">A river stone on a stand. The light shows a dark vein.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Pebble" data-key="pebble" data-src="web/pebble.json" data-turn="16" data-pitch="8">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-word="Lift the stone" aria-pressed="false">Lift the stone</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p class="num">49&nbsp;mm tall, 2 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/pebble/bed-white.stl" download="pebble-white.stl">white</a>, <a href="3d-models/pebble/bed-black.stl" download="pebble-black.stl">black</a></p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Stand the light in the stand, with its switch over the hole.</li>
+          <li>Lower the stone over the light. It fits only one way round.</li>
+        </ol>
+      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#pebble">Print notes</a></p>
+      <p class="next"><a href="#stack">Next: Triple Stack</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="stack">
+    <header>
+      <h2>Triple Stack <span lang="ja">みたらし団子</span></h2>
+      <p class="line">Three dumplings on a skewer. Pull it and the glaze comes off.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Triple Stack" data-key="stack" data-src="web/stack.json">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-word="Pull the skewer" aria-pressed="false">Pull the skewer</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p class="num">126&nbsp;mm tall, 4 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/stack/bed-white.stl" download="stack-white.stl">white</a>, <a href="3d-models/stack/bed-black.stl" download="stack-black.stl">black</a></p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Glue the skewer into the hole in the glaze.</li>
+          <li>Stand the light in the dish, with its switch over the hole.</li>
+          <li>Lower the dumplings over the light and turn them until they lock.</li>
+          <li>Put the glaze on top, longest drip first.</li>
+        </ol>
+      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#triple-stack">Print notes</a></p>
+      <p class="next"><a href="#egg">Next: Tall Egg</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="egg">
+    <header>
+      <h2>Tall Egg <span lang="ja">半熟卵</span></h2>
+      <p class="line">A soft-boiled egg. The light shows the cracks in its shell.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Tall Egg" data-key="egg" data-src="web/egg.json">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-word="Lift the egg out" aria-pressed="false">Lift the egg out</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p class="num">88&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/egg/bed-white.stl" download="egg-white.stl">white</a>, <a href="3d-models/egg/bed-black.stl" download="egg-black.stl">black</a></p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Stand the light in the cup, with its switch over the hole.</li>
+          <li>Lower the egg over the light. Nothing is glued.</li>
+        </ol>
+      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#tall-egg">Print notes</a></p>
+      <p class="next"><a href="#dome">Next: Pleated Dome</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="dome">
+    <header>
+      <h2>Pleated Dome <span lang="ja">蛇の目傘</span></h2>
+      <p class="line">An open paper umbrella that you can twirl.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Pleated Dome" data-key="dome" data-src="web/dome.json">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-word="Twirl the umbrella" aria-pressed="false">Twirl the umbrella</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p class="num">115&nbsp;mm tall, 4 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/dome/bed-white.stl" download="dome-white.stl">white</a>&nbsp;(100%&nbsp;infill), <a href="3d-models/dome/bed-black.stl" download="dome-black.stl">black</a>&nbsp;(100%&nbsp;infill,&nbsp;8&nbsp;mm&nbsp;brim)</p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Glue the pole into the foot and the hub onto the pole. Check that it stands upright.</li>
+          <li>Glue the cap onto the umbrella.</li>
+          <li>Switch the light on and stand it in the hub.</li>
+          <li>Lay the umbrella on the hub, without glue.</li>
+        </ol>
+      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#pleated-dome">Print notes</a></p>
+      <p class="next"><a href="#orchard">Next: Orchard</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="orchard">
+    <header>
+      <h2>Orchard <span lang="ja">柿</span></h2>
+      <p class="line">A persimmon with a light inside. Its leaves are the lid.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Orchard" data-key="orchard" data-src="web/orchard.json" data-turn="26" data-pitch="20">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-word="Lift the leaves off" aria-pressed="false">Lift the leaves off</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p class="num">75&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/orchard/bed-white.stl" download="orchard-white.stl">white</a>, <a href="3d-models/orchard/bed-black.stl" download="orchard-black.stl">black</a></p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Glue the stalk into the leaves, with its slanting end up.</li>
+          <li>Stand the light in the foot, with its switch over the hole.</li>
+          <li>Lower the fruit over the light and turn it until it locks.</li>
+          <li>Lay the leaves on top, without glue.</li>
+        </ol>
+      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#orchard">Print notes</a></p>
+      <p class="next"><a href="#handbell">Next: Handbell</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="handbell">
+    <header>
+      <h2>Handbell <span lang="ja">振鈴</span></h2>
+      <p class="line">A school bell with a light where the clapper would be.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Handbell" data-key="handbell" data-src="web/handbell.json">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-word="Pick it up by the handle" aria-pressed="false">Pick it up by the handle</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p class="num">119&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/handbell/bed-white.stl" download="handbell-white.stl">white</a>, <a href="3d-models/handbell/bed-black.stl" download="handbell-black.stl">black</a>&nbsp;(100%&nbsp;infill)</p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Glue the handle onto the bell and let it dry for an hour.</li>
+          <li>Switch the light on and stand it in the dish.</li>
+          <li>Lower the bell over the light.</li>
+        </ol>
+      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#handbell">Print notes</a></p>
+      <p class="next"><a href="#square">Next: Square Lantern</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="square">
+    <header>
+      <h2>Square Lantern <span lang="ja">手提げ行灯</span></h2>
+      <p class="line">A paper box to carry from room to room.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Square Lantern" data-key="square" data-src="web/square.json" data-pitch="22">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-word="Twist it off its foot" aria-pressed="false">Twist it off its foot</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p class="num">107&nbsp;mm tall, 4 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/square/bed-white.stl" download="square-white.stl">white</a>, <a href="3d-models/square/bed-black.stl" download="square-black.stl">black</a>&nbsp;(100%&nbsp;infill)</p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Glue the paper box into the tray, open side down, with its folds at the slots.</li>
+          <li>Glue the handle into the slots, so that it lies in the folds.</li>
+          <li>Stand the light in the foot, with its switch over the hole.</li>
+          <li>Turn the foot into the tray from below.</li>
+        </ol>
+      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#square-lantern">Print notes</a></p>
+      <p class="next"><a href="#waist">Next: Soft Waist</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="waist">
+    <header>
+      <h2>Soft Waist <span lang="ja">くびれ</span></h2>
+      <p class="line">Two soft ovals. The upper one turns.</p>
+    </header>
+    <div class="bench" role="group" aria-label="Soft Waist" data-key="waist" data-src="web/waist.json" data-turn="75" data-pitch="18">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+        <button class="word" type="button" data-pull="move 0" data-word="Turn the upper half" aria-pressed="false">Turn the upper half</button>
+        <button class="word" type="button" data-pull="apart" data-word="Take it apart" aria-pressed="false">Take it apart</button>
+        <button class="word" type="button" data-pull="print" data-word="Watch it print" aria-pressed="false">Watch it print</button>
+      </div>
+      <input class="thread" type="range" min="0" max="1000" value="0">
+      <p class="caption small"></p>
+    </div>
+    <div class="about">
+      <p class="num">83&nbsp;mm tall, 3 hours to print</p>
+      <p class="num">Print files: <a href="3d-models/waist/bed-white.stl" download="waist-white.stl">white</a>, <a href="3d-models/waist/bed-black.stl" download="waist-black.stl">black</a>, <a href="3d-models/waist/fit-test.stl" download="waist-fit-test.stl">fit test</a></p>
+      <details>
+        <summary class="word">Put it together</summary>
+        <ol>
+          <li>Stand the upper half on the lower one and turn it until it drops.</li>
+          <li>Stand the light in the foot, with its switch over the hole.</li>
+          <li>Set the lamp crossways on the foot and turn it until it locks.</li>
+        </ol>
+      </details>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#soft-waist">Print notes</a></p>
+      <p class="next"><a href="#ariake">Next: Four Moons</a></p>
     </div>
   </section>
   <section class="piece wide" id="ariake">
@@ -729,7 +1119,7 @@
         </ol>
       </details>
       <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#evening-boat">Print notes</a></p>
-      <p class="next"><a href="#ariake">Next: Four Moons</a></p>
+      <p class="next"><a href="#drum">Next: Drum</a></p>
     </div>
   </section>
 </main>

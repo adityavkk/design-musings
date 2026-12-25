@@ -17,6 +17,24 @@
   "black": 7.62,
   "warnings": {}
  },
+ "dome": {
+  "hours": 4.05,
+  "white": 16.08,
+  "black": 21.54,
+  "warnings": {}
+ },
+ "drum": {
+  "hours": 3.85,
+  "white": 17.15,
+  "black": 22.92,
+  "warnings": {}
+ },
+ "egg": {
+  "hours": 2.94,
+  "white": 14.61,
+  "black": 12.25,
+  "warnings": {}
+ },
  "fugu": {
   "hours": 3.09,
   "white": 24.47,
@@ -31,6 +49,18 @@
   "hours": 5.75,
   "white": 27.27,
   "black": 24.71,
+  "warnings": {}
+ },
+ "gourd": {
+  "hours": 2.94,
+  "white": 19.14,
+  "black": 6.53,
+  "warnings": {}
+ },
+ "handbell": {
+  "hours": 3.29,
+  "white": 14.07,
+  "black": 20.67,
   "warnings": {}
  },
  "hotaru": {
@@ -104,6 +134,42 @@
   "black": 24.84,
   "warnings": {}
  },
+ "orchard": {
+  "hours": 3.17,
+  "white": 16.92,
+  "black": 13.18,
+  "warnings": {}
+ },
+ "pear": {
+  "hours": 2.64,
+  "white": 14.22,
+  "black": 5.54,
+  "warnings": {}
+ },
+ "pebble": {
+  "hours": 2.33,
+  "white": 11.47,
+  "black": 10.09,
+  "warnings": {}
+ },
+ "saucer": {
+  "hours": 3.22,
+  "white": 11.66,
+  "black": 18.34,
+  "warnings": {}
+ },
+ "square": {
+  "hours": 3.91,
+  "white": 17.65,
+  "black": 21.74,
+  "warnings": {}
+ },
+ "stack": {
+  "hours": 3.85,
+  "white": 15.75,
+  "black": 20.68,
+  "warnings": {}
+ },
  "sudare": {
   "hours": 10.43,
   "white": 17.69,
@@ -129,6 +195,12 @@
     "Collapsing overhang"
    ]
   }
+ },
+ "waist": {
+  "hours": 2.84,
+  "white": 20.69,
+  "black": 6.24,
+  "warnings": {}
  },
  "yakata": {
   "hours": 5.73,

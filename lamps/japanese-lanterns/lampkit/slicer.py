@@ -17,9 +17,9 @@ import tempfile
 import tomllib
 from concurrent.futures import ThreadPoolExecutor
 
-from designs import ORDER, TWELVE, home
+from designs import ORDER
 
-TEXTS = pathlib.Path(__file__).parent.parent / "texts"
+HERE = pathlib.Path(__file__).parents[1]
 PROGRAM = os.environ.get("PRUSA_SLICER", "/Applications/PrusaSlicer.app/Contents/MacOS/PrusaSlicer")
 
 LINE = 0.42
@@ -63,9 +63,9 @@ def sliced(stl, full=False, brim=2):
 
 def slice_lamp(key):
     out = {"hours": 0.0, "white": 0.0, "black": 0.0, "warnings": {}}
-    wants = tomllib.loads((TEXTS / f"{key}.toml").read_text())
+    wants = tomllib.loads((HERE / "texts" / f"{key}.toml").read_text())
     full, brim = wants.get("full_infill", []), wants.get("brim", {})
-    for stl in sorted((home(key) / "3d-models" / key).glob("bed-*.stl")):
+    for stl in sorted((HERE / "3d-models" / key).glob("bed-*.stl")):
         colour = stl.name.split("-")[1].removesuffix(".stl")
         hours, grams, warnings = sliced(stl, colour in full, brim.get(colour, 2))
         out["hours"] += hours
@@ -78,10 +78,10 @@ def slice_lamp(key):
 if __name__ == "__main__":
     fresh = {}
     with ThreadPoolExecutor(3) as pool:
-        for key, found in pool.map(slice_lamp, sys.argv[1:] or ORDER + TWELVE):
-            fresh.setdefault(home(key) / "3d-models" / "sliced.json", {})[key] = found
+        for key, found in pool.map(slice_lamp, sys.argv[1:] or ORDER):
+            fresh[key] = found
             warnings = "; ".join(f"{bed}: {', '.join(w).lower()}" for bed, w in found["warnings"].items())
             print(f"{key:10} {found['hours']:5.1f} hours, {found['white']:.0f} g white, {found['black']:.0f} g black. {warnings or 'No warnings.'}")
-    for file, found in fresh.items():
-        kept = json.loads(file.read_text()) if file.exists() else {}
-        file.write_text(json.dumps(dict(sorted((kept | found).items())), indent=1) + "\n")
+    file = HERE / "3d-models" / "sliced.json"
+    kept = json.loads(file.read_text()) if file.exists() else {}
+    file.write_text(json.dumps(dict(sorted((kept | fresh).items())), indent=1) + "\n")

@@ -1,18 +1,6 @@
-# The words of the two pages. Each lamp has its own file next to this one, and everything longer is in the README files.
+# The words below the gallery. Each lamp has its own file next to this one, and everything longer is in the README files.
 
 print = """
 Print in white and black PLA with 0.2 mm layers, a 2 mm brim and no supports. White and black parts are on separate beds. Light them with a battery tea light up to 39 mm wide and 42 mm tall, never a candle. Nobody has printed these yet.
 """
 credits = "Inspired by Japanese paper lanterns, Isamu Noguchi’s Akari lamps and Annie Tang’s printed lanterns."
-
-[twelve]
-title = "{count} lanterns"
-folder = "studies/"
-share = "twelve-share-lit.jpg"
-readme = "twelve.template.md"
-
-[more]
-title = "{count} more lanterns"
-folder = ""
-share = "share-lit.jpg"
-readme = "README.template.md"

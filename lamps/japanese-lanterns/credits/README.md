@@ -2,7 +2,7 @@
 
 Paper lanterns were around for centuries before any designer got to them. The makers’ association in Gifu puts the [oldest written mention](https://www.gifu-chochin.or.jp/history/) at 1085, and says a book from 1536 shows one that folds.
 
-My first twelve lanterns followed the shapes of Annie Tang’s [December set](https://tangentobjects.com/products/3d-print-files-december-advent). Those files are for sale, so I drew every lantern again, with outlines, feet and handles of my own. If you want the originals, buy them there.
+My first twelve lanterns followed the shapes of Annie Tang’s [December set](https://tangentobjects.com/products/3d-print-files-december-advent). Those files are for sale, so I drew every lantern again, with outlines, feet and handles of my own. If you want the originals, buy them there. My copies are shown as [December lanterns](../../december-lanterns), without files.
 
 ## Paper lamps
 

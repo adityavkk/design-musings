@@ -148,7 +148,7 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .masthead a { text-decoration-color: transparent; }
 .masthead a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 .masthead .name { font-weight: 490; }
-.masthead .here { font-size: inherit; font-weight: 390; color: var(--ink-2); }
+.masthead .here { font-variant-numeric: lining-nums; font-size: inherit; font-weight: 390; color: var(--ink-2); }
 .masthead .lights { margin-left: auto; font-size: 1rem; color: var(--ink-2); }
 
 /* ---- the cover ---- */
@@ -188,11 +188,11 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .tag b { display: block; font-size: 1.125rem; font-weight: 490; color: var(--ink); }
 .up .tag { opacity: 1; }
 
-/* The ways on from the front page, and the two sets of lanterns with a picture each. */
+/* The ways on from the front page, and the two sets of lamps with a picture each. */
 .ways { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.5rem; }
-.ways, .sets .name { font-size: 1.6875rem; line-height: 2.25rem; font-weight: 365; letter-spacing: -0.012em; }
-.frame > .sets { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(1.5rem, 6vw, 6rem); margin-top: var(--line); }
-.sets a { display: block; text-decoration-color: transparent; }
+.ways, .sets .name { font-variant-numeric: lining-nums; font-size: 1.6875rem; line-height: 2.25rem; font-weight: 365; letter-spacing: -0.012em; }
+.frame > .sets { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(1.5rem, 6vw, 6rem); }
+.sets a { display: block; margin-top: var(--line); text-decoration-color: transparent; }
 .sets .name { display: block; margin-top: 0.5rem; text-decoration: underline 1px var(--ink-3); text-underline-offset: 0.2em; }
 .sets a:hover .name { text-decoration-color: currentColor; }
 
@@ -200,7 +200,7 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .frame { display: grid; grid-template-columns: var(--measure) var(--margin); column-gap: var(--gap); justify-content: start; align-content: start; }
 .frame > * { grid-column: 1; min-width: 0; }
 .aside { grid-column: 2; font-size: 0.9375rem; line-height: 1.25rem; color: var(--ink-2); text-wrap: pretty; }
-.title, .big, .piece :is(h1, h2) { font-weight: 365; text-wrap: balance; }
+.title, .big, .piece :is(h1, h2) { font-weight: 365; font-variant-numeric: lining-nums; text-wrap: balance; }
 .title { font-size: clamp(2.125rem, 1.2rem + 3.2vw, 4.25rem); letter-spacing: -0.025em; line-height: 1.04; padding-top: clamp(0.75rem, 4svh, 2.5rem); }
 .frame h2 { margin-top: var(--sect); }
 .frame:last-child { padding-bottom: var(--sect); }
@@ -221,9 +221,8 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .shelf .name { display: flex; justify-content: center; gap: 0.6rem; font-size: 1rem; line-height: 1.5rem; text-align: center; text-wrap: balance; }
 .shelf .name span { color: var(--ink-3); }
 
-/* A shelf of small objects in as few rows as fit, and objects to handle: the words choose what the thread pulls.
-   The page counts how many go in a row, so that the last row is nearly full. */
-.shelf.row { --in-a-row: var(--wide, 8); grid-template-columns: repeat(var(--in-a-row), minmax(0, 1fr)); gap: 1rem clamp(0.5rem, 1.5vw, 1.5rem); }
+/* A shelf of small objects in rows, and objects to handle: the words choose what the thread pulls. */
+.shelf.row { --in-a-row: var(--wide, 9); grid-template-columns: repeat(var(--in-a-row), minmax(0, 1fr)); row-gap: 1rem; }
 .shelf a[data-key] { display: block; text-decoration-color: transparent; -webkit-tap-highlight-color: transparent; }
 .shelf a[data-key]:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 
@@ -255,7 +254,7 @@ body:has(.lanterns > .piece:target) .back { display: inline; }
 .piece h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.16em 0.42em; }
 .piece h2 span { font-size: 0.6em; letter-spacing: 0.04em; color: var(--ink-3); white-space: nowrap; }
 .piece .line { margin-top: 0.7rem; font-size: 1.3125rem; line-height: 1.75rem; color: var(--ink-2); text-wrap: balance; }
-.bench { grid-area: 1 / 2 / span 2; align-self: start; position: sticky; top: 1rem; height: clamp(24rem, 100svh - 12.25rem, 48rem); display: flex; flex-direction: column; }
+.bench { grid-area: 1 / 2 / span 2; align-self: start; position: sticky; top: 1rem; height: clamp(24rem, 100svh - 12.75rem, 48rem); display: flex; flex-direction: column; }
 .slot { position: relative; flex: 1; min-height: 0; }
 .slot > * { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 260ms var(--ease); }
 .slot:not(.live) > object-view, .slot.live > canvas { opacity: 0; }
@@ -345,7 +344,7 @@ main { flex: 1; overflow-x: clip; }
   .words :nth-child(n + 3) { order: 2; }
 }
 @media (width < 40em) {
-  .shelf.row { --in-a-row: 3; }
+  .shelf.row { --in-a-row: 3; column-gap: 0.5rem; }
   .labels { --row: var(--narrow); }
   .labels .name { font-size: 1rem; }
   .shelf .name { flex-direction: column; align-items: center; gap: 0; line-height: 1.3rem; padding-top: 0.3rem; }
@@ -353,7 +352,7 @@ main { flex: 1; overflow-x: clip; }
   .masthead:has(.here ~ .here) .name, body:has(.lanterns > .piece:target) .here:not(.back) { display: none; }
   .masthead .back { text-decoration-color: var(--ink-3); }
   .plate canvas { height: clamp(17rem, 100svh - 14.25rem, (100vw - 2 * var(--gutter)) * 1.27); } /* the front page fits on the screen */
-  .ways { display: grid; grid-template-columns: auto auto; gap: 0.5rem 1rem; padding-block: 1rem 0.5rem; font-size: clamp(1rem, 5.2vw, 1.6875rem); line-height: 2.25rem; }
+  .ways { display: grid; grid-template-columns: auto auto; gap: 0.5rem 0.75rem; padding-block: 1rem 0.5rem; font-size: clamp(0.9375rem, 4.8vw, 1.6875rem); line-height: 2.25rem; }
   .frame > .sets { grid-template-columns: 1fr; }
 }
 @media (width < 24em) { .masthead { font-size: 1.125rem; } } /* the way back and the lights in one line */

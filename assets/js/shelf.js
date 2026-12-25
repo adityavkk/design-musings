@@ -106,7 +106,7 @@ if (matchMedia('(hover: none)').matches) {
 function room(dark, slow) {
   for (const it of items) {
     if (dark && it.labels && matchMedia('(hover: none)').matches) it.over = false;
-    if (slow && !still.matches) setTimeout(turnOn, 120 + it.i * 90, it, dark); else turnOn(it, dark);
+    if (slow && !still.matches) setTimeout(turnOn, 120 + it.i * Math.min(90, 1800 / it.shelf.items.length), it, dark); else turnOn(it, dark);
   }
 }
 room(ink.dark, false);

@@ -1,5 +1,4 @@
-"""Write the pages index.html, studies/index.html and credits/index.html, and a README.md for each, from the texts and
-from the files that build.py made.
+"""Write index.html and credits/index.html, and a README.md for each, from the texts and from the files that build.py made.
 
     uv run page.py
 
@@ -12,22 +11,21 @@ import re
 import tomllib
 from html import escape
 
-from designs import ORDER, TWELVE, home
+from designs import ORDER
 
 HERE = pathlib.Path(__file__).parent
 SITE = "https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/"
 REPO = "https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/"
-COUNT = ("No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen "
-         "Seventeen Eighteen Nineteen Twenty Twenty-one Twenty-two Twenty-three Twenty-four").split()
+TITLE = "3D printable lamps"
 
 
-def lamps(keys):
+def lamps():
     """Every lamp that has both a text and files, in order. `sliced` comes from lampkit/slicer.py."""
-    for key in keys:
-        text, web = HERE / "texts" / f"{key}.toml", home(key) / "web" / f"{key}.json"
+    sliced = json.loads((HERE / "3d-models" / "sliced.json").read_text())
+    for key in ORDER:
+        text, web = HERE / "texts" / f"{key}.toml", HERE / "web" / f"{key}.json"
         if text.exists() and web.exists():
-            sliced = json.loads((home(key) / "3d-models" / "sliced.json").read_text())[key]
-            yield {**tomllib.loads(text.read_text()), **json.loads(web.read_text()), "sliced": sliced}
+            yield {**tomllib.loads(text.read_text()), **json.loads(web.read_text()), "sliced": sliced[key]}
 
 
 def listed(items):
@@ -46,7 +44,7 @@ def glued(html):
 
 # ---- the pages ----
 
-def shell(title, description, folder, share, body, back="", scripts=("lights",), hidden=".bench, .shelf canvas"):
+def shell(title, description, body, folder="", back="", scripts=("lights",), hidden=".bench, .shelf canvas"):
     """A page in `folder` around its `body`. `back` is a link that belongs into the head of the page."""
     root = "../../" + ("../" if folder else "")
     source = "\n".join(f'<script type="module" src="{root}assets/js/{s}.js"></script>' for s in scripts)
@@ -61,7 +59,7 @@ def shell(title, description, folder, share, body, back="", scripts=("lights",),
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{SITE}{folder}">
-<meta property="og:image" content="{SITE}img/{share}">
+<meta property="og:image" content="{SITE}img/share-lit.jpg">
 <meta property="og:image:alt" content="Small printed lamps standing together in the dark, all of them lit.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fafafa">
@@ -102,21 +100,21 @@ def files(lamp):
     """Links to the beds of a lamp, each with the settings that differ from the ones for all lamps."""
     folder = f"3d-models/{lamp['key']}"
     for colour in ("white", "black"):
-        found = sorted((home(lamp["key"]) / folder).glob(f"bed-{colour}*.stl"))
+        found = sorted((HERE / folder).glob(f"bed-{colour}*.stl"))
         wants = ["100% infill"] if colour in lamp.get("full_infill", ()) else []
         wants += [f"{lamp['brim'][colour]} mm brim"] if colour in lamp.get("brim", {}) else []
         for f in found:
             name = f.stem.removeprefix("bed-").replace("-", " ")
             yield f'<a href="{folder}/{f.name}" download="{lamp["key"]}-{f.stem.removeprefix("bed-")}.stl">{name}</a>' + (f" ({', '.join(wants)})".replace(" ", "&nbsp;") if wants else "")
-    if (home(lamp["key"]) / folder / "fit-test.stl").exists():
+    if (HERE / folder / "fit-test.stl").exists():
         yield f'<a href="{folder}/fit-test.stl" download="{lamp["key"]}-fit-test.stl">fit test</a>'
 
 
-def section(lamp, after, folder):
+def section(lamp, after):
     steps = "\n".join(f"          <li>{s}</li>" for s in lamp["brief"])
     hard = ", difficult" if lamp["sliced"]["warnings"] else ""
     turn = "".join(f' data-{k}="{lamp[k]}"' for k in ("turn", "pitch") if k in lamp)
-    notes = f"{REPO}{folder}README.md#{lamp['name'].lower().replace(' ', '-')}"
+    notes = f"{REPO}README.md#{lamp['name'].lower().replace(' ', '-')}"
     return f"""  <section class="piece wide" id="{lamp['key']}">
     <header>
       <h2>{lamp['name']} <span lang="ja">{lamp['japanese']}</span></h2>
@@ -145,32 +143,26 @@ def section(lamp, after, folder):
   </section>"""
 
 
-def in_a_row(n, *choices):
-    """How many of n lamps to put in one row of the shelf, so that the last row has the fewest gaps."""
-    return min(choices, key=lambda c: -n % c)
-
-
-def page(all_, t, title):
+def page(all_, t):
     shelf = "\n".join(
         f'      <li><a data-key="{x["key"]}" data-turn="{x.get("turn", 24)}" href="#{x["key"]}"><canvas aria-hidden="true"></canvas>'
         f'<span class="name">{x["name"]}</span></a></li>' for x in all_)
-    rows = f"--wide: {in_a_row(len(all_), 8, 9, 7, 6)}; --middling: {in_a_row(len(all_), 6, 5, 4)}"
-    pieces = "\n".join(section(x, all_[(i + 1) % len(all_)], t["folder"]) for i, x in enumerate(all_))
+    pieces = "\n".join(section(x, all_[(i + 1) % len(all_)]) for i, x in enumerate(all_))
     body = f"""<main class="lanterns">
   <section class="gallery" id="all">
-    <h1 class="title wide">{title}</h1>
-    <ul class="shelf row wide" data-rings="rings.json" style="{rows}">
+    <h1 class="title wide">{TITLE}</h1>
+    <ul class="shelf row wide" data-rings="rings.json">
 {shelf}
     </ul>
     <div class="frame">
       <p id="print">{t['print'].strip()}</p>
-      <p class="aside" id="credits">{t['credits']} <a href="{'../' if t['folder'] else ''}credits/">Credits</a></p>
+      <p class="aside" id="credits">{t['credits']} <a href="credits/">Credits</a></p>
     </div>
   </section>
 {pieces}
 </main>"""
-    return shell(title, f"{title} to print, with 3D models and print files.", t["folder"], t["share"], body,
-                 back=f'\n  <a class="here back" href="#all">{title}</a>', scripts=("lights", "shelf", "bench"))
+    return shell(TITLE, f"{len(all_)} small lamps to print, with 3D models and print files.", body,
+                 back=f'\n  <a class="here back" href="#all">{TITLE}</a>', scripts=("lights", "shelf", "bench"))
 
 
 def credits_page(t):
@@ -184,7 +176,7 @@ def credits_page(t):
     <h1 class="title">Credits</h1>
 {groups}
 </main>"""
-    return shell("Credits", "The lamps, objects and pictures behind these lanterns, and who made them.", "credits/", "share-lit.jpg", body)
+    return shell("Credits", "The lamps, objects and pictures behind these lanterns, and who made them.", body, "credits/")
 
 
 # ---- the README files ----
@@ -194,16 +186,16 @@ def marked(html):
     return re.sub(r'<a href="([^"]*)"[^>]*>(.*?)</a>', r"[\2](\1)", html)
 
 
-def readme(all_, template, folder):
-    site = SITE + folder
+def readme(all_):
     rows = "\n".join(
-        f"| [{x['name']}]({site}#{x['key']}) {x['japanese']} | {x['line']} | {x['size'][2]:.0f} mm "
+        f"| [{x['name']}]({SITE}#{x['key']}) {x['japanese']} | {x['line']} | {x['size'][2]:.0f} mm "
         f"| {x['sliced']['white']:.0f} g | {x['sliced']['black']:.0f} g | {x['sliced']['hours']:.0f} hours |" for x in all_)
     each = "\n\n".join(
         f"### {x['name']}\n\n{marked(x['story']).strip()}\n\nFiles: [`3d-models/{x['key']}`](3d-models/{x['key']}). {marked(' '.join(x['print'].split()))}\n\n"
         + "\n".join(f"{i + 1}. {s}" for i, s in enumerate(x["steps"])) for x in all_)
     hard = listed([x["name"] for x in all_ if x["sliced"]["warnings"]] or ["none of them"])
-    return (HERE / "texts" / template).read_text().format(site=site, rows=rows, each=each, count=COUNT[len(all_)], hard=hard).strip() + "\n"
+    first = min((x for x in all_ if not x["sliced"]["warnings"]), key=lambda x: x["sliced"]["hours"])["name"]
+    return (HERE / "texts" / "README.template.md").read_text().format(site=SITE, rows=rows, each=each, count=len(all_), hard=hard, first=first).strip() + "\n"
 
 
 def credits_readme(t):
@@ -219,13 +211,10 @@ def credits_readme(t):
 
 
 def main():
-    texts = tomllib.loads((HERE / "texts" / "pages.toml").read_text())
-    for keys, own in ((ORDER, "more"), (TWELVE, "twelve")):
-        made, t = list(lamps(keys)), texts | texts[own]
-        folder = HERE / t["folder"]
-        (folder / "index.html").write_text(page(made, t, t["title"].format(count=COUNT[len(made)])))
-        (folder / "README.md").write_text(readme(made, t["readme"], t["folder"]))
-        print(f"{(folder / 'index.html').relative_to(HERE)} and its README.md: {', '.join(x['name'] for x in made)}")
+    made = list(lamps())
+    (HERE / "index.html").write_text(page(made, tomllib.loads((HERE / "texts" / "page.toml").read_text())))
+    (HERE / "README.md").write_text(readme(made))
+    print("index.html and its README.md:", len(made), "lamps")
     names, folder = tomllib.loads((HERE / "texts" / "credits.toml").read_text()), HERE / "credits"
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(credits_page(names))

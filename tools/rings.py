@@ -1,17 +1,19 @@
 """Collect the outlines of a project's objects in one small file for the line drawings.
 
     python3 tools/rings.py lamps/japanese-lanterns
-    python3 tools/rings.py <folder with web/*.json> <file to write>
+    python3 tools/rings.py <folder with web/*.json> <file to write> <object> <object> ...    only these
 """
 import json
 import pathlib
 import sys
 
 
-def main(folder, out=None):
+def main(folder, out=None, *keys):
     folder = pathlib.Path(folder)
     objects = []
     for f in sorted((folder / "web").glob("*.json")):
+        if keys and f.stem not in keys:
+            continue
         d = json.loads(f.read_text())
         objects.append({
             "key": d["key"], "name": d["name"], "japanese": d["japanese"], "size": d["size"], "flame": d["flame"],
