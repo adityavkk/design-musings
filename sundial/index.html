@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A sundial for one place, design musings</title>
-<meta name="description" content="A 3D-printable pocket sundial calculated for your latitude. Turn it in the sun until the shadow hits today’s date, and read the hour from the ring it touches.">
+<meta name="description" content="A pocket sundial to print, calculated for your town.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="A sundial for one place">
-<meta property="og:description" content="A 3D-printable pocket sundial calculated for your latitude. Turn it in the sun until the shadow hits today’s date, and read the hour from the ring it touches.">
+<meta property="og:description" content="A pocket sundial to print, calculated for your town.">
 <meta property="og:url" content="https://adityavkk.github.io/design-musings/sundial/">
 <meta property="og:image" content="https://adityavkk.github.io/design-musings/sundial/img/share.jpg">
 <meta property="og:image:alt" content="A flat white hexagon with black rings and the first letters of the months around its edge. The shadow of a short pin points at late April.">
@@ -20,17 +20,16 @@
 <noscript><style>.bench, .needs-script { display: none }</style></noscript>
 </head>
 <body>
-<a class="skip" href="#about">Skip the dial</a>
 <header class="masthead">
   <a class="name" href="https://adityavkk.github.io/">Aditya</a>
   <a class="here" href="../">Design musings</a>
   <button class="lights word" type="button" hidden>Lights off</button>
 </header>
 <main>
-  <section class="piece wide first" id="dial">
+  <section class="piece wide" id="dial">
     <header>
       <h1>A sundial for one place</h1>
-      <p class="line">Turn it in the sun until the shadow points at today’s date. The ring at its end is the hour.</p>
+      <p class="line">Turn it until the shadow points at today’s date. The ring at its tip is the hour.</p>
     </header>
     <div class="bench dial" role="group" aria-label="The dial from above, north at the top, with the sun going round it">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -43,43 +42,19 @@
       <input class="thread" type="range" min="0" max="1000" value="0" aria-label="Turn it for me">
       <p class="caption small"></p>
     </div>
-    <div class="about" id="about">
-      <p class="needs-script">This dial is calculated for <select id="place" aria-label="Place"></select>, at <span class="where">40.7 degrees north</span>. Pick another city to recalculate the hour rings.</p>
-      <p>You don’t need a compass. The angle around the pin marks the date, and the distance out from the pin measures shadow length.</p>
-      <p>Set the dial on a level surface. Around the rim, letters mark the months, dots mark the first of each month and ticks sit five days apart. Turn the dial until the pin’s shadow points at today’s date. When the shadow’s tip reaches a ring and disappears into the black line, that ring is the hour.</p>
-      <p>For about an hour on either side of noon, the shadow’s tip falls inside the black centre, so all the dial can tell you is that it’s lunchtime. It works best in the morning and late afternoon.</p>
-      <p class="rest needs-script"></p>
+    <div class="about">
+      <p class="needs-script">Choose your town: <select id="place" aria-label="Your town"></select></p>
+      <p class="rest needs-script" hidden></p>
+      <p>The rings count old Japanese hours, each a sixth of the time from dawn to dusk.</p>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/sundial/README.md#how-to-read-it">How to read it</a></p>
+      <p><a href="#sundial">Print it</a></p>
     </div>
   </section>
-
-  <div class="frame">
-    <h2>The old hours</h2>
-    <p>These rings show old Japanese seasonal hours rather than modern clock hours. Japan used to split daylight from dawn to dusk into six equal parts, so an hour got longer in summer and shorter in winter. In <span class="town">New York</span>, one lasts <span class="june num">165</span> minutes in June and <span class="december num">105</span> in December.</p>
-    <p class="aside">Dawn and dusk follow the 1798 <a href="https://eco.mtk.nao.ac.jp/koyomi/wiki/C7F6CCC02FCCEBCCC0A4C8C6FCCAEB.html">Kansei calendar</a>, defined as when the sun is 7.36 degrees below the horizon. North of about 59 degrees the sun doesn’t drop that far in midsummer, so from about 57 degrees on I count dusk a little earlier.</p>
-    <p>Bells struck six at dawn, then five and four, nine at noon, then eight and seven, and six again at dusk. On the dial, the black centre is nine, the first ring is four in the morning or eight in the afternoon, and the broad ring is five or seven. The other thin rings mark halves and quarters.</p>
-    <div class="sideways">
-    <table class="times needs-script">
-      <caption>By the clock in <span class="town">New York</span> today, with noon at <span class="noon num">12:00</span></caption>
-      <thead><tr><th scope="col">Old hours from noon</th><th scope="col">Morning</th><th scope="col">Afternoon</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    </div>
-    <p>Japan switched to fixed-length hours on 1 January 1873.</p>
-
-    <h2>Seventy-two seasons</h2>
-    <p>Old almanacs also divided the year into seventy-two short seasons of about five days, each named after something that happens then. Every tick on the rim marks the start of one.</p>
-    <p class="season"></p>
-    <details class="all">
-      <summary class="word">See all seventy-two</summary>
-      <ol class="seasons"></ol>
-      <p class="small">Names from the 1755 calendar, following the <a href="https://eco.mtk.nao.ac.jp/koyomi/wiki/B5A8C0E12FBCB7BDBDC6F3B8F5.html">National Astronomical Observatory of Japan</a>.</p>
-    </details>
-  </div>
 
   <section class="piece wide" id="sundial">
     <header>
       <h2>In the pocket</h2>
-      <p class="line">An 88 mm hexagon. The pin pulls out and tucks into a groove underneath.</p>
+      <p class="line">This is the dial for Kyoto. Its pin pulls out and fits into a groove underneath.</p>
     </header>
     <div class="bench" role="group" aria-label="The dial for Kyoto" data-key="sundial" data-src="web/sundial.json" data-rings="rings.json" data-turn="-24" data-pitch="38">
       <div class="slot"><canvas aria-hidden="true"></canvas></div>
@@ -91,33 +66,15 @@
       <p class="caption small"></p>
     </div>
     <div class="about">
-      <p>The black lines stand 0.4 mm above the white plate, so you can feel them. This model is for Kyoto, where the outer ring opens on the winter side because the sun is too low at that hour and the shadow would run off the plate.</p>
-      <p class="needs-script">The browser can generate print files for the latitude of <span class="town">New York</span> right here: <button class="word" type="button" data-file="plate">the white plate</button>, <button class="word" type="button" data-file="lines">the black lines</button> and <button class="word" type="button" data-file="pin">the pin</button>, or <button class="word" type="button" data-file="one-colour">plate and lines in one piece</button>.</p>
-      <p>Only latitude matters, so if your town isn’t listed, pick one at nearly the same latitude. With two degrees between them, the broad ring is about five minutes out, and the first ring 15 to 40 minutes in midwinter.</p>
-      <details>
-        <summary class="word">Print it</summary>
-        <p>Use white PLA for the plate and black for the lines and pin, with no supports. Set every layer, including the first, to 0.2 mm, since the pin height is sized in layers. PrusaSlicer estimates an hour and a half and 18 g at 15% infill, or about 33 g if you print it solid.</p>
-        <p>On a dual-nozzle printer, load the plate and lines together as one object. On a single-nozzle printer, use the one-piece file and swap to black after layer 20 (at 4 mm).</p>
-        <p>The pin prints on a 2.4 mm foot, so add a brim and print two or three at once, both for better cooling and because they’re easy to lose. Push one into its hole foot first and check that it sits straight, using the underside hole to poke it back out. Keep the pins away from small children.</p>
-        <p>Ready-made files for Oslo, London, New York, Kyoto, Mumbai, Singapore, São Paulo and Sydney are <a href="https://github.com/adityavkk/design-musings/tree/main/sundial/3d-models">in the repository</a>.</p>
-      </details>
+      <p class="num">88&nbsp;mm across, 90 minutes to print</p>
+      <p class="needs-script">Print files for <span class="town">New York</span>: <button class="word" type="button" data-file="plate">white plate</button>, <button class="word" type="button" data-file="lines">black lines</button>, <button class="word" type="button" data-file="pin">black pin</button>, or <button class="word" type="button" data-file="one-colour">plate and lines in one</button></p>
+      <p><a href="https://github.com/adityavkk/design-musings/blob/main/sundial/README.md#print-files">Print notes</a></p>
+      <p class="small">Nobody has printed one yet. Keep the pin away from small children.</p>
     </div>
   </section>
-
-  <div class="frame">
-    <h2>After the paper sundials</h2>
-    <p>An 1820 Japanese <a href="https://www.city.shinagawa.tokyo.jp/historyhp/event/homemuseum/1009728.html">travel guide</a> includes a paper sundial that also worked without a compass. You folded the paper strip for the current month upright, held the page level and turned it towards the sun, then read the hour from the length of its shadow using the same marks for morning and afternoon.</p>
-    <p class="aside">The German doctor Philipp Franz von Siebold, who travelled to Edo in 1826, <a href="https://archive.org/details/b29352411_0001/page/61/mode/1up">noticed these dials</a> in the travel guides. The museum in Shinagawa offers the 1820 dial as a paper kit.</p>
-    <p>In the guidebooks, the months sit side by side as columns with stepped hour lines running across them. I bent that row of months into a circle around the pin, and the steps became rings.</p>
-
-    <h2>How good is it?</h2>
-    <p>The sums are accurate to about a minute, so real readings mostly depend on a level table and your eye. In a simulation with the table one degree off level and the dial turned two degrees off, half of morning and late-afternoon readings fell within five minutes and nineteen in twenty within fifteen. Closer to noon, errors ran between ten and twenty minutes. Reading it in your hand is two or three times worse, so set it down.</p>
-    <p>Nobody has printed one yet. The sums were checked against two astronomers’ programs, and the print files were tested in simulated sunlight.</p>
-  </div>
 </main>
 <footer class="colophon">
-  <p><a href="../">All musings</a></p>
-  <a href="https://github.com/adityavkk/design-musings/tree/main/sundial">This folder on GitHub</a>
+  <a href="https://github.com/adityavkk/design-musings/blob/main/sundial/README.md">GitHub</a>
 </footer>
 <script type="module" src="../assets/js/lights.js"></script>
 <script type="module" src="page.js"></script>

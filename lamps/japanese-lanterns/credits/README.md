@@ -76,3 +76,5 @@ These are behind single lamps of the set.
 - [Snow rabbit on a tray](https://www.metmuseum.org/art/collection/search/45396). The Metropolitan Museum of Art, New York, painted about 1780. A boy holds a snow rabbit on a lacquer tray, and a woman paints its eyes.
 - [Sudden Shower over Shin-Ohashi Bridge and Atake](https://www.metmuseum.org/art/collection/search/55433). Utagawa Hiroshige, 1857, The Metropolitan Museum of Art, New York. Rain drawn as a net of fine crossing lines, cut into wood.
 - [A lantern seller’s frame](https://dl.ndl.go.jp/pid/767856/1/60). Book on old Edo customs, 1905. One of the lanterns hanging from it is a gourd.
+
+<a href="https://www.metmuseum.org/art/collection/search/41057"><img src="../img/harunobu-plum-blossoms-at-night.webp" width="300" alt="Suzuki Harunobu’s woodblock print of a woman on a veranda. She lifts a white six-sided paper lamp on a stick towards a flowering plum branch."></a>

@@ -76,6 +76,7 @@ rows = [
 [[group]]
 title = "Old lamps and pictures"
 text = "These are behind single lamps of the set."
+picture = ["../img/harunobu-plum-blossoms-at-night.webp", "https://www.metmuseum.org/art/collection/search/41057", "Suzuki Harunobu’s woodblock print of a woman on a veranda. She lifts a white six-sided paper lamp on a stick towards a flowering plum branch."]
 rows = [
   ["Ariake andon", "https://museumcollection.tokyo/en/works/6558873", "Edo-Tokyo Museum", "Japan, 19th century", "The bedside lamp behind Four Moons. It spent the evening on its box and the night inside it."],
   ["Odawara lantern", "https://museumcollection.tokyo/en/works/6238912", "Edo-Tokyo Museum", "Japan", "A folding traveller’s lantern whose paper collapses flat between its two lids."],

@@ -18,23 +18,20 @@ const now = (t = time) => moment(place, t, latitude), aim = m => Math.abs(near(t
 // ---- what it says ----
 
 const WHOLE = ['', 'one', 'two', 'three'], PART = ['', 'a quarter', 'half', 'three quarters'];
-const BELL = { '-2': 'five', '-1': 'four', 0: 'nine', 1: 'eight', 2: 'seven' };
-function told(k, bells = true) {
+function told(k) {
   const q = Math.round(k * 4), n = Math.abs(q) >> 2, r = Math.abs(q) & 3;
   const length = !n ? (r === 2 ? 'half an old hour' : `${PART[r]} of an old hour`) : `${WHOLE[n]}${r ? ` and ${r === 2 ? 'a half' : PART[r]}` : ''} old hour${n > 1 || r ? 's' : ''}`;
-  const text = q ? `${length[0].toUpperCase()}${length.slice(1)} ${q < 0 ? 'before' : 'after'} noon` : 'Noon';
-  return bells && !r && BELL[q / 4] ? `${text}, when the bells struck ${BELL[q / 4]}` : text;
+  return q ? `${length[0].toUpperCase()}${length.slice(1)} ${q < 0 ? 'before' : 'after'} noon` : 'Noon';
 }
 const clock = t => new Intl.DateTimeFormat('en-GB', { timeZone: place.zone, hour: '2-digit', minute: '2-digit' }).format(t);
 const date = t => new Intl.DateTimeFormat('en-GB', { timeZone: place.zone, day: 'numeric', month: 'long' }).format(t);
 
 function caption(m) {
-  if (m.up <= 0) return `The sun is down in ${place.name}. Let the day pass to bring it back.`;
-  if (aim(m) > 2) return `Turn the dial ${touch.matches ? 'with your finger ' : ''}until the shadow points at the long line, today.`;
-  if (reach(m, dial.d.pin) > dial.rim(m.longitude)[0]) return `${date(time)}, ${clock(time)}. The sun is so low that the shadow runs off the dial.`;
-  if (word.dataset.pull === 'year' && goal) return `${date(time)}, ${told(m.k, false).toLowerCase()}. It is the same ring all year.`;
-  const text = told(m.k);
-  return `${text}. The clock ${text.includes('bells') ? '' : `in ${place.name} `}says ${clock(time)}.`;
+  if (m.up <= 0) return `The sun is down in ${place.name}.`;
+  if (aim(m) > 2) return '';
+  if (reach(m, dial.d.pin) > dial.rim(m.longitude)[0]) return `${date(time)}, ${clock(time)}. The shadow runs off the dial.`;
+  if (word.dataset.pull === 'year' && goal) return `${date(time)}. The shadow stays on the same ring.`;
+  return `${told(m.k)}, ${clock(time)} by the clock.`;
 }
 
 // ---- drawing ----
@@ -54,11 +51,12 @@ function paint() {
   draw(ctx, dial, view, ink);
   const text = caption(m);
   if (say.textContent !== text) say.textContent = text;
+  bench.classList.toggle('pulled', goal > 0 || at > 0 || thread.matches(':active, :focus'));
   for (const w of words) w.setAttribute('aria-pressed', w === word && goal > 0);
   thread.value = Math.round(at * thread.max);
   thread.style.setProperty('--at', at);
   thread.setAttribute('aria-label', word.textContent);
-  thread.setAttribute('aria-valuetext', text);
+  thread.setAttribute('aria-valuetext', text || `${Math.round(at * 100)} per cent`);
 }
 const font = `390 16px ${getComputedStyle(document.body).fontFamily}`;
 const show = () => { frame ||= requestAnimationFrame(paint); };
@@ -168,7 +166,6 @@ canvas.addEventListener('pointerdown', e => {
 
 for (const p of PLACES) select.add(new Option(p.name, p.name));
 select.value = place.name;
-const write = (s, text) => { for (const el of document.querySelectorAll(s)) el.textContent = text; };
 const draft = (l, step) => { latitude = l; dial = prepare(design(l, step)); };
 function settle(first) {
   const m = now(), long = reach(m, dial.d.pin);
@@ -181,27 +178,12 @@ function settle(first) {
   show();
 }
 function tell() {
-  const old = l => Math.round(hourAngle(place.latitude, l, 3) * 4 / 3);
-  write('.town', place.name);
-  write('.where', `${Math.abs(place.latitude).toFixed(1)} degrees ${place.latitude < 0 ? 'south' : 'north'}`);
-  write('.june', old(90));
-  write('.december', old(270));
-  const today = Date.now(), { longitude } = moment(place, today), { rings } = design(place.latitude);
-  // The clock times of the rings that the shadow can reach today.
-  const met = rings.filter(r => meets(r, longitude));
-  $('.times').hidden = !met.length;
-  $('.times tbody').innerHTML = met.map(({ hour }) => {
-    const [before, after] = [-hour, hour].map(k => clock(when(place, today, hourAngle(place.latitude, longitude, k))));
-    return `<tr><th scope="row">${NAMES[hour]}</th><td>${before}</td><td>${after}</td></tr>`;
-  }).join('');
-  write('.noon', clock(when(place, today, 0)));
-  // In the far north the winter sun is too low for some rings, or for all of them.
-  const few = n => { const days = Array.from({ length: 180 }, (_, i) => 2 * i + 90).filter(l => rings.filter(r => meets(r, l)).length <= n); return days.length ? [days[0], days.at(-1)].map(l => date(around(l))).join(' to ') : ''; };
-  const none = few(0), one = few(1);
-  $('.rest').hidden = !none && !one;
-  write('.rest', none ? `From ${none} the sun stays too low in ${place.name} for any ring, and the dial has time off.` : one ? `From ${one} the sun in ${place.name} is so low that only the first ring is within reach.` : '');
+  const { rings } = design(place.latitude), none = Array.from({ length: 180 }, (_, i) => 2 * i + 90).filter(l => !rings.some(r => meets(r, l)));
+  $('.town').textContent = place.name;
+  // In the far north the winter sun is too low for every ring.
+  $('.rest').hidden = !none.length;
+  if (none.length) $('.rest').textContent = `From ${[none[0], none.at(-1)].map(l => date(around(l))).join(' to ')} the sun there is too low for it.`;
 }
-const NAMES = { 1: 'One, the first ring', 1.5: 'One and a half', 1.75: 'One and three quarters', 2: 'Two, the broad ring', 2.25: 'Two and a quarter' };
 const meets = (ring, l) => ring.closed || [l, l + 360].some(a => a >= ring.days[0] && a <= ring.days[1]);
 /** The day nearest to now on which the sun is at this longitude. */
 function around(l) { let t = Date.now(); for (let i = 0; i < 6; i++) t += near(l - sun(new Date(t)).longitude) * 365.2422 / 360 * DAY; return t; }
@@ -217,15 +199,6 @@ select.addEventListener('change', () => {
     settle(true);
     if (t < 1) requestAnimationFrame(tick);
   });
-});
-
-// ---- the season of today, one of 72 ----
-
-fetch('seasons.json').then(r => r.json()).then(seasons => {
-  const today = sun(new Date()).longitude, name = s => `<span lang="ja">${s.ja}</span>`;
-  const mine = seasons.find(s => s.from === Math.floor(today / 5) * 5);
-  $('.season').innerHTML = `Today belongs to “${mine.en}”, ${name(mine)}. The next one, “${seasons[(seasons.indexOf(mine) + 1) % 72].en}”, begins on ${date(around(mine.from + 5))}.`;
-  $('.seasons').innerHTML = seasons.map(s => `<li${s === mine ? ' aria-current="date"' : ''}><span class="when">${date(around(s.from))}</span> <span class="what">${s.en} ${name(s)}</span></li>`).join('');
 });
 
 // ---- files to print, made here ----

@@ -213,6 +213,9 @@ def credits_readme(t):
         for name, url, by, where, text in g["rows"]:
             yield f"- [{name}]({url}). {by}, {where}. {text}"
             yield from (f"  - [{n}]({u}). {why}" for n, u, why in g.get("also", {}).get(name, ()))
+        if "picture" in g:
+            src, url, alt = g["picture"]
+            yield f'\n<a href="{url}"><img src="{src}" width="300" alt="{alt}"></a>'
 
 
 def main():
