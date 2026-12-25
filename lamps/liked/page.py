@@ -41,7 +41,7 @@ def shelf(group, drawings):
     wide, middling, narrow = ROWS[len(group['lamp'])]
     by = ' <span>by <a href="{1}">{0}</a></span>'.format(*group['by']) if 'by' in group else ''
     yield f"    <h3>{html.escape(group['title'])}{by}</h3>"
-    yield f'    <ul class="shelf labels" data-rings="liked/rings.json" style="--wide: {wide}; --middling: {middling}; --narrow: {narrow}; --high: {high(group["lamp"], drawings)}; --broad: {broad(group["lamp"], drawings)}{unit}">'
+    yield f'    <ul class="shelf" data-rings="liked/rings.json" style="--wide: {wide}; --middling: {middling}; --narrow: {narrow}; --high: {high(group["lamp"], drawings)}; --broad: {broad(group["lamp"], drawings)}{unit}">'
     for lamp in group['lamp']:
         maker = f"<p>{html.escape(lamp['maker'], quote=False)}</p>" if 'maker' in lamp else ''
         yield (f"      <li><a data-key=\"{lamp['key']}\" href=\"{html.escape(lamp['url'])}\"><canvas aria-hidden=\"true\"></canvas>"

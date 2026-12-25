@@ -28,28 +28,26 @@
 </header>
 <main>
   <section class="frame" id="design">
-    <ul class="sets">
-      <li><h2 class="big">Lamps I design</h2>
-        <a href="japanese-lanterns/">
-          <div class="photo">
-            <img class="day" src="japanese-lanterns/img/family-tall-day.webp" width="1000" height="1100" alt="">
-            <img class="lit" src="japanese-lanterns/img/family-tall-lit.webp" width="1000" height="1100" alt="">
-          </div>
-          <span class="name">3D printable lamps</span></a></li>
-      <li><h2 class="big">After Annie Tang</h2>
-        <a href="december-lanterns/">
-          <div class="photo">
-            <img class="day" src="december-lanterns/img/tall-day.webp" width="1000" height="1100" alt="">
-            <img class="lit" src="december-lanterns/img/tall-lit.webp" width="1000" height="1100" alt="">
-          </div>
-          <span class="name">December lanterns</span></a></li>
-    </ul>
+    <h2 class="big">Lamps I design</h2>
+    <a class="set" href="japanese-lanterns/">
+      <div class="photo">
+        <picture>
+          <source media="(width < 40em)" srcset="japanese-lanterns/img/family-tall-day.webp" width="1000" height="1100">
+          <img src="japanese-lanterns/img/family-day.webp" width="2400" height="920" alt="">
+        </picture>
+        <picture>
+          <source media="(width < 40em)" srcset="japanese-lanterns/img/family-tall-lit.webp" width="1000" height="1100">
+          <img class="lit" src="japanese-lanterns/img/family-lit.webp" width="2400" height="920" alt="">
+        </picture>
+      </div>
+      <span class="name">3D printable lamps</span>
+    </a>
   </section>
   <section class="frame" id="like">
     <h2 class="big">Lamps I like</h2>
     <!-- liked/page.py writes from here -->
     <h3>Indian architectural lamps <span>by <a href="https://esmaric.in/product-category/miniature-architectural-lamps/">Esmaric</a></span></h3>
-    <ul class="shelf labels" data-rings="liked/rings.json" style="--wide: 6; --middling: 3; --narrow: 3; --high: 122; --broad: 64.5; --most: 2px">
+    <ul class="shelf" data-rings="liked/rings.json" style="--wide: 6; --middling: 3; --narrow: 3; --high: 122; --broad: 64.5; --most: 2px">
       <li><a data-key="gopuram" href="https://esmaric.in/product/gopuram-lamp-the-temple-gateway-of-the-south/"><canvas aria-hidden="true"></canvas><span class="name">Gopuram</span></a></li>
       <li><a data-key="vijaya" href="https://esmaric.in/product/vijaya-lamp/"><canvas aria-hidden="true"></canvas><span class="name">Vijaya</span></a></li>
       <li><a data-key="sehar-haveli" href="https://esmaric.in/product/sehar-haveli-lamp-miniature-urban-haveli-facade-handcrafted-heritage-light/"><canvas aria-hidden="true"></canvas><span class="name">Sehar Haveli</span></a></li>
@@ -58,14 +56,14 @@
       <li><a data-key="nagara" href="https://esmaric.in/product/nagara-lamp/"><canvas aria-hidden="true"></canvas><span class="name">Nagara</span></a></li>
     </ul>
     <h3>Japanese-inspired and printable <span>by <a href="https://tangentobjects.com/">Annie Tang</a></span></h3>
-    <ul class="shelf labels" data-rings="liked/rings.json" style="--wide: 4; --middling: 4; --narrow: 2; --high: 118; --broad: 118.6">
+    <ul class="shelf" data-rings="liked/rings.json" style="--wide: 4; --middling: 4; --narrow: 2; --high: 118; --broad: 118.6">
       <li><a data-key="advent" href="https://tangentobjects.com/products/3d-print-files-december-advent"><canvas aria-hidden="true"></canvas><span class="name">December Advent Bundle</span></a></li>
       <li><a data-key="pagoda" href="https://tangentobjects.com/products/3d-print-digital-download-pagoda"><canvas aria-hidden="true"></canvas><span class="name">Pagoda</span></a></li>
       <li><a data-key="tamago-taiko" href="https://tangentobjects.com/products/3d-print-digital-download-tomago-taiko"><canvas aria-hidden="true"></canvas><span class="name">Tamago &amp; Taiko</span></a></li>
       <li><a data-key="momo-mochi-tokkuri" href="https://tangentobjects.com/products/3d-print-files-momo-mochi-tokkuri"><canvas aria-hidden="true"></canvas><span class="name">Momo, Mochi &amp; Tokkuri</span></a></li>
     </ul>
     <h3>Indian artisanal lighting</h3>
-    <ul class="shelf labels" data-rings="liked/rings.json" style="--wide: 4; --middling: 4; --narrow: 2; --high: 156; --broad: 89.3">
+    <ul class="shelf" data-rings="liked/rings.json" style="--wide: 4; --middling: 4; --narrow: 2; --high: 156; --broad: 89.3">
       <li><a data-key="parabola" href="https://opaquestudio.in/products/parabola-floor-lamp"><canvas aria-hidden="true"></canvas><span class="name">Parabola</span></a><p>Opaque Studio</p></li>
       <li><a data-key="royal-palm" href="https://www.gulmoharlane.com/products/the-royal-palm-lamp-stand-antique-brass"><canvas aria-hidden="true"></canvas><span class="name">Royal Palm</span></a><p>Gulmohar Lane</p></li>
       <li><a data-key="nila" href="https://www.instagram.com/kaikraftzbysarita/reel/DgsE6QJI8vR/"><canvas aria-hidden="true"></canvas><span class="name">Nila</span></a><p>Kai Kraftz</p></li>
@@ -76,7 +74,7 @@
       <li><a data-key="cove" href="https://www.lxbxh.in/"><canvas aria-hidden="true"></canvas><span class="name">Length Breadth Height</span></a></li>
     </ul>
     <h3>Contemporary Indian lighting</h3>
-    <ul class="shelf labels" data-rings="liked/rings.json" style="--wide: 6; --middling: 4; --narrow: 3; --high: 149; --broad: 115.3">
+    <ul class="shelf" data-rings="liked/rings.json" style="--wide: 6; --middling: 4; --narrow: 3; --high: 149; --broad: 115.3">
       <li><a data-key="delhi-brass" href="https://delhibrass.com/collections/lighting"><canvas aria-hidden="true"></canvas><span class="name">Delhi Brass</span></a></li>
       <li><a data-key="nara-livin" href="https://naraliv.in/collections/lighting"><canvas aria-hidden="true"></canvas><span class="name">Nara Livin</span></a></li>
       <li><a data-key="3200-bc" href="https://the3200bc.com/collections/lighting"><canvas aria-hidden="true"></canvas><span class="name">3200 BC</span></a></li>
@@ -91,7 +89,7 @@
       <li><a data-key="house-of-things" href="https://thehouseofthings.com/lighting.html"><canvas aria-hidden="true"></canvas><span class="name">The House of Things</span></a></li>
     </ul>
     <h3>Retro and functional</h3>
-    <ul class="shelf labels" data-rings="liked/rings.json" style="--wide: 3; --middling: 3; --narrow: 3; --high: 147; --broad: 94.9">
+    <ul class="shelf" data-rings="liked/rings.json" style="--wide: 3; --middling: 3; --narrow: 3; --high: 147; --broad: 94.9">
       <li><a data-key="cosylux" href="https://www.amazon.com/dp/B0CR67T65Y"><canvas aria-hidden="true"></canvas><span class="name">COSYLUX floor lamp</span></a></li>
       <li><a data-key="vastmarke" href="https://www.ikea.com/us/en/p/vaestmaerke-wireless-charger-with-lighting-90618432/"><canvas aria-hidden="true"></canvas><span class="name">VÄST­MÄRKE</span></a><p>IKEA</p></li>
       <li><a data-key="litra-beam" href="https://www.logitechg.com/en-us/shop/p/litra-beam-lx-led-light"><canvas aria-hidden="true"></canvas><span class="name">Litra Beam LX</span></a><p>Logitech G</p></li>

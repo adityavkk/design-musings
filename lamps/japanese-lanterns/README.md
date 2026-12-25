@@ -2,7 +2,7 @@
 
 Here are 33 small lamps for a 3D printer, lit by a battery tea light. Each has a part that moves. The first twelve are plain paper lanterns, and the others start from something Japanese, like a bedside lamp, a river boat or a weather doll. You can turn them, take them apart and look at their layers at [adityavkk.github.io/design-musings/lamps/japanese-lanterns](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/).
 
-They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang's printed lanterns. The first twelve began as copies of Tang's [December set](https://tangentobjects.com/products/3d-print-files-december-advent). Those files are for sale, so I drew every lantern again, with outlines, feet and handles of my own. [December lanterns](../december-lanterns) shows the copies, and the [credits](credits) name many more makers.
+They draw on Japanese paper lanterns, Isamu Noguchi's Akari lamps and Annie Tang's printed lanterns. The first twelve began as copies of Tang's [December set](https://tangentobjects.com/products/3d-print-files-december-advent). Those files are for sale, so I drew every lantern again, with outlines, feet and handles of my own. The page shows [the copies](#after-annie-tang) too, and the [credits](credits) name many more makers.
 
 ![The first twelve on one table in the dark, lit](img/twelve-lit.webp)
 
@@ -53,6 +53,14 @@ These are computer pictures. They are made from the print files by [`tools/pictu
 - Glowing walls are 0.84 mm (two lines). Use the Arachne wall generator, which widens the two lines slightly on leaning walls, whereas Classic fills the gap with a thin extra line that would probably show when lit. Slow outer walls, around 30 mm/s, glow more evenly.
 - Use a battery tea light up to 39 mm wide and 42 mm tall, flame included. Never use a candle, as PLA softens around 55 °C and can burn. Pick one with a screw-down battery door and keep it away from small children, since swallowed button batteries are dangerous.
 - Nobody has printed these yet. The build script checks every layer for overhangs, thin walls, clearances and balance, and PrusaSlicer slices every bed without repairs. Grams and hours in the table are its estimates, at 15% infill or at full infill where the notes for a lamp ask for it. It still warns about Ground Cherry, Snow Rabbit, Fair Weather, Snow Viewing, Puffer, Goldfish and Evening Boat. Some of them have thin parts that break easily, others have tops that close in mid-air. It raises no warnings on the rest, and the quickest of those is the Pebble, so start there.
+
+## After Annie Tang
+
+Twelve more lamps on the page are drawn from photos of Annie Tang's [December set](https://tangentobjects.com/products/3d-print-files-december-advent). The designs are Tang's, and my models follow them closely. Their print files are for sale at [Tangent Objects](https://tangentobjects.com/products/3d-print-files-december-advent), so mine aren't in this repository.
+
+![The twelve copies on one table in the dark, lit](img/december-lit.webp)
+
+They are [Drum](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#december-drum), [Leaning Pear](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#december-leaning-pear), [Double Gourd](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#december-double-gourd), [Flying Saucer](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#december-flying-saucer), [Pebble](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#december-pebble), [Triple Stack](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#december-triple-stack), [Tall Egg](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#december-tall-egg), [Pleated Dome](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#december-pleated-dome), [Orchard](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#december-orchard), [Handbell](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#december-handbell), [Square Lantern](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#december-square-lantern) and [Soft Waist](https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/#december-soft-waist). The picture is a computer picture, and nobody has printed the copies yet. `december.json` holds the outlines that the page draws, sliced at 32 heights per lamp.
 
 ## Lamp by lamp
 
@@ -498,7 +506,5 @@ uv run python -m lampkit.slicer    slice every bed with PrusaSlicer, for the hou
 uv run python ../../tools/rings.py .    write the line drawings again
 uv run page.py                  write the pages and their README files again
 ```
-
-`front.json` holds the drawings of the twelve lamps on the front page of the site. To write it again, name them: `uv run python ../../tools/rings.py . front.json drum pear` and so on.
 
 `lampkit/` holds what the lamps share: shapes, the room a tea light needs, the checks and the file formats. The files in `web/` are described in [docs/object-files.md](../../docs/object-files.md).

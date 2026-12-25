@@ -2,8 +2,9 @@
 
     uv run page.py
 
-The pages say little: a gallery, and one lamp at a time. The stories, the print notes and the long form of every step are
-in the README files. Sizes, hours and file names come from the files, so the pages cannot disagree with them.
+The pages say little: a web of all lamps, and one lamp at a time. The stories, the print notes and the long form of every
+step are in the README files. Sizes, hours and file names come from the files, so the pages cannot disagree with them.
+december.json holds the drawings of twelve lamps after Annie Tang, which have no files here because Tang sells them.
 """
 import json
 import pathlib
@@ -17,6 +18,7 @@ HERE = pathlib.Path(__file__).parent
 SITE = "https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/"
 REPO = "https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/"
 TITLE = "3D printable lamps"
+TANG = "https://tangentobjects.com/products/3d-print-files-december-advent"
 
 
 def lamps():
@@ -26,6 +28,11 @@ def lamps():
         text, web = HERE / "texts" / f"{key}.toml", HERE / "web" / f"{key}.json"
         if text.exists() and web.exists():
             yield {**tomllib.loads(text.read_text()), **json.loads(web.read_text()), "sliced": sliced[key]}
+
+
+def copies():
+    """The lamps after Annie Tang, in Tang's order."""
+    return json.loads((HERE / "december.json").read_text())
 
 
 def listed(items):
@@ -44,7 +51,7 @@ def glued(html):
 
 # ---- the pages ----
 
-def shell(title, description, body, folder="", back="", scripts=("lights",), hidden=".bench, .shelf canvas"):
+def shell(title, description, body, folder="", back="", scripts=("lights",), hidden=".bench, .plate canvas { display: none } .cells { animation: none !important }"):
     """A page in `folder` around its `body`. `back` is a link that belongs into the head of the page."""
     root = "../../" + ("../" if folder else "")
     source = "\n".join(f'<script type="module" src="{root}assets/js/{s}.js"></script>' for s in scripts)
@@ -67,7 +74,7 @@ def shell(title, description, body, folder="", back="", scripts=("lights",), hid
 <link rel="preload" href="{root}assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
 <script>try {{ const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t }} catch {{}}</script>
 <link rel="stylesheet" href="{root}assets/site.css">
-<noscript><style>{hidden} {{ display: none }}</style></noscript>
+<noscript><style>{hidden}</style></noscript>
 </head>
 <body>
 <header class="masthead">
@@ -143,17 +150,47 @@ def section(lamp, after):
   </section>"""
 
 
-def page(all_, t):
-    shelf = "\n".join(
-        f'      <li><a data-key="{x["key"]}" data-turn="{x.get("turn", 24)}" href="#{x["key"]}"><canvas aria-hidden="true"></canvas>'
-        f'<span class="name">{x["name"]}</span></a></li>' for x in all_)
-    pieces = "\n".join(section(x, all_[(i + 1) % len(all_)]) for i, x in enumerate(all_))
+def copy(lamp, own, after):
+    """A lamp after Annie Tang: a drawing with a light, where to buy it, and the lamp of my own that came from it."""
+    return f"""  <section class="piece wide" id="{lamp['key']}">
+    <header>
+      <h2>{lamp['name']} <span>{lamp['by']}</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="{lamp['name']}, {lamp['by']}" data-key="{lamp['key']}">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">{lamp['size'][2]:.0f} mm tall</p>
+      <p>The print files are for sale at <a href="{TANG}">Tangent Objects</a>.</p>
+      <p>My own <a href="#{own['key']}">{own['name']}</a> has print files here.</p>
+      <p class="next"><a href="#{after['key']}">Next: {after['name']}</a></p>
+    </div>
+  </section>"""
+
+
+def web(all_):
+    """The gallery: assets/js/cover.js draws every lamp as a cell on a thread. Without the drawing these are the names in columns."""
+    return "\n".join(
+        f'        <a href="#{x["key"]}"><span class="tag"><b>{x["name"]}</b> '
+        + (f'<span>{x["by"]}</span>' if "by" in x else f'<span lang="ja">{x["japanese"]}</span>') + "</span></a>" for x in all_)
+
+
+def page(all_, after_tang, t):
+    row, own = [*all_, *after_tang], {x["name"]: x for x in all_}
+    pieces = "\n".join(
+        copy(x, own[x["name"]], after) if "by" in x else section(x, after) for x, after in zip(row, [*row[1:], row[0]]))
     body = f"""<main class="lanterns">
   <section class="gallery" id="all">
     <h1 class="title wide">{TITLE}</h1>
-    <ul class="shelf row wide" data-rings="rings.json">
-{shelf}
-    </ul>
+    <div class="plate wide" data-rings="rings.json december.json">
+      <canvas aria-hidden="true"></canvas>
+      <nav class="cells" aria-label="{len(row)} lamps">
+{web(row)}
+      </nav>
+    </div>
     <div class="frame">
       <p id="print">{t['print'].strip()}</p>
       <p class="aside" id="credits">{t['credits']} <a href="credits/">Credits</a></p>
@@ -161,8 +198,8 @@ def page(all_, t):
   </section>
 {pieces}
 </main>"""
-    return shell(TITLE, f"{len(all_)} small lamps to print, with 3D models and print files.", body,
-                 back=f'\n  <a class="here back" href="#all">{TITLE}</a>', scripts=("lights", "shelf", "bench"))
+    return shell(TITLE, f"{len(row)} small lamps for a 3D printer, with 3D models and print files for {len(all_)} of them.", body,
+                 back=f'\n  <a class="here back" href="#all">{TITLE}</a>', scripts=("lights", "cover", "bench"))
 
 
 def credits_page(t):
@@ -186,7 +223,7 @@ def marked(html):
     return re.sub(r'<a href="([^"]*)"[^>]*>(.*?)</a>', r"[\2](\1)", html)
 
 
-def readme(all_):
+def readme(all_, after_tang):
     rows = "\n".join(
         f"| [{x['name']}]({SITE}#{x['key']}) {x['japanese']} | {x['line']} | {x['size'][2]:.0f} mm "
         f"| {x['sliced']['white']:.0f} g | {x['sliced']['black']:.0f} g | {x['sliced']['hours']:.0f} hours |" for x in all_)
@@ -195,7 +232,9 @@ def readme(all_):
         + "\n".join(f"{i + 1}. {s}" for i, s in enumerate(x["steps"])) for x in all_)
     hard = listed([x["name"] for x in all_ if x["sliced"]["warnings"]] or ["none of them"])
     first = min((x for x in all_ if not x["sliced"]["warnings"]), key=lambda x: x["sliced"]["hours"])["name"]
-    return (HERE / "texts" / "README.template.md").read_text().format(site=SITE, rows=rows, each=each, count=len(all_), hard=hard, first=first).strip() + "\n"
+    names = listed([f"[{x['name']}]({SITE}#{x['key']})" for x in after_tang])
+    return (HERE / "texts" / "README.template.md").read_text().format(
+        site=SITE, rows=rows, each=each, count=len(all_), hard=hard, first=first, tang=TANG, copies=names).strip() + "\n"
 
 
 def credits_readme(t):
@@ -211,10 +250,10 @@ def credits_readme(t):
 
 
 def main():
-    made = list(lamps())
-    (HERE / "index.html").write_text(page(made, tomllib.loads((HERE / "texts" / "page.toml").read_text())))
-    (HERE / "README.md").write_text(readme(made))
-    print("index.html and its README.md:", len(made), "lamps")
+    made, after_tang = list(lamps()), copies()
+    (HERE / "index.html").write_text(page(made, after_tang, tomllib.loads((HERE / "texts" / "page.toml").read_text())))
+    (HERE / "README.md").write_text(readme(made, after_tang))
+    print("index.html and its README.md:", len(made), "lamps and", len(after_tang), "after Annie Tang")
     names, folder = tomllib.loads((HERE / "texts" / "credits.toml").read_text()), HERE / "credits"
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(credits_page(names))

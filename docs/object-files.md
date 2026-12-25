@@ -31,4 +31,4 @@ Every object on the site is drawn in the browser from two files that its program
 
 A vertex takes 12 bytes: x, y and z as signed 16-bit steps of 0.01 mm, two empty bytes, then the normal as three signed bytes and one empty byte. Everything is little-endian.
 
-`rings.json` is a list with `key`, `name`, `japanese`, `size`, `flame`, `rings` and, where there are any, `lines` for each object. Each ring is one row: its height, 1 for black, 0 for white or 2 for pale parts that never glow, then x and y in tenths of a millimetre. `tools/rings.py` collects it from the `web` files. `front.json` in the folder of the lamps is the same for the twelve on the front page.
+`rings.json` is a list with `key`, `name`, `japanese`, `size`, `flame`, `rings` and, where there are any, `lines` for each object. Each ring is one row: its height, 1 for black, 0 for white or 2 for pale parts that never glow, then x and y in tenths of a millimetre. `tools/rings.py` collects it from the `web` files. `december.json` in the folder of the lamps is the same for the twelve lamps after Annie Tang, with `by` in place of `japanese`.

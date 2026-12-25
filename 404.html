@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#fafafa">
 <link rel="icon" href="/design-musings/favicon.svg" type="image/svg+xml">
 <script>
-const moved = [['3d-models/december-lanterns/', 'lamps/december-lanterns/'], ['lamps/japanese-lanterns/studies/', 'lamps/japanese-lanterns/']];
-for (const [from, to] of moved) {
+const moved = ['3d-models/december-lanterns/', 'lamps/december-lanterns/', 'lamps/japanese-lanterns/studies/'], to = 'lamps/japanese-lanterns/';
+for (const from of moved) {
   const path = location.pathname.replace('/design-musings/', '').replace(/\/?$/, '/'); // also without the slash at the end
-  if (path.startsWith(from)) location.replace(`/design-musings/${to}${path.slice(from.length, -1)}${location.hash}`);
+  if (path.startsWith(from)) location.replace(`/design-musings/${to}${path.slice(from.length, -1)}${location.hash.replace(/^#\d\d-/, '#december-')}`);
 }
 </script>
 <script>try { const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t } catch {}</script>

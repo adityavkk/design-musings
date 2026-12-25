@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3D printable lamps, design musings</title>
-<meta name="description" content="33 small lamps to print, with 3D models and print files.">
+<meta name="description" content="45 small lamps for a 3D printer, with 3D models and print files for 33 of them.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="3D printable lamps">
-<meta property="og:description" content="33 small lamps to print, with 3D models and print files.">
+<meta property="og:description" content="45 small lamps for a 3D printer, with 3D models and print files for 33 of them.">
 <meta property="og:url" content="https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/">
 <meta property="og:image" content="https://adityavkk.github.io/design-musings/lamps/japanese-lanterns/img/share-lit.jpg">
 <meta property="og:image:alt" content="Small printed lamps standing together in the dark, all of them lit.">
@@ -17,7 +17,7 @@
 <link rel="preload" href="../../assets/fonts/piazzolla-roman.woff2" as="font" type="font/woff2" crossorigin>
 <script>try { const t = localStorage.theme; if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t } catch {}</script>
 <link rel="stylesheet" href="../../assets/site.css">
-<noscript><style>.bench, .shelf canvas { display: none }</style></noscript>
+<noscript><style>.bench, .plate canvas { display: none } .cells { animation: none !important }</style></noscript>
 </head>
 <body>
 <header class="masthead">
@@ -30,44 +30,59 @@
 <main class="lanterns">
   <section class="gallery" id="all">
     <h1 class="title wide">3D printable lamps</h1>
-    <ul class="shelf row wide" data-rings="rings.json">
-      <li><a data-key="drum" data-turn="24" href="#drum"><canvas aria-hidden="true"></canvas><span class="name">Drum</span></a></li>
-      <li><a data-key="pear" data-turn="16" href="#pear"><canvas aria-hidden="true"></canvas><span class="name">Leaning Pear</span></a></li>
-      <li><a data-key="gourd" data-turn="24" href="#gourd"><canvas aria-hidden="true"></canvas><span class="name">Double Gourd</span></a></li>
-      <li><a data-key="saucer" data-turn="24" href="#saucer"><canvas aria-hidden="true"></canvas><span class="name">Flying Saucer</span></a></li>
-      <li><a data-key="pebble" data-turn="16" href="#pebble"><canvas aria-hidden="true"></canvas><span class="name">Pebble</span></a></li>
-      <li><a data-key="stack" data-turn="24" href="#stack"><canvas aria-hidden="true"></canvas><span class="name">Triple Stack</span></a></li>
-      <li><a data-key="egg" data-turn="24" href="#egg"><canvas aria-hidden="true"></canvas><span class="name">Tall Egg</span></a></li>
-      <li><a data-key="dome" data-turn="24" href="#dome"><canvas aria-hidden="true"></canvas><span class="name">Pleated Dome</span></a></li>
-      <li><a data-key="orchard" data-turn="26" href="#orchard"><canvas aria-hidden="true"></canvas><span class="name">Orchard</span></a></li>
-      <li><a data-key="handbell" data-turn="24" href="#handbell"><canvas aria-hidden="true"></canvas><span class="name">Handbell</span></a></li>
-      <li><a data-key="square" data-turn="24" href="#square"><canvas aria-hidden="true"></canvas><span class="name">Square Lantern</span></a></li>
-      <li><a data-key="waist" data-turn="75" href="#waist"><canvas aria-hidden="true"></canvas><span class="name">Soft Waist</span></a></li>
-      <li><a data-key="ariake" data-turn="24" href="#ariake"><canvas aria-hidden="true"></canvas><span class="name">Four Moons</span></a></li>
-      <li><a data-key="hozuki" data-turn="24" href="#hozuki"><canvas aria-hidden="true"></canvas><span class="name">Ground Cherry</span></a></li>
-      <li><a data-key="noren" data-turn="24" href="#noren"><canvas aria-hidden="true"></canvas><span class="name">Bar Curtain</span></a></li>
-      <li><a data-key="bonbori" data-turn="24" href="#bonbori"><canvas aria-hidden="true"></canvas><span class="name">Plum Year</span></a></li>
-      <li><a data-key="goban" data-turn="24" href="#goban"><canvas aria-hidden="true"></canvas><span class="name">Go Board</span></a></li>
-      <li><a data-key="usagi" data-turn="24" href="#usagi"><canvas aria-hidden="true"></canvas><span class="name">Snow Rabbit</span></a></li>
-      <li><a data-key="sudare" data-turn="24" href="#sudare"><canvas aria-hidden="true"></canvas><span class="name">Two Blinds</span></a></li>
-      <li><a data-key="yukiguni" data-turn="24" href="#yukiguni"><canvas aria-hidden="true"></canvas><span class="name">Snow Country</span></a></li>
-      <li><a data-key="teru" data-turn="24" href="#teru"><canvas aria-hidden="true"></canvas><span class="name">Fair Weather</span></a></li>
-      <li><a data-key="yukimi" data-turn="15" href="#yukimi"><canvas aria-hidden="true"></canvas><span class="name">Snow Viewing</span></a></li>
-      <li><a data-key="chahakobi" data-turn="50" href="#chahakobi"><canvas aria-hidden="true"></canvas><span class="name">Tea Carrier</span></a></li>
-      <li><a data-key="odawara" data-turn="24" href="#odawara"><canvas aria-hidden="true"></canvas><span class="name">Pocket Lantern</span></a></li>
-      <li><a data-key="fugu" data-turn="46" href="#fugu"><canvas aria-hidden="true"></canvas><span class="name">Puffer</span></a></li>
-      <li><a data-key="musubibumi" data-turn="24" href="#musubibumi"><canvas aria-hidden="true"></canvas><span class="name">Knotted Letter</span></a></li>
-      <li><a data-key="hotaru" data-turn="24" href="#hotaru"><canvas aria-hidden="true"></canvas><span class="name">Firefly Bell</span></a></li>
-      <li><a data-key="kumo" data-turn="24" href="#kumo"><canvas aria-hidden="true"></canvas><span class="name">Evening Shower</span></a></li>
-      <li><a data-key="kotatsu" data-turn="10" href="#kotatsu"><canvas aria-hidden="true"></canvas><span class="name">Warm Table</span></a></li>
-      <li><a data-key="kingyo" data-turn="24" href="#kingyo"><canvas aria-hidden="true"></canvas><span class="name">Goldfish</span></a></li>
-      <li><a data-key="kiridansu" data-turn="24" href="#kiridansu"><canvas aria-hidden="true"></canvas><span class="name">Airtight Chest</span></a></li>
-      <li><a data-key="koma" data-turn="24" href="#koma"><canvas aria-hidden="true"></canvas><span class="name">Spinning Top</span></a></li>
-      <li><a data-key="yakata" data-turn="24" href="#yakata"><canvas aria-hidden="true"></canvas><span class="name">Evening Boat</span></a></li>
-    </ul>
+    <div class="plate wide" data-rings="rings.json december.json">
+      <canvas aria-hidden="true"></canvas>
+      <nav class="cells" aria-label="45 lamps">
+        <a href="#drum"><span class="tag"><b>Drum</b> <span lang="ja">箱提灯</span></span></a>
+        <a href="#pear"><span class="tag"><b>Leaning Pear</b> <span lang="ja">洋梨</span></span></a>
+        <a href="#gourd"><span class="tag"><b>Double Gourd</b> <span lang="ja">瓢箪</span></span></a>
+        <a href="#saucer"><span class="tag"><b>Flying Saucer</b> <span lang="ja">空飛ぶ円盤</span></span></a>
+        <a href="#pebble"><span class="tag"><b>Pebble</b> <span lang="ja">水石</span></span></a>
+        <a href="#stack"><span class="tag"><b>Triple Stack</b> <span lang="ja">みたらし団子</span></span></a>
+        <a href="#egg"><span class="tag"><b>Tall Egg</b> <span lang="ja">半熟卵</span></span></a>
+        <a href="#dome"><span class="tag"><b>Pleated Dome</b> <span lang="ja">蛇の目傘</span></span></a>
+        <a href="#orchard"><span class="tag"><b>Orchard</b> <span lang="ja">柿</span></span></a>
+        <a href="#handbell"><span class="tag"><b>Handbell</b> <span lang="ja">振鈴</span></span></a>
+        <a href="#square"><span class="tag"><b>Square Lantern</b> <span lang="ja">手提げ行灯</span></span></a>
+        <a href="#waist"><span class="tag"><b>Soft Waist</b> <span lang="ja">くびれ</span></span></a>
+        <a href="#ariake"><span class="tag"><b>Four Moons</b> <span lang="ja">有明</span></span></a>
+        <a href="#hozuki"><span class="tag"><b>Ground Cherry</b> <span lang="ja">鬼灯</span></span></a>
+        <a href="#noren"><span class="tag"><b>Bar Curtain</b> <span lang="ja">暖簾</span></span></a>
+        <a href="#bonbori"><span class="tag"><b>Plum Year</b> <span lang="ja">雪洞</span></span></a>
+        <a href="#goban"><span class="tag"><b>Go Board</b> <span lang="ja">碁盤</span></span></a>
+        <a href="#usagi"><span class="tag"><b>Snow Rabbit</b> <span lang="ja">雪うさぎ</span></span></a>
+        <a href="#sudare"><span class="tag"><b>Two Blinds</b> <span lang="ja">簾</span></span></a>
+        <a href="#yukiguni"><span class="tag"><b>Snow Country</b> <span lang="ja">雪国</span></span></a>
+        <a href="#teru"><span class="tag"><b>Fair Weather</b> <span lang="ja">てるてる坊主</span></span></a>
+        <a href="#yukimi"><span class="tag"><b>Snow Viewing</b> <span lang="ja">雪見</span></span></a>
+        <a href="#chahakobi"><span class="tag"><b>Tea Carrier</b> <span lang="ja">茶運び</span></span></a>
+        <a href="#odawara"><span class="tag"><b>Pocket Lantern</b> <span lang="ja">小田原提灯</span></span></a>
+        <a href="#fugu"><span class="tag"><b>Puffer</b> <span lang="ja">ふぐ提灯</span></span></a>
+        <a href="#musubibumi"><span class="tag"><b>Knotted Letter</b> <span lang="ja">結び文</span></span></a>
+        <a href="#hotaru"><span class="tag"><b>Firefly Bell</b> <span lang="ja">蛍袋</span></span></a>
+        <a href="#kumo"><span class="tag"><b>Evening Shower</b> <span lang="ja">夕立</span></span></a>
+        <a href="#kotatsu"><span class="tag"><b>Warm Table</b> <span lang="ja">炬燵</span></span></a>
+        <a href="#kingyo"><span class="tag"><b>Goldfish</b> <span lang="ja">金魚</span></span></a>
+        <a href="#kiridansu"><span class="tag"><b>Airtight Chest</b> <span lang="ja">桐箪笥</span></span></a>
+        <a href="#koma"><span class="tag"><b>Spinning Top</b> <span lang="ja">独楽</span></span></a>
+        <a href="#yakata"><span class="tag"><b>Evening Boat</b> <span lang="ja">屋形船</span></span></a>
+        <a href="#december-drum"><span class="tag"><b>Drum</b> <span>after Annie Tang</span></span></a>
+        <a href="#december-leaning-pear"><span class="tag"><b>Leaning Pear</b> <span>after Annie Tang</span></span></a>
+        <a href="#december-double-gourd"><span class="tag"><b>Double Gourd</b> <span>after Annie Tang</span></span></a>
+        <a href="#december-flying-saucer"><span class="tag"><b>Flying Saucer</b> <span>after Annie Tang</span></span></a>
+        <a href="#december-pebble"><span class="tag"><b>Pebble</b> <span>after Annie Tang</span></span></a>
+        <a href="#december-triple-stack"><span class="tag"><b>Triple Stack</b> <span>after Annie Tang</span></span></a>
+        <a href="#december-tall-egg"><span class="tag"><b>Tall Egg</b> <span>after Annie Tang</span></span></a>
+        <a href="#december-pleated-dome"><span class="tag"><b>Pleated Dome</b> <span>after Annie Tang</span></span></a>
+        <a href="#december-orchard"><span class="tag"><b>Orchard</b> <span>after Annie Tang</span></span></a>
+        <a href="#december-handbell"><span class="tag"><b>Handbell</b> <span>after Annie Tang</span></span></a>
+        <a href="#december-square-lantern"><span class="tag"><b>Square Lantern</b> <span>after Annie Tang</span></span></a>
+        <a href="#december-soft-waist"><span class="tag"><b>Soft Waist</b> <span>after Annie Tang</span></span></a>
+      </nav>
+    </div>
     <div class="frame">
       <p id="print">Print in white and black PLA with 0.2&nbsp;mm layers, a 2&nbsp;mm brim and no supports. White and black parts are on separate beds. Light them with a battery tea light up to 39&nbsp;mm wide and 42&nbsp;mm tall, never a candle. Nobody has printed these yet.</p>
-      <p class="aside" id="credits">Inspired by Japanese paper lanterns, Isamu Noguchi’s Akari lamps and Annie Tang’s printed lanterns. <a href="credits/">Credits</a></p>
+      <p class="aside" id="credits">Inspired by Japanese paper lanterns, Isamu Noguchi’s Akari lamps and Annie Tang’s printed lanterns. Twelve are copies of Tang’s <a href="https://tangentobjects.com/products/3d-print-files-december-advent">December set</a>, without print files. <a href="credits/">Credits</a></p>
     </div>
   </section>
   <section class="piece wide" id="drum">
@@ -1119,6 +1134,210 @@
         </ol>
       </details>
       <p><a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md#evening-boat">Print notes</a></p>
+      <p class="next"><a href="#december-drum">Next: Drum</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="december-drum">
+    <header>
+      <h2>Drum <span>after Annie Tang</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="Drum, after Annie Tang" data-key="december-drum">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">105&nbsp;mm tall</p>
+      <p>The print files are for sale at <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Tangent Objects</a>.</p>
+      <p>My own <a href="#drum">Drum</a> has print files here.</p>
+      <p class="next"><a href="#december-leaning-pear">Next: Leaning Pear</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="december-leaning-pear">
+    <header>
+      <h2>Leaning Pear <span>after Annie Tang</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="Leaning Pear, after Annie Tang" data-key="december-leaning-pear">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">80&nbsp;mm tall</p>
+      <p>The print files are for sale at <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Tangent Objects</a>.</p>
+      <p>My own <a href="#pear">Leaning Pear</a> has print files here.</p>
+      <p class="next"><a href="#december-double-gourd">Next: Double Gourd</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="december-double-gourd">
+    <header>
+      <h2>Double Gourd <span>after Annie Tang</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="Double Gourd, after Annie Tang" data-key="december-double-gourd">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">113&nbsp;mm tall</p>
+      <p>The print files are for sale at <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Tangent Objects</a>.</p>
+      <p>My own <a href="#gourd">Double Gourd</a> has print files here.</p>
+      <p class="next"><a href="#december-flying-saucer">Next: Flying Saucer</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="december-flying-saucer">
+    <header>
+      <h2>Flying Saucer <span>after Annie Tang</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="Flying Saucer, after Annie Tang" data-key="december-flying-saucer">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">92&nbsp;mm tall</p>
+      <p>The print files are for sale at <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Tangent Objects</a>.</p>
+      <p>My own <a href="#saucer">Flying Saucer</a> has print files here.</p>
+      <p class="next"><a href="#december-pebble">Next: Pebble</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="december-pebble">
+    <header>
+      <h2>Pebble <span>after Annie Tang</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="Pebble, after Annie Tang" data-key="december-pebble">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">98&nbsp;mm tall</p>
+      <p>The print files are for sale at <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Tangent Objects</a>.</p>
+      <p>My own <a href="#pebble">Pebble</a> has print files here.</p>
+      <p class="next"><a href="#december-triple-stack">Next: Triple Stack</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="december-triple-stack">
+    <header>
+      <h2>Triple Stack <span>after Annie Tang</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="Triple Stack, after Annie Tang" data-key="december-triple-stack">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">111&nbsp;mm tall</p>
+      <p>The print files are for sale at <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Tangent Objects</a>.</p>
+      <p>My own <a href="#stack">Triple Stack</a> has print files here.</p>
+      <p class="next"><a href="#december-tall-egg">Next: Tall Egg</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="december-tall-egg">
+    <header>
+      <h2>Tall Egg <span>after Annie Tang</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="Tall Egg, after Annie Tang" data-key="december-tall-egg">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">97&nbsp;mm tall</p>
+      <p>The print files are for sale at <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Tangent Objects</a>.</p>
+      <p>My own <a href="#egg">Tall Egg</a> has print files here.</p>
+      <p class="next"><a href="#december-pleated-dome">Next: Pleated Dome</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="december-pleated-dome">
+    <header>
+      <h2>Pleated Dome <span>after Annie Tang</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="Pleated Dome, after Annie Tang" data-key="december-pleated-dome">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">95&nbsp;mm tall</p>
+      <p>The print files are for sale at <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Tangent Objects</a>.</p>
+      <p>My own <a href="#dome">Pleated Dome</a> has print files here.</p>
+      <p class="next"><a href="#december-orchard">Next: Orchard</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="december-orchard">
+    <header>
+      <h2>Orchard <span>after Annie Tang</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="Orchard, after Annie Tang" data-key="december-orchard">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">117&nbsp;mm tall</p>
+      <p>The print files are for sale at <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Tangent Objects</a>.</p>
+      <p>My own <a href="#orchard">Orchard</a> has print files here.</p>
+      <p class="next"><a href="#december-handbell">Next: Handbell</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="december-handbell">
+    <header>
+      <h2>Handbell <span>after Annie Tang</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="Handbell, after Annie Tang" data-key="december-handbell">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">114&nbsp;mm tall</p>
+      <p>The print files are for sale at <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Tangent Objects</a>.</p>
+      <p>My own <a href="#handbell">Handbell</a> has print files here.</p>
+      <p class="next"><a href="#december-square-lantern">Next: Square Lantern</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="december-square-lantern">
+    <header>
+      <h2>Square Lantern <span>after Annie Tang</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="Square Lantern, after Annie Tang" data-key="december-square-lantern">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">126&nbsp;mm tall</p>
+      <p>The print files are for sale at <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Tangent Objects</a>.</p>
+      <p>My own <a href="#square">Square Lantern</a> has print files here.</p>
+      <p class="next"><a href="#december-soft-waist">Next: Soft Waist</a></p>
+    </div>
+  </section>
+  <section class="piece wide" id="december-soft-waist">
+    <header>
+      <h2>Soft Waist <span>after Annie Tang</span></h2>
+    </header>
+    <div class="bench" role="group" aria-label="Soft Waist, after Annie Tang" data-key="december-soft-waist">
+      <div class="slot"><canvas aria-hidden="true"></canvas></div>
+      <div class="words">
+        <button class="word" type="button" data-do="light" data-word="Light it" aria-pressed="false">Light it</button>
+      </div>
+    </div>
+    <div class="about">
+      <p class="num">91&nbsp;mm tall</p>
+      <p>The print files are for sale at <a href="https://tangentobjects.com/products/3d-print-files-december-advent">Tangent Objects</a>.</p>
+      <p>My own <a href="#waist">Soft Waist</a> has print files here.</p>
       <p class="next"><a href="#drum">Next: Drum</a></p>
     </div>
   </section>
@@ -1127,7 +1346,7 @@
   <a href="https://github.com/adityavkk/design-musings/blob/main/lamps/japanese-lanterns/README.md">GitHub</a>
 </footer>
 <script type="module" src="../../assets/js/lights.js"></script>
-<script type="module" src="../../assets/js/shelf.js"></script>
+<script type="module" src="../../assets/js/cover.js"></script>
 <script type="module" src="../../assets/js/bench.js"></script>
 </body>
 </html>

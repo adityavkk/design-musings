@@ -1,8 +1,8 @@
 // A page of objects to handle, one or many at a time. There is one viewer: it moves to the object you are looking at.
 // Every object keeps its own state (lit, turned, apart, half printed). A word pulls the bead on the thread, which shows
-// only then, and you can pull the bead yourself.
+// only then, and you can pull the bead yourself. An object without a model is a line drawing to light and to turn.
 import './object-view.js';
-import { prepare, draw } from './rings.js';
+import { load, draw } from './rings.js';
 import { inks } from './lights.js';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), touch = matchMedia('(hover: none)');
@@ -13,7 +13,7 @@ document.documentElement.classList.toggle('flat', flat);
 const SECONDS = { apart: 1.6, print: 9 };
 let here = null, ink = inks(), late = 0, keys = false, moving = false, drawings = new Map();
 
-const benches = [...document.querySelectorAll('.bench[data-src]')].map(el => {
+const benches = [...document.querySelectorAll('.bench[data-key]')].map(el => {
   const b = {
     el, slot: el.querySelector('.slot'), sketch: el.querySelector('canvas'), thread: el.querySelector('.thread'),
     say: el.querySelector('.caption'), light: el.querySelector('[data-do="light"]'), words: [...el.querySelectorAll('[data-pull]')],
@@ -21,11 +21,13 @@ const benches = [...document.querySelectorAll('.bench[data-src]')].map(el => {
   };
   b.eye = b.home;
   b.word = b.words[0];
-  if (!flat) {
+  b.solid = !flat && !!el.dataset.src;
+  if (b.solid) {
     vacate(b);
     b.slot.addEventListener('focus', () => { if (!moving) { host(b); view.focus({ preventScroll: true }); } });
-  }
+  } else hand(b);
   b.light?.addEventListener('click', () => { b.lit = !b.lit; show(b); hold(b); });
+  if (!b.thread) return b;
   for (const word of b.words) word.addEventListener('click', () => press(b, word));
   b.thread.addEventListener('input', () => {
     call(b);
@@ -80,9 +82,10 @@ const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 
 // Bring the words, the bead, the caption and the viewer in line with the state.
 function show(b) {
+  b.light?.setAttribute('aria-pressed', b.lit);
+  if (!b.thread) return;
   const what = pull(b), active = b.goal > 0, title = b.word.textContent;
   b.el.classList.toggle('pulled', active || b.at > 0 || b.thread.matches(':active, :focus'));
-  b.light?.setAttribute('aria-pressed', b.lit);
   for (const w of b.words) w.setAttribute('aria-pressed', active && w === b.word);
   b.thread.value = Math.round(b.at * b.thread.max);
   b.thread.style.setProperty('--at', b.at);
@@ -182,7 +185,7 @@ const eye = new IntersectionObserver(list => {
   if (keys && here.area) return; // it stays with whoever is using the keyboard
   if (best.area && best.area > (here?.area ?? 0) * 1.15) host(best);
 }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
-if (!flat) for (const b of benches) eye.observe(b.slot);
+for (const b of benches) if (b.solid) eye.observe(b.slot);
 
 // ---- a line drawing holds the place until the viewer comes ----
 
@@ -198,6 +201,19 @@ function sketch(b) {
   draw(ctx, o, { x: box.width / 2, y: box.height / 2, s, turn: -b.eye.turn * Math.PI / 180, up: 1, light: b.lit ? 1 : 0, alpha: 1 }, ink);
 }
 function hold(b) { if (!live(b)) sketch(b); }
+// Where no viewer comes, the drawing itself turns when it is pulled sideways.
+function hand(b) {
+  let from = null;
+  b.el.classList.add('drawn');
+  b.sketch.addEventListener('pointerdown', e => { from = e.clientX; b.sketch.setPointerCapture(e.pointerId); b.el.classList.add('held'); });
+  b.sketch.addEventListener('pointermove', e => {
+    if (from === null) return;
+    b.eye = { ...b.eye, turn: b.eye.turn - (e.clientX - from) * 0.6 };
+    from = e.clientX;
+    sketch(b);
+  });
+  for (const end of ['pointerup', 'pointercancel']) b.sketch.addEventListener(end, () => { from = null; b.el.classList.remove('held'); });
+}
 
 // ---- the lights of the room ----
 
@@ -225,7 +241,8 @@ function arrive() {
 addEventListener('hashchange', arrive);
 arrive();
 
-drawings = new Map((await (await fetch(document.querySelector('[data-rings]').dataset.rings)).json()).map(o => [o.key, prepare(o)]));
+const files = document.querySelector('[data-rings]').dataset.rings.trim().split(/\s+/);
+drawings = new Map((await Promise.all(files.map(f => load(f)))).flat().map(o => [o.key, o]));
 // Also when one that was hidden comes up. While a window is being pulled, wait until it rests.
 let later;
 const size = new ResizeObserver(() => {

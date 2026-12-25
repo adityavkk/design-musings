@@ -151,25 +151,20 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .masthead .here { font-variant-numeric: lining-nums; font-size: inherit; font-weight: 390; color: var(--ink-2); }
 .masthead .lights { margin-left: auto; font-size: 1rem; color: var(--ink-2); }
 
-/* ---- the cover ---- */
-.plate { position: relative; }
-.plate canvas { position: relative; width: 100%; height: clamp(20rem, 100svh - 17rem, 44rem); }
+/* ---- the web ---- */
+.plate { position: relative; --rest: 17rem; } /* what else is on the first screen */
+.gallery .plate { --rest: 19rem; margin-top: 1rem; }
+.plate canvas { position: relative; width: 100%; height: clamp(20rem, 100svh - var(--rest), 44rem); }
 /* The light on the table runs on to both sides of the window. */
 .plate .table { position: absolute; inset: 0 auto auto calc(50% - 50vw); width: 100vw; max-width: none; mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
-.plate .cells { position: absolute; inset: 0 var(--gutter); overflow: clip; overflow-clip-margin: 0.5rem; }
-.plate .cells a { position: absolute; left: 0; top: 0; border-radius: 50%; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-.plate .cells a:hover { color: inherit; }
-.plate .cells a:focus-visible { outline: none; } /* the lamp lights up, and its name gets a line */
-.plate .cells a:focus-visible b { text-decoration: underline 2px var(--signal); text-underline-offset: 0.2em; }
-.plate .up { z-index: 2; }
-/* Lamps on a table overlap. A finger on one gets that one, a finger beside them the one whose place it is. */
-.scene .cells { isolation: isolate; }
-.scene .cells a { pointer-events: none; }
-.scene .up { z-index: auto; }
-.cells i { position: absolute; inset: 0; border-radius: 50%; pointer-events: auto; }
-.cells i + i { z-index: 1; border-radius: 0; }
-.scene .tag { z-index: 2; }
-.tag {
+.cells { position: absolute; inset: 0 var(--gutter); }
+.ready .cells { overflow: clip; overflow-clip-margin: 0.5rem; }
+.ready .cells a { position: absolute; left: 0; top: 0; border-radius: 50%; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.ready .cells a:hover { color: inherit; }
+.ready .cells a:focus-visible { outline: none; } /* the lamp stands up, and its name gets a line */
+.ready .cells a:focus-visible b { text-decoration: underline 2px var(--signal); text-underline-offset: 0.2em; }
+.ready .cells .up { z-index: 2; border-radius: 0; }
+.ready .tag {
   position: absolute;
   left: 0;
   top: 0;
@@ -185,16 +180,25 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
   pointer-events: none;
   transition: opacity 140ms var(--ease);
 }
-.tag b { display: block; font-size: 1.125rem; font-weight: 490; color: var(--ink); }
-.up .tag { opacity: 1; }
+.ready .tag b { display: block; font-size: 1.125rem; font-weight: 490; color: var(--ink); }
+.ready .up .tag { opacity: 1; pointer-events: auto; }
+@media (hover: none) { .ready .up .tag b { text-decoration: underline 1px var(--ink-3); text-underline-offset: 0.2em; } } /* the next tap opens it */
+/* Without the drawing the names stand in its place. It has three seconds to come. */
+.plate:not(.ready) { display: grid; }
+.plate:not(.ready) > * { grid-area: 1 / 1; }
+.plate:not(.ready) .cells { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0 1rem; align-content: start; animation: wait 3s; }
+.plate:not(.ready) .cells a { font-size: 1rem; line-height: 1.55rem; }
+.plate:not(.ready) .cells span span { font-size: 0.8125rem; color: var(--ink-3); }
+@keyframes wait { from, to { visibility: hidden; height: 0; } }
+.plate.bare .cells { animation: none; } /* it will not come */
+.plate.bare canvas { display: none; }
 
-/* The ways on from the front page, and the two sets of lamps with a picture each. */
+/* The ways on from the front page, and a set of lamps with its picture. */
 .ways { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.5rem; }
-.ways, .sets .name { font-variant-numeric: lining-nums; font-size: 1.6875rem; line-height: 2.25rem; font-weight: 365; letter-spacing: -0.012em; }
-.frame > .sets { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(1.5rem, 6vw, 6rem); }
-.sets a { display: block; margin-top: var(--line); text-decoration-color: transparent; }
-.sets .name { display: block; margin-top: 0.5rem; text-decoration: underline 1px var(--ink-3); text-underline-offset: 0.2em; }
-.sets a:hover .name { text-decoration-color: currentColor; }
+.ways, .set .name { font-variant-numeric: lining-nums; font-size: 1.6875rem; line-height: 2.25rem; font-weight: 365; letter-spacing: -0.012em; }
+.frame > .set { grid-column: 1 / -1; margin-top: calc(var(--line) / 2); text-decoration-color: transparent; }
+.set .name { display: block; margin-top: 0.5rem; text-decoration: underline 1px var(--ink-3); text-underline-offset: 0.2em; }
+.set:hover .name { text-decoration-color: currentColor; }
 
 /* ---- a project ---- */
 .frame { display: grid; grid-template-columns: var(--measure) var(--margin); column-gap: var(--gap); justify-content: start; align-content: start; }
@@ -216,27 +220,18 @@ p .word::after { inset: 0 -0.1rem; } /* in running text the next line is too clo
 .frame > .names { grid-column: 1 / -1; margin-block: calc(var(--line) / 2) 1rem; }
 .names li { break-inside: avoid; padding-block: 0.45rem; text-wrap: pretty; }
 .names li > span { display: block; font-size: 0.9375rem; color: var(--ink-3); }
-.shelf { display: grid; }
-.shelf canvas { width: 100%; aspect-ratio: 1 / 1.16; }
-.shelf .name { display: flex; justify-content: center; gap: 0.6rem; font-size: 1rem; line-height: 1.5rem; text-align: center; text-wrap: balance; }
-.shelf .name span { color: var(--ink-3); }
-
-/* A shelf of small objects in rows, and objects to handle: the words choose what the thread pulls. */
-.shelf.row { --in-a-row: var(--wide, 9); grid-template-columns: repeat(var(--in-a-row), minmax(0, 1fr)); row-gap: 1rem; }
-.shelf a[data-key] { display: block; text-decoration-color: transparent; -webkit-tap-highlight-color: transparent; }
-.shelf a[data-key]:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 
 /* Lamps by other people: each stands on a shelf above its label, as in a museum. The page gives the size of the largest
    lamp of a shelf, --high by --broad. A shelf draws at --most pixels for a unit, or as large as its columns allow. */
-.labels { --row: var(--wide); --unit: min(var(--most, 1.45px), ((100vw - 2 * var(--gutter)) / var(--row) - 1.5rem) / var(--broad)); --tall: calc(var(--high) * var(--unit)); grid-column: 1 / -1; grid-template-columns: repeat(var(--row), minmax(0, 1fr)); gap: 2.25rem 0; margin-top: 1.25rem; }
-.labels li { position: relative; padding-right: 1.5rem; }
-.labels li::before { content: ''; position: absolute; inset: var(--tall) 0 auto; border-top: 1px solid var(--rule); }
-.labels a { text-decoration: none; }
-.labels canvas { width: calc(100% + 4rem); max-width: none; height: var(--tall); aspect-ratio: auto; margin-inline: -2rem; pointer-events: none; }
-.labels .name { display: inline-block; max-width: 100%; margin-top: 0.75rem; overflow-wrap: anywhere; text-align: start; font-size: 1.125rem; line-height: 1.4rem; text-decoration: underline 1px var(--ink-3); text-underline-offset: 0.2em; }
-.labels a:is(:hover, :focus-visible) .name { text-decoration-color: currentColor; }
-.labels p { margin: 0.1rem 0 0; font-size: 0.9375rem; line-height: 1.3rem; color: var(--ink-3); }
-.frame .labels + h3 { margin-top: calc(var(--line) * 2); }
+.frame > .shelf { --row: var(--wide); --unit: min(var(--most, 1.45px), ((100vw - 2 * var(--gutter)) / var(--row) - 1.5rem) / var(--broad)); --tall: calc(var(--high) * var(--unit)); display: grid; grid-column: 1 / -1; grid-template-columns: repeat(var(--row), minmax(0, 1fr)); gap: 2.25rem 0; margin-top: 1.25rem; }
+.shelf li { position: relative; padding-right: 1.5rem; }
+.shelf li::before { content: ''; position: absolute; inset: var(--tall) 0 auto; border-top: 1px solid var(--rule); }
+.shelf a { display: block; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.shelf canvas { width: calc(100% + 4rem); max-width: none; height: var(--tall); margin-inline: -2rem; pointer-events: none; }
+.shelf .name { display: inline-block; max-width: 100%; margin-top: 0.75rem; overflow-wrap: anywhere; font-size: 1.125rem; line-height: 1.4rem; text-wrap: balance; text-decoration: underline 1px var(--ink-3); text-underline-offset: 0.2em; }
+.shelf a:is(:hover, :focus-visible) .name { text-decoration-color: currentColor; }
+.frame .shelf p { margin: 0.1rem 0 0; font-size: 0.9375rem; line-height: 1.3rem; color: var(--ink-3); }
+.frame .shelf + h3 { margin-top: calc(var(--line) * 2); }
 .frame h3 span { color: var(--ink-3); }
 
 /* A page of lanterns shows the gallery, or the one lantern that the address names. */
@@ -258,8 +253,8 @@ body:has(.lanterns > .piece:target) .back { display: inline; }
 .slot { position: relative; flex: 1; min-height: 0; }
 .slot > * { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 260ms var(--ease); }
 .slot:not(.live) > object-view, .slot.live > canvas { opacity: 0; }
-.dial canvas { touch-action: pan-y; cursor: grab; }
-.dial.held canvas { cursor: grabbing; }
+:is(.dial, .drawn) canvas { touch-action: pan-y; cursor: grab; }
+.held canvas { cursor: grabbing; }
 .words { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.4rem; padding-top: 0.75rem; font-size: 1.0625rem; }
 /* The bold word is wider: keep its room free, so that nothing moves when it is pressed. */
 .words .word { display: grid; white-space: nowrap; }
@@ -328,8 +323,7 @@ main { flex: 1; overflow-x: clip; }
 @media (width < 62.5em) {
   .frame { grid-template-columns: minmax(0, var(--measure)); }
   .aside { grid-column: 1; margin-top: calc(var(--line) / 2); }
-  .shelf.row { --in-a-row: var(--middling, 5); }
-  .labels { --row: var(--middling); }
+  .frame > .shelf { --row: var(--middling); }
   .piece { grid-template: auto / minmax(0, var(--measure)); }
   .bench { grid-area: auto; position: static; height: auto; }
   .bench:not(.pulled) .thread, .bench[data-src] .caption:empty { display: none; } /* they take room only while they have something to do */
@@ -344,20 +338,19 @@ main { flex: 1; overflow-x: clip; }
   .words :nth-child(n + 3) { order: 2; }
 }
 @media (width < 40em) {
-  .shelf.row { --in-a-row: 3; column-gap: 0.5rem; }
-  .labels { --row: var(--narrow); }
-  .labels .name { font-size: 1rem; }
-  .shelf .name { flex-direction: column; align-items: center; gap: 0; line-height: 1.3rem; padding-top: 0.3rem; }
+  .frame > .shelf { --row: var(--narrow); }
+  .shelf .name { padding-top: 0.3rem; font-size: 1rem; line-height: 1.3rem; }
   .masthead { padding-block: 0.625rem; font-size: 1.25rem; }
   .masthead:has(.here ~ .here) .name, body:has(.lanterns > .piece:target) .here:not(.back) { display: none; }
   .masthead .back { text-decoration-color: var(--ink-3); }
-  .plate canvas { height: clamp(17rem, 100svh - 14.25rem, (100vw - 2 * var(--gutter)) * 1.27); } /* the front page fits on the screen */
-  .ways { display: grid; grid-template-columns: auto auto; gap: 0.5rem 0.75rem; padding-block: 1rem 0.5rem; font-size: clamp(0.9375rem, 4.8vw, 1.6875rem); line-height: 2.25rem; }
-  .frame > .sets { grid-template-columns: 1fr; }
+  .plate { --rest: 11.5rem; }
+  .gallery .plate { --rest: 12.5rem; }
+  .ways { gap: 0.25rem 0.75rem; padding-block: 1rem 0.5rem; font-size: clamp(0.9375rem, 4.2vw, 1.6875rem); }
 }
-@media (width < 24em) { .masthead { font-size: 1.125rem; } } /* the way back and the lights in one line */
+@media (width < 24em) { .masthead { font-size: 1.125rem; column-gap: 0.5rem; } } /* the way back and the lights in one line */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .plate:not(.ready, .bare) .cells { animation: wait 3s !important; } /* nothing moves, the names only wait */
 }
 /* On paper there is nothing to press, and a drawing made for the dark is turned into its negative. */
 @media print {

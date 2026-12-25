@@ -13,8 +13,7 @@ This is a computer picture made from the print files. Nobody has printed the lam
 | Folder | What it holds |
 | --- | --- |
 | [`lamps/`](lamps) | Lamps I design and lamps I like. |
-| [`lamps/japanese-lanterns/`](lamps/japanese-lanterns) | 33 small lamps for a 3D printer, in the style of paper lanterns. The print files live in [`3d-models/`](lamps/japanese-lanterns/3d-models), alongside the script that generates them. |
-| [`lamps/december-lanterns/`](lamps/december-lanterns) | Pictures and drawings of twelve lanterns after Annie Tang's December set. The print files are not here, because Tang sells them. |
+| [`lamps/japanese-lanterns/`](lamps/japanese-lanterns) | 33 small lamps for a 3D printer, in the style of paper lanterns. The print files live in [`3d-models/`](lamps/japanese-lanterns/3d-models), alongside the script that generates them. The folder also has drawings of twelve lanterns after Annie Tang's December set, without print files, because Tang sells them. |
 | [`sundial/`](sundial) | A pocket sundial calculated for one latitude, with print files for eight cities and the script that makes one for yours. |
 | [`assets/`](assets) | Styles, fonts and drawing code for the site. |
 | [`tools/`](tools) | Small scripts that prepare the drawings and take the computer pictures. |

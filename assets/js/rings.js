@@ -19,8 +19,12 @@ export function smooth(a, b, t) {
   return t * t * (3 - 2 * t);
 }
 
-// The name that shows next to an object.
-export const nameTag = o => `<span class="tag"><b>${o.name}</b> <span lang="ja">${o.japanese ?? ''}</span></span>`;
+// The objects of one file, ready to draw. All scripts of a page share them.
+const files = new Map();
+export const load = url => files.get(url) ?? files.set(url, fetch(url).then(r => r.json()).then(list => list.map(prepare))).get(url);
+
+// The name that shows next to an object, and its Japanese name or whose design it follows.
+export const nameTag = o => `<span class="tag"><b>${o.name}</b> ${o.by ? `<span>${o.by}</span>` : `<span lang="ja">${o.japanese}</span>`}</span>`;
 
 // Even steps along a closed outline. Every outline starts where it crosses the level line through its middle, on the
 // right, so that the points of two layers match.
